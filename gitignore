@@ -1,11 +1,23 @@
-# OS / editor cruft
+# ---- OS files ----
 .DS_Store
 Thumbs.db
-.vscode/
+desktop.ini
 
-# Don't commit secrets — Munchkin/API keys, etc.
-*.env
-secrets.*
+# ---- Editor ----
+.vscode/*
+!.vscode/extensions.json
+*.swp
 
-# If the repo lives in a synced folder, keep sync metadata out
-~$*
+# ---- Secrets / env ----
+.env
+.env.*
+*.local
+
+# ---- Node (only if using the optional preview build script) ----
+node_modules/
+
+# ---- Local preview (NOT part of the Marketo handoff) ----
+# Keep this folder out of the deliverable repo so it never
+# confuses the Marketo builder. Comment out if you WANT to
+# version your preview scaffold.
+preview/

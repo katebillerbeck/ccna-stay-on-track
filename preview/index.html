@@ -63,6 +63,13 @@
   --muse-radius-60: 20px; --muse-radius-circle: 100px;
 }
 
+/* ───────── BASE FONT (ensures Inter cascades everywhere) ───────── */
+body,
+.lp-page,
+.timeline {
+  font-family: var(--muse-font-family-default);
+}
+
 /* ───────── 2. COLOR MODES ───────── */
 .muse-light {
   --muse-color-surface: #FFFFFF; --muse-color-surface-raised: #F2F5F7; --muse-color-surface-inverse: #07182D;

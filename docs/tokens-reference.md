@@ -68,9 +68,16 @@ Font family: Inter. Weights: Regular 400, Medium 500, Semibold 600.
 | info-secondary | #E0EEFF | #E0EEFF | #12275C | #E0EEFF | #12275C |
 | glow | #E0EEFF | #E0EEFF | #0A60FF @40% | #E0EEFF | #0A60FF @40% |
 
+## Campaign Accent (off-palette, approved)
+
+| Token | Value | Usage | Notes |
+|-------|-------|-------|-------|
+| `--muse-campaign-accent` | `#02C8FF` | CCNA timeline circles + connector line | **Off-palette.** Approved for the CCNA "closer than you think" campaign only. NOT a core MUSE semantic token. Page-wide scope. Distinct from `--accent` (`#0A60FF` Cisco Blue). |
+
 ## Usage rule
 Components reference only `var(--muse-color-*)` semantic tokens — never raw hex.
 Theme any section by setting `.muse-{mode}` on its wrapper.
 
 ## Changelog
 - 2026-06-17 — Initial reference.
+

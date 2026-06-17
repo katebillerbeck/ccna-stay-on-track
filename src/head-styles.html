@@ -211,3 +211,136 @@
   .lp-form { flex: 1 1 100%; }
 }
 </style>
+
+<!--
+  ============================================================
+  head-styles.html — TIMELINE ADDITIONS
+  Version: v0.6
+  Changelog:
+    v0.6 — Added --muse-campaign-accent (#02C8FF, approved off-palette).
+           Added .timeline section: centered head, 4x 125px circles,
+           single connector line, 4-col grid, 2x2 responsive stack.
+  ============================================================
+-->
+<style>
+
+  /* ---------- CAMPAIGN ACCENT TOKEN ----------
+     #02C8FF — bright blue, APPROVED for the CCNA "closer than you
+     think" campaign. NOT a core MUSE semantic token. Page-wide scope
+     by request. Distinct from --accent (#0A60FF Cisco Blue). */
+  :root {
+    --muse-campaign-accent: #02C8FF;
+  }
+
+  /* ---------- TIMELINE SECTION ---------- */
+  .timeline {
+    background-color: var(--surface);   /* .muse-light => white */
+    padding: 96px 60px;
+  }
+
+  .timeline__inner {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+
+  /* Centered heading + subhead */
+  .timeline__head {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .timeline__heading {
+    font-family: var(--muse-font-family-default);
+    font-weight: 600;                          /* Semibold */
+    font-size: var(--muse-font-size-110);      /* 60px — match hero scale */
+    line-height: var(--muse-line-height-110);
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+  .timeline__subhead {
+    font-family: var(--muse-font-family-default);
+    font-weight: 400;
+    font-size: var(--muse-font-size-30);
+    line-height: var(--muse-line-height-30);
+    color: var(--text-subtle);
+    margin: 0;
+  }
+
+  /* ---------- STAGES ROW ---------- */
+  /* The connector line is a single element behind the circles,
+     spanning between the first and last circle centers. */
+  .timeline__stages {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+  }
+
+  /* Single connector line (behind circles, at circle vertical center).
+     Circle is 125px, so center sits at 62.5px from the row top. */
+  .timeline__stages::before {
+    content: "";
+    position: absolute;
+    top: 62.5px;                 /* vertical center of the 125px circle */
+    left: 12.5%;                 /* ≈ center of first column (1/8 of width) */
+    right: 12.5%;                /* ≈ center of last column */
+    height: 1px;
+    background-color: var(--muse-campaign-accent);  /* // SWAP if a different/lighter line is wanted */
+    z-index: 0;
+  }
+
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;                  /* sit above the connector line */
+  }
+
+  .stage__circle {
+    width: 125px;
+    height: 125px;
+    border-radius: var(--muse-radius-circle, 100px);  /* full circle */
+    background-color: var(--muse-campaign-accent);    /* #02C8FF */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .stage__icon {
+    width: 56px;                 /* icon size within the 125px circle */
+    height: 56px;
+    display: block;
+  }
+
+  .stage__title {
+    font-family: var(--muse-font-family-default);
+    font-weight: 600;            /* Semibold */
+    font-size: var(--muse-font-size-50);   /* stage title — confirm token */
+    line-height: var(--muse-line-height-50);
+    color: var(--text);
+    margin: 0 0 12px;
+  }
+  .stage__body {
+    font-family: var(--muse-font-family-default);
+    font-weight: 400;
+    font-size: var(--muse-font-size-30);
+    line-height: var(--muse-line-height-30);
+    color: var(--text-subtle);
+    margin: 0;
+    max-width: 26ch;
+  }
+
+  /* ---------- RESPONSIVE (desktop-first; 2x2 then 1-up) ---------- */
+  @media (max-width: 960px) {
+    .timeline { padding: 72px 24px; }
+    .timeline__stages { grid-template-columns: repeat(2, 1fr); gap: 48px 24px; }
+    /* Connector line spans only the full 4-across layout; hide on stack
+       since it no longer maps to a single row. */
+    .timeline__stages::before { display: none; }
+  }
+  @media (max-width: 540px) {
+    .timeline__stages { grid-template-columns: 1fr; }
+  }
+
+</style>

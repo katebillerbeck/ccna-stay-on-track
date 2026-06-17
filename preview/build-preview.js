@@ -33,9 +33,15 @@ const BODY_FILE   = SRC('page-body.html');
 // --- Asset URL swaps: Marketo placeholder -> local preview path ---
 // Keeps src/ clean; only the generated preview uses local paths.
 const ASSET_SWAPS = [
-  [/url\(['"]?Dark Gradient 1\.png['"]?\)/g, "url('../assets/Dark Gradient 1.png')"],
+  [/url\(['"]?Dark Gradient 1\.png['"]?\)/g, "url('../assets/dark-gradient.png')"],
   [/url\(['"]?check\.png['"]?\)/g,           "url('../assets/check.png')"],
   [/src=['"]learn-with-cisco-logo\.svg['"]/g, "src='../assets/learn-with-cisco-logo.svg'"],
+
+  // v0.6 — timeline stage icons
+  [/src=['"]study\.png['"]/g,    "src='../assets/study.png'"],
+  [/src=['"]practice\.png['"]/g, "src='../assets/practice.png'"],
+  [/src=['"]schedule\.png['"]/g, "src='../assets/schedule.png'"],
+  [/src=['"]pass\.png['"]/g,     "src='../assets/pass.png'"],
 ];
 
 // --- Mock form markup (replaces the empty Marketo <form>) ---

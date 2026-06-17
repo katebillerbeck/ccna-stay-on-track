@@ -1,0 +1,213 @@
+<!-- ============================================================
+     CCNA Landing Page — head-styles
+     Version:  v0.3
+     Updated:  2026-06-17
+     Author:   Kate Billerbeck
+     Source:   Cisco MUSE tokens (Typography, Object Styles, 5 color modes)
+     Purpose:  Single cascade-ordered <style> block.
+               Paste into the LP <head>, AFTER head-font.
+               Order: 1) scale tokens 2) color modes
+                      3) form overrides 4) page layout
+     ------------------------------------------------------------
+     CHANGELOG
+     v0.3  2026-06-17  Bundled tokens + form overrides + layout into a
+                       single cascade-ordered block. Form final; hero
+                       structural only.
+     v0.2  2026-06-17  Added 5-mode color classes + Marketo form CSS.
+     v0.1  2026-06-17  Initial token block (typography, radii) + Inter.
+     ============================================================ -->
+<style>
+/* ───────── 1. SCALE TOKENS (mode-independent) ───────── */
+:root {
+  --muse-font-family-default: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --muse-font-weight-regular: 400;
+  --muse-font-weight-medium: 500;
+  --muse-font-weight-semibold: 600;
+  --muse-font-size-10: 12px;  --muse-font-size-20: 14px;  --muse-font-size-30: 16px;
+  --muse-font-size-40: 18px;  --muse-font-size-50: 20px;  --muse-font-size-60: 24px;
+  --muse-font-size-70: 28px;  --muse-font-size-80: 32px;  --muse-font-size-90: 36px;
+  --muse-font-size-100: 40px; --muse-font-size-110: 48px; --muse-font-size-120: 60px;
+  --muse-font-size-130: 76px;
+  --muse-line-height-10: 16px;  --muse-line-height-20: 20px;  --muse-line-height-30: 24px;
+  --muse-line-height-40: 26px;  --muse-line-height-50: 28px;  --muse-line-height-60: 32px;
+  --muse-line-height-70: 36px;  --muse-line-height-80: 40px;  --muse-line-height-90: 44px;
+  --muse-line-height-100: 48px; --muse-line-height-110: 56px; --muse-line-height-120: 68px;
+  --muse-line-height-130: 84px;
+  --muse-radius-0: 0px;   --muse-radius-10: 2px;  --muse-radius-20: 4px;
+  --muse-radius-30: 8px;  --muse-radius-40: 12px; --muse-radius-50: 16px;
+  --muse-radius-60: 20px; --muse-radius-circle: 100px;
+}
+
+/* ───────── 2. COLOR MODES ───────── */
+.muse-light {
+  --muse-color-surface: #FFFFFF; --muse-color-surface-raised: #F2F5F7; --muse-color-surface-inverse: #07182D;
+  --muse-color-text: #07182D; --muse-color-text-subtle: #536070; --muse-color-text-inverse: #FFFFFF;
+  --muse-color-text-on-accent: #FFFFFF; --muse-color-text-accent: #0A60FF; --muse-color-text-hover: #124FC9;
+  --muse-color-accent: #0A60FF; --muse-color-accent-hover: #124FC9; --muse-color-accent-tint: #478EFF;
+  --muse-color-accent-weakest: #E0EEFF; --muse-color-border: #B9C1C9; --muse-color-border-interactive: #848D99;
+  --muse-color-border-hover: #314257; --muse-color-border-accent: #0A60FF; --muse-color-success: #3D851C;
+  --muse-color-success-secondary: #E3F7DA; --muse-color-error: #D91821; --muse-color-error-secondary: #FFE8EA;
+  --muse-color-warning: #FF9000; --muse-color-warning-secondary: #FFF8F0; --muse-color-info: #0A60FF;
+  --muse-color-info-secondary: #E0EEFF; --muse-color-glow: #E0EEFF;
+}
+.muse-gray {
+  --muse-color-surface: #F2F5F7; --muse-color-surface-raised: #E1E6EB; --muse-color-surface-inverse: #07182D;
+  --muse-color-text: #07182D; --muse-color-text-subtle: #536070; --muse-color-text-inverse: #FFFFFF;
+  --muse-color-text-on-accent: #FFFFFF; --muse-color-text-accent: #0A60FF; --muse-color-text-hover: #124FC9;
+  --muse-color-accent: #0A60FF; --muse-color-accent-hover: #124FC9; --muse-color-accent-tint: #478EFF;
+  --muse-color-accent-weakest: #E0EEFF; --muse-color-border: #A1A9B2; --muse-color-border-interactive: #848D99;
+  --muse-color-border-hover: #314257; --muse-color-border-accent: #0A60FF; --muse-color-success: #3D851C;
+  --muse-color-success-secondary: #E3F7DA; --muse-color-error: #D91821; --muse-color-error-secondary: #FFE8EA;
+  --muse-color-warning: #FF9000; --muse-color-warning-secondary: #FFF8F0; --muse-color-info: #0A60FF;
+  --muse-color-info-secondary: #E0EEFF; --muse-color-glow: #E0EEFF;
+}
+.muse-dark {
+  --muse-color-surface: #07182D; --muse-color-surface-raised: #16283D; --muse-color-surface-inverse: #FFFFFF;
+  --muse-color-text: #FFFFFF; --muse-color-text-subtle: rgba(255,255,255,0.85); --muse-color-text-inverse: #07182D;
+  --muse-color-text-on-accent: #FFFFFF; --muse-color-text-accent: #478EFF; --muse-color-text-hover: #FFFFFF;
+  --muse-color-accent: #0A60FF; --muse-color-accent-hover: #124FC9; --muse-color-accent-tint: #478EFF;
+  --muse-color-accent-weakest: #E0EEFF; --muse-color-border: #536070; --muse-color-border-interactive: #848D99;
+  --muse-color-border-hover: #FFFFFF; --muse-color-border-accent: #478EFF; --muse-color-success: #3D851C;
+  --muse-color-success-secondary: #133305; --muse-color-error: #F54952; --muse-color-error-secondary: #4A080B;
+  --muse-color-warning: #FFA838; --muse-color-warning-secondary: #472C02; --muse-color-info: #0A60FF;
+  --muse-color-info-secondary: #12275C; --muse-color-glow: rgba(10,96,255,0.40);
+}
+.muse-contrast-light {
+  --muse-color-surface: #FFFFFF; --muse-color-surface-raised: #F2F5F7; --muse-color-surface-inverse: #07182D;
+  --muse-color-text: #07182D; --muse-color-text-subtle: #536070; --muse-color-text-inverse: #FFFFFF;
+  --muse-color-text-on-accent: #FFFFFF; --muse-color-text-accent: #07182D; --muse-color-text-hover: #16283D;
+  --muse-color-accent: #07182D; --muse-color-accent-hover: #16283D; --muse-color-accent-tint: #16283D;
+  --muse-color-accent-weakest: #F2F5F7; --muse-color-border: #314257; --muse-color-border-interactive: #536070;
+  --muse-color-border-hover: #07182D; --muse-color-border-accent: #07182D; --muse-color-success: #5CAD37;
+  --muse-color-success-secondary: #E3F7DA; --muse-color-error: #F54952; --muse-color-error-secondary: #FFE8EA;
+  --muse-color-warning: #FF9000; --muse-color-warning-secondary: #FFF8F0; --muse-color-info: #0A60FF;
+  --muse-color-info-secondary: #E0EEFF; --muse-color-glow: #E0EEFF;
+}
+.muse-contrast-dark {
+  --muse-color-surface: #000000; --muse-color-surface-raised: #07182D; --muse-color-surface-inverse: #FFFFFF;
+  --muse-color-text: #FFFFFF; --muse-color-text-subtle: #E1E6EB; --muse-color-text-inverse: #07182D;
+  --muse-color-text-on-accent: #07182D; --muse-color-text-accent: #FFFFFF; --muse-color-text-hover: #FFFFFF;
+  --muse-color-accent: #FFFFFF; --muse-color-accent-hover: #E1E6EB; --muse-color-accent-tint: #E1E6EB;
+  --muse-color-accent-weakest: #07182D; --muse-color-border: #314257; --muse-color-border-interactive: #536070;
+  --muse-color-border-hover: #FFFFFF; --muse-color-border-accent: #FFFFFF; --muse-color-success: #5CAD37;
+  --muse-color-success-secondary: #133305; --muse-color-error: #F54952; --muse-color-error-secondary: #4A080B;
+  --muse-color-warning: #FFA838; --muse-color-warning-secondary: #472C02; --muse-color-info: #0A60FF;
+  --muse-color-info-secondary: #12275C; --muse-color-glow: rgba(10,96,255,0.40);
+}
+
+/* ───────── 3. MARKETO FORM OVERRIDES ───────── */
+.mktoForm, .mktoForm * { font-family: var(--muse-font-family-default) !important; box-sizing: border-box; }
+.mktoForm { width: 100% !important; color: var(--muse-color-text); }
+.mktoForm .mktoFormRow, .mktoForm .mktoFormCol, .mktoForm .mktoFieldWrap,
+.mktoForm .mktoField, .mktoForm .mktoLogicalField { width: 100% !important; float: none !important; margin: 0 !important; }
+.mktoForm .mktoOffset, .mktoForm .mktoGutter { display: none !important; }
+.mktoForm .mktoFormRow { margin-bottom: 16px !important; }
+.mktoForm .mktoLabel {
+  display: block !important; width: auto !important; margin-bottom: 6px !important; padding: 0 !important;
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);
+}
+.mktoForm .mktoAsterix { color: var(--muse-color-error); display: inline; }
+.mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],
+.mktoForm input[type="url"], .mktoForm input[type="number"],
+.mktoForm select.mktoField, .mktoForm textarea.mktoField {
+  width: 100% !important; height: auto !important; padding: 12px 16px !important;
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text); background-color: var(--muse-color-surface);
+  border: 1px solid var(--muse-color-border) !important; border-radius: var(--muse-radius-30) !important;
+  box-shadow: none !important; transition: border-color .15s ease, box-shadow .15s ease;
+  appearance: none; -webkit-appearance: none;
+}
+.mktoForm input::placeholder, .mktoForm textarea::placeholder { color: var(--muse-color-text-subtle); opacity: 1; }
+.mktoForm select.mktoField:invalid, .mktoForm select.mktoField option[value=""] { color: var(--muse-color-text-subtle); }
+.mktoForm input:hover, .mktoForm select.mktoField:hover { border-color: var(--muse-color-border-interactive) !important; }
+.mktoForm input:focus, .mktoForm select.mktoField:focus, .mktoForm textarea:focus {
+  outline: none !important; border-color: var(--muse-color-accent) !important;
+  box-shadow: 0 0 0 3px var(--muse-color-glow) !important;
+}
+.mktoForm select.mktoField {
+  padding-right: 44px !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2307182D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 20px 20px; cursor: pointer;
+}
+.mktoForm .mktoCheckboxList { width: 100% !important; padding: 0 !important; display: flex; align-items: flex-start; gap: 12px; }
+.mktoForm .mktoCheckboxList input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0 0;
+  border: 1px solid var(--muse-color-border-interactive); border-radius: var(--muse-radius-20);
+  background: var(--muse-color-surface); cursor: pointer; position: relative;
+}
+.mktoForm .mktoCheckboxList input[type="checkbox"]:checked { background: var(--muse-color-accent); border-color: var(--muse-color-accent); }
+.mktoForm .mktoCheckboxList input[type="checkbox"]:checked::after {
+  content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px;
+  border: solid var(--muse-color-text-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.mktoForm .mktoCheckboxList + .mktoLabel, .mktoForm .mktoCheckboxList label {
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text); font-weight: var(--muse-font-weight-regular);
+}
+.mktoForm .mktoButtonWrap, .mktoForm .mktoButtonRow { width: 100% !important; margin: 8px 0 0 0 !important; }
+.mktoForm .mktoButtonWrap .mktoButton {
+  width: 100% !important; padding: 14px 24px !important;
+  font-family: var(--muse-font-family-default) !important;
+  font-size: var(--muse-font-size-40); line-height: var(--muse-line-height-30);
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text-on-accent) !important;
+  background: var(--muse-color-accent) !important; background-image: none !important;
+  border: none !important; border-radius: var(--muse-radius-circle) !important;
+  cursor: pointer; transition: background-color .15s ease;
+}
+.mktoForm .mktoButtonWrap .mktoButton:hover, .mktoForm .mktoButtonWrap .mktoButton:focus {
+  background: var(--muse-color-accent-hover) !important;
+}
+.mktoForm .mktoError .mktoErrorMsg {
+  margin-top: 6px; font-size: var(--muse-font-size-20); line-height: var(--muse-line-height-20);
+  color: var(--muse-color-error); background: none; border: none; box-shadow: none; text-shadow: none;
+}
+.mktoForm .mktoField.mktoInvalid { border-color: var(--muse-color-error) !important; }
+
+/* ───────── 4. PAGE LAYOUT ───────── */
+.lp-page {
+  display: flex; flex-wrap: wrap; gap: 48px; min-height: 100vh; padding: 64px;
+  background: var(--muse-color-surface);
+  /* TODO (your team): add bottom-right Cisco Blue glow gradient */
+}
+.lp-hero { flex: 1 1 480px; max-width: 600px; }
+.lp-hero__title {
+  font-size: var(--muse-font-size-130); line-height: var(--muse-line-height-130);
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 24px;
+}
+.lp-hero__intro {
+  font-size: var(--muse-font-size-40); line-height: var(--muse-line-height-50);
+  color: var(--muse-color-text-subtle); margin: 0 0 40px;
+}
+.lp-hero__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+.lp-hero__item { display: flex; gap: 16px; align-items: flex-start; }
+.lp-hero__check {
+  flex: 0 0 auto; color: var(--muse-color-accent); font-weight: var(--muse-font-weight-semibold);
+  font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);
+}
+.lp-hero__item-title {
+  font-size: var(--muse-font-size-40); line-height: var(--muse-line-height-50);
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 6px;
+}
+.lp-hero__item-body {
+  font-size: var(--muse-font-size-40); line-height: var(--muse-line-height-50);
+  color: var(--muse-color-text-subtle); margin: 0;
+}
+.lp-form { flex: 0 1 452px; }
+.lp-form__card { background: var(--muse-color-surface); border-radius: var(--muse-radius-50); padding: 40px; }
+.lp-form__title {
+  font-size: var(--muse-font-size-60); line-height: var(--muse-line-height-60);
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 24px;
+}
+.lp-form__terms {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 24px;
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); text-decoration: none;
+}
+.lp-form__terms:hover { color: var(--muse-color-text-hover); }
+@media (max-width: 900px) {
+  .lp-page { padding: 32px; gap: 32px; }
+  .lp-hero__title { font-size: var(--muse-font-size-110); line-height: var(--muse-line-height-110); }
+  .lp-form { flex: 1 1 100%; }
+}
+</style>

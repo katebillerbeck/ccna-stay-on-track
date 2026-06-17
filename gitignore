@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Don't commit secrets — Munchkin/API keys, etc.
+*.env
+secrets.*
+
+# If the repo lives in a synced folder, keep sync metadata out
+~$*

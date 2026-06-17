@@ -1,54 +1,102 @@
-# Implementation Notes — CCNA Landing Page (Marketo)
-Version: v0.1 · Updated: 2026-06-17 · Author: Kate Billerbeck
+# Implementation Notes — CCNA Landing Page
 
-## Where each file goes
-| File | Destination in Marketo |
-|------|------------------------|
-| `src/head-font.html` | LP template `<head>` — first |
-| `src/head-styles.html` | LP template `<head>` — after the font link |
-| `src/page-body.html` | LP body |
+**Version:** v0.4
 
-## Cascade order (inside head-styles.html)
-scale tokens → color modes → form overrides → page layout.
-Do not reorder; form overrides rely on the mode vars being defined first.
+---
 
-## Building the form (Design Studio → Forms)
-Fields, in order:
-1. First Name (text)
-2. Last Name (text)
-3. Email (email)
+## 1. Where to paste what (Marketo LP editor)
+
+| Code | Destination |
+|------|-------------|
+| `src/head-font.html`   | LP template/page `<head>` |
+| `src/head-styles.html` | LP template/page `<head>`, below the font include |
+| `src/page-body.html`   | LP `<body>` content area |
+
+> Use a **free-form / custom HTML** LP template so Marketo's editable
+> regions don't rewrite/escape your markup. Confirm your instance's
+> template type before pasting (see Pitfall #5).
+
+---
+
+## 2. Building the form (in Marketo, NOT in code)
+
+Build in the **Form editor**, then drop onto the LP via a form element.
+Our CSS styles it; we don't author its markup.
+
+Fields (7 + consent), per `Frame 1`:
+1. First Name
+2. Last Name
+3. Email
 4. Country (select)
-5. Company (text)
+5. Company
 6. Job Role (select)
-7. Will you be testing before February 2027? (select)
-8. Consent (checkbox) — "I would like to receive email communications…"
-9. Submit label: "Enter to win"
+7. Testing Question (select)
+8. Consent checkbox
 
-### Dropdowns
-- Add a non-selectable prompt as the first option ("Select a country", etc.).
-- Use placeholder dummy options for now; swap in real picklist values later —
-  no code change required.
-- Country: consider mapping to Marketo's built-in Country field for the full list.
+- Keep Marketo's **default required-field validation** (user preference — flexibility).
+- The **"Read terms and conditions" link lives in the LP HTML**, not the
+  form — for consistent layout control.
 
-### Required fields
-- Left to Marketo defaults (asterisk + default validation messages).
-- Set required/optional per field in the form editor as requirements firm up.
-- The `error` token styling still applies cleanly when a field validates.
+### After building: swap the Form ID
+`page-body.html` uses placeholder `mktoForm_1234`. Replace `1234` with
+your real Marketo Form ID.
 
-## Embedding
-- Use the Forms 2.0 embed code: `<form id="mktoForm_XXXX">` + `MktoForms2.loadForm(...)`.
-- Replace the placeholder `mktoForm_1234` in page-body.html.
+---
 
-## Terms & conditions link
-- Lives in page-body.html, OUTSIDE the Marketo form (`.lp-form__terms`).
-- Point href at the real T&C URL.
+## 3. Assets → Marketo Design Studio
 
-## Known flags
-- Dropdown chevron stroke hard-coded #07182D (light card). Swap to white-stroke
-  SVG if the form is ever placed in dark mode.
-- `!important` used to beat Marketo's inline styles. If any element resists on
-  live render, add a Forms 2.0 `whenRendered` cleanup callback.
-- Confirm Inter loads under your CSP; self-host via @font-face if blocked.
+Upload and replace these placeholder paths with real Marketo asset URLs
+(all marked `// TODO` in code):
 
-## Changelog
-- 2026-06-17 — Initial notes.
+- `Dark Gradient 1.png` (hero glow overlay)
+- `check.png` (benefit checkmark)
+- `learn-with-cisco-logo.svg` (hero logo)
+
+---
+
+## 4. Marketo Pitfalls (KNOWN TERRAIN — read before debugging)
+
+Ordered by how often they cause pain.
+
+1. **Marketo injects inline styles on form elements.**
+   Forms 2.0 writes inline `style="..."` onto inputs/labels/wrapper at
+   render. Inline beats stylesheet → this is why `.mktoForm` overrides
+   use `!important`. Expect to occasionally need it.
+
+2. **Forms render *after* page load (async).**
+   Form HTML is JS-injected, not in the initial document. Our CSS is in
+   `<head>` so it's ready. If inline styles are stubborn, use the escape
+   hatch: `MktoForms2.whenRendered(function(form){ /* strip/restyle */ });`
+
+3. **The form lives in a separate editor — don't hand-code it.**
+   Build fields in the Form editor; style from our CSS only.
+
+4. **`<select>` dropdowns barely respect CSS.**
+   Chevron handled via SVG data-URI background. The open dropdown list
+   itself is browser-rendered — limited control there.
+
+5. **Editable regions / approve workflow can rewrite HTML.**
+   For a code-heavy custom LP, use a free-form/custom HTML template so
+   Marketo keeps its hands off the markup.
+
+6. **Asset hosting.**
+   Images must be uploaded (Design Studio or other host) and referenced
+   by their Marketo URL. See section 3.
+
+7. **Token escaping (`{{...}}`).**
+   Marketo interprets `{{lead.Field}}` / `{{my.token}}`. Avoid literal
+   double curly braces in copy.
+
+> Why a colleague's Figma Make attempt failed: it over-engineered the
+> output (app directory, Tailwind, framework runtime). None of that
+> survives Marketo. Our vanilla HTML + single CSS block is the fix, not
+> a limitation.
+
+---
+
+## 5. Live-render tuning checklist
+
+- [ ] Gradient `background-size` / `background-position` (started 120% / bottom center)
+- [ ] Confirm `form-card__title` size token (tentatively `font-size-50`)
+- [ ] Confirm form card radius (`radius/50` = 16px assumed)
+- [ ] Verify check PNG crispness at 24px (consider 2x asset for retina)

@@ -1,29 +1,353 @@
 <!DOCTYPE html>
 <!--
+  ============================================================
   preview/index.html — LOCAL PREVIEW ONLY. DO NOT HAND OFF.
-  Assembles the src/ fragments into a valid document so they render
-  in a browser. The real deliverables are the files in src/.
+  Assembles the src/ v0.4 fragments into a valid document so the
+  hero renders in a browser via Live Server.
+
+  - Fonts:  mirrors src/head-font.html
+  - Styles: mirrors src/head-styles.html (tokens + 5 modes + hero)
+  - Body:   mirrors src/page-body.html (hero)
+  - Form:   MOCKED (Marketo injects the real form async; not local)
+
+  Asset paths use ../assets/ for local viewing.
+  The real src/ files keep // TODO Marketo Design Studio URLs.
+  ============================================================
 -->
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CCNA LP — Local Preview</title>
+  <title>CCNA LP — Local Preview (v0.4)</title>
 
-  <!-- Paste contents of src/head-font.html here -->
+  <!-- ===== mirrors src/head-font.html ===== -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <!-- Paste contents of src/head-styles.html here -->
-  <!-- (the whole <style> block) -->
+  <!-- ===== mirrors src/head-styles.html ===== -->
+  <style>
 
+    /* ---------- SCALE TOKENS (subset needed for hero) ---------- */
+    :root {
+      --muse-font-family-default: 'Inter', sans-serif;
+
+      --muse-font-size-30: 16px;    /* body / benefit copy */
+      --muse-line-height-30: 24px;
+      --muse-font-size-50: 24px;    /* form card title (tentative) */
+      --muse-line-height-50: 32px;
+      --muse-font-size-110: 60px;   /* hero heading */
+      --muse-line-height-110: 68px;
+
+      --muse-radius-50: 16px;       /* form card corners */
+    }
+
+    /* ---------- COLOR MODES (hero needs dark + light) ---------- */
+    .muse-dark {
+      --surface: #07182D;
+      --text: #FFFFFF;
+      --text-subtle: rgba(255, 255, 255, 0.85);
+      --accent: #0A60FF;
+    }
+    .muse-light {
+      --surface: #FFFFFF;
+      --text: #07182D;
+      --text-subtle: #536070;
+      --accent: #0A60FF;
+      --border: #DCE2E8;
+    }
+
+    /* ---------- HERO LAYOUT (designed @1440) ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--surface);
+      /* LOCAL path; src/ keeps // TODO Marketo URL */
+      background-image: url('../assets/Dark Gradient 1.png');
+      background-repeat: no-repeat;
+      background-position: bottom center;   /* TUNE ON LIVE RENDER */
+      background-size: 120% auto;           /* TUNE ON LIVE RENDER */
+    }
+
+    .hero__inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 32px 60px 96px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__logo { margin-bottom: 56px; }
+    .hero__logo img { display: block; height: 32px; width: auto; }
+
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 56% 44%;
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* ---------- HERO COPY ---------- */
+    .hero__heading {
+      font-family: var(--muse-font-family-default);
+      font-weight: 600;
+      font-size: var(--muse-font-size-110);   /* 60px */
+      line-height: var(--muse-line-height-110);
+      color: var(--text);
+      margin: 0 0 20px;
+    }
+    .hero__body {
+      font-family: var(--muse-font-family-default);
+      font-weight: 400;
+      font-size: var(--muse-font-size-30);
+      line-height: var(--muse-line-height-30);
+      color: var(--text-subtle);
+      margin: 0 0 40px;
+      max-width: 52ch;
+    }
+
+    /* ---------- BENEFIT LIST ---------- */
+    .benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+    .benefit {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .benefit__check {
+      width: 24px; height: 24px; flex: 0 0 24px;
+      /* LOCAL path; src/ keeps // TODO Marketo URL */
+      background-image: url('../assets/check.png');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      margin-top: 2px;
+    }
+    .benefit__title {
+      font-family: var(--muse-font-family-default);
+      font-weight: 600;
+      font-size: var(--muse-font-size-30);
+      line-height: var(--muse-line-height-30);
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .benefit__body {
+      font-family: var(--muse-font-family-default);
+      font-weight: 400;
+      font-size: var(--muse-font-size-30);
+      line-height: var(--muse-line-height-30);
+      color: var(--text-subtle);
+      margin: 0;
+    }
+
+    /* ---------- FORM CARD ---------- */
+    .form-card {
+      background-color: var(--surface);
+      border-radius: var(--muse-radius-50);
+      padding: 32px;
+      box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.05);
+    }
+    .form-card__title {
+      font-family: var(--muse-font-family-default);
+      font-weight: 600;
+      font-size: var(--muse-font-size-50);
+      line-height: var(--muse-line-height-50);
+      color: var(--text);
+      margin: 0 0 24px;
+    }
+    .form-card__terms {
+      display: inline-block;
+      margin-top: 16px;
+      font-family: var(--muse-font-family-default);
+      font-weight: 500;
+      font-size: var(--muse-font-size-30);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .form-card__terms:hover { text-decoration: underline; }
+
+    /* ---------- MOCK FORM (PREVIEW ONLY — not in src/) ----------
+       Approximates Marketo field layout so you can judge card
+       height, spacing, and column balance. Real form is built in
+       Marketo and styled by your .mktoForm overrides. */
+    .mock-form { display: grid; gap: 16px; }
+    .mock-form label {
+      display: block;
+      font-family: var(--muse-font-family-default);
+      font-weight: 500;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .mock-form input,
+    .mock-form select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 12px 14px;
+      font-family: var(--muse-font-family-default);
+      font-size: 16px;
+      color: var(--text);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;       /* radius/30 approx for inputs */
+      outline: none;
+    }
+    .mock-form select {
+      appearance: none;
+      -webkit-appearance: none;
+      /* chevron mock (real version uses your SVG data-URI) */
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23536070' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .mock-consent {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      align-items: start;
+      font-family: var(--muse-font-family-default);
+      font-size: 13px;
+      color: var(--text-subtle);
+      line-height: 18px;
+    }
+    .mock-consent input { width: 18px; height: 18px; margin-top: 1px; }
+    .mock-submit {
+      margin-top: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      font-family: var(--muse-font-family-default);
+      font-weight: 600;
+      font-size: 16px;
+      color: #FFFFFF;
+      background: var(--accent);
+      border: none;
+      border-radius: 100px;     /* radius/circle — pill button */
+      cursor: pointer;
+    }
+
+    /* ---------- RESPONSIVE (desktop-first, single stack) ---------- */
+    @media (max-width: 960px) {
+      .hero__grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero__inner { padding: 24px 24px 72px; }
+      .hero__body { max-width: none; }
+    }
+
+  </style>
 </head>
+
 <body>
 
-  <!-- Paste contents of src/page-body.html here -->
+  <!-- ===== mirrors src/page-body.html (HERO) ===== -->
+  <section class="muse-dark hero">
+    <div class="hero__inner">
 
-  <!-- ===== FAKE FORM (preview only) ===== -->
-  <!-- Marketo injects the real form async; it won't appear locally.
-       This mock lets you see the card layout/spacing. -->
+      <div class="hero__logo">
+        <!-- LOCAL path; src/ keeps // TODO Marketo URL -->
+        <img src="../assets/learn-with-cisco-logo.svg" alt="Learn with Cisco" />
+      </div>
+
+      <div class="hero__grid">
+
+        <!-- LEFT: hero copy -->
+        <div class="hero__copy">
+          <h1 class="hero__heading">Stay on track for CCNA success</h1>
+          <p class="hero__body">
+            You're already on the way to your CCNA. Finish what you started
+            with expert guidance, curated resources, and a chance to win the
+            CCNA Learning Path for free.
+          </p>
+
+          <ul class="benefits">
+            <li class="benefit">
+              <span class="benefit__check" aria-hidden="true"></span>
+              <div class="benefit__text">
+                <p class="benefit__title">Don't lose momentum</p>
+                <p class="benefit__body">
+                  The current CCNA will get you where you want to be now.
+                  Don't wait for Feb 3, 2027. The current CCNA is recognized
+                  as the gold standard of industry certifications — and within reach.
+                </p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="benefit__check" aria-hidden="true"></span>
+              <div class="benefit__text">
+                <p class="benefit__title">Everything you need</p>
+                <p class="benefit__body">
+                  Find everything you need from the experts who know what it
+                  takes to pass. We've got templates, guides, and more to help
+                  you gain the skills, knowledge, and confidence to succeed.
+                </p>
+              </div>
+            </li>
+            <li class="benefit">
+              <span class="benefit__check" aria-hidden="true"></span>
+              <div class="benefit__text">
+                <p class="benefit__title">A special offer</p>
+                <p class="benefit__body">
+                  Take advantage of special offers on the official Cisco
+                  training materials you need to ace the exam. Watch for
+                  promotions and special offers to help you finish strong
+                  and earn your CCNA.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- RIGHT: form column -->
+        <div class="hero__form-col">
+          <div class="muse-light form-card">
+            <h2 class="form-card__title">Enter to win the CCNA Learning Path for free!</h2>
+
+            <!-- ===== MOCK FORM (preview only) =====
+                 In src/page-body.html this is <form id="mktoForm_1234"></form>
+                 and Marketo injects the real fields. -->
+            <div class="mock-form">
+              <div>
+                <label>First Name</label>
+                <input type="text" placeholder="Input text" />
+              </div>
+              <div>
+                <label>Last Name</label>
+                <input type="text" placeholder="Input text" />
+              </div>
+              <div>
+                <label>Email</label>
+                <input type="email" placeholder="Input text" />
+              </div>
+              <div>
+                <label>Country</label>
+                <select><option>Select Text</option></select>
+              </div>
+              <div>
+                <label>Company</label>
+                <input type="text" placeholder="Input text" />
+              </div>
+              <div>
+                <label>Job Role</label>
+                <select><option>Select Text</option></select>
+              </div>
+              <div>
+                <label>Will you be sitting before Feb 2027?</label>
+                <select><option>Select Text</option></select>
+              </div>
+              <div class="mock-consent">
+                <input type="checkbox" />
+                <span>I would like to receive related communications about
+                Cisco training and certifications. I understand that I can
+                unsubscribe at any time.</span>
+              </div>
+              <button class="mock-submit" type="button">Enter to win</button>
+            </div>
+
+            <!-- Terms link kept in LP HTML (matches src/) -->
+            <a class="form-card__terms" href="#">Read terms and conditions</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
 
 </body>
 </html>

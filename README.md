@@ -3,9 +3,9 @@
 A high-fidelity Adobe Marketo Engage landing page + form for the
 **Learn with Cisco / CCNA** campaign, built on **Cisco MUSE** design tokens.
 
-**Version:** v0.4
+**Version:** v0.5
 **Designed at:** 1440 canvas, desktop-first (single stack <960px)
-**Status:** 🔄 In progress — hero built; form + lower band pending
+**Status:** 🔄 In progress — hero built + local preview tooling; form + lower band pending
 
 ---
 
@@ -22,6 +22,11 @@ Marketo by copy/paste, NOT by compiling/combining multiple files.
 > render pipeline. Vanilla HTML + a single hand-written CSS block using
 > MUSE CSS custom properties is the correct, intentional approach.
 
+**Note on tooling:** the `preview/` folder *does* use Node — but ONLY to
+assemble the `src/` fragments into a viewable page on your machine. That
+Node script is **not** part of the Marketo deliverable. The handoff is
+still plain HTML/CSS. (See "Local Preview" below.)
+
 ---
 
 ## File Map
@@ -32,41 +37,27 @@ Marketo by copy/paste, NOT by compiling/combining multiple files.
 | `src/head-styles.html` | LP `<head>` — single `<style>` block (tokens, 5 modes, form overrides, hero) |
 | `src/page-body.html`   | LP `<body>` — ONE file, comment-sectioned (hero now; lower band next) |
 | *(Marketo Form editor)*| The 7 fields + consent — built in UI, NOT hand-coded |
+| `assets/`              | Source images to upload to Marketo Design Studio |
 | `docs/implementation-notes.md` | Paste locations, form setup, Marketo pitfalls |
 | `docs/tokens-reference.md`     | Typography / radii / color token lookups (5 modes) |
-| `.gitignore` | OS files + secrets exclusions |
+| `preview/`             | **Local-only** preview tooling — NOT handed off |
+| `package.json`         | npm scripts for the local preview (`dev` / `build`) |
+| `.gitignore` | OS files + secrets + `preview/` exclusions |
 
 ---
 
-## Design Tokens (MUSE)
+## Local Preview (for design/tweak work)
 
-- **Font:** Inter — Regular (400), Medium (500), Semibold (600)
-- **Theming:** CSS custom properties scoped to mode classes
-  (`.muse-light`, `.muse-dark`, `.muse-gray`, `.muse-contrast-light`, `.muse-contrast-dark`)
-- **Hero heading:** `--muse-font-size-110` (60px), Semibold
-- **Body / benefit copy:** `--muse-font-size-30`, Regular
-- **Benefit titles:** `--muse-font-size-30`, Semibold
-- **Form card:** `radius/50` (16px), shadow `0 4px 20px rgba(0,0,0,0.05)`
+The `src/` files are fragments and can't be opened directly in a browser.
+A small Node script assembles them into a complete, viewable page.
 
----
+### One-time setup
+1. Install **Node.js** (LTS) — check with `node -v`. No other installs
+   needed (zero dependencies).
+2. Install the **Live Server** extension in VS Code.
+3. Make sure `assets/` contains `check.png`, `Dark Gradient 1.png`, and
+   the logo (or use a text placeholder for the logo).
 
-## Status Tracker
-
-| Section | Status |
-|---------|--------|
-| Tokens (typography, radii, 5 color modes) | ✅ Done |
-| Marketo form overrides (`.mktoForm` + `!important`) | ✅ Done |
-| Hero (logo, heading, body, 3 benefits, form column) | ✅ Done (v0.4) |
-| Gradient overlay | ⚠️ Approx — tune on live render |
-| Lower "Reaching CCNA…" band + icon cards | ⬜ Next |
-| Form built in Marketo UI (7 fields + consent) | ⬜ Pending |
-| Asset URLs → Marketo Design Studio | ⬜ Pending (TODOs in code) |
-| Real Form ID swapped in | ⬜ Pending |
-
----
-
-## Version Control
-
-Local Git for development; SharePoint folder for backup/sharing as a
-stopgap until GitHub access is granted. Each source file carries a
-changelog header.
+### Daily workflow
+```bash
+npm run dev          # watches src/, rebuilds preview/index.html on save

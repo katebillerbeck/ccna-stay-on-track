@@ -1,0 +1,143 @@
+/*
+  ============================================================
+  preview/build-preview.js — LOCAL PREVIEW BUILDER
+  Assembles the src/ fragments into preview/index.html so the
+  hero renders in a browser (Live Server). NOT a Marketo build
+  step — this never ships and only exists for local design work.
+
+  Usage:
+    node preview/build-preview.js          (build once)
+    node preview/build-preview.js --watch   (rebuild on save)
+
+  What it does:
+    1. Reads src/head-font.html, src/head-styles.html, src/page-body.html
+    2. Swaps Marketo placeholder asset URLs -> local ../assets/ paths
+    3. Replaces the empty Marketo <form> with a mock form for layout
+    4. Wraps it all in a valid HTML document
+  ============================================================
+*/
+
+const fs = require('fs');
+const path = require('path');
+
+// Resolve paths relative to project root (one level up from /preview)
+const ROOT = path.resolve(__dirname, '..');
+const SRC = (f) => path.join(ROOT, 'src', f);
+const OUT = path.join(__dirname, 'index.html');
+
+// --- Files to assemble ---
+const FONT_FILE   = SRC('head-font.html');
+const STYLES_FILE = SRC('head-styles.html');
+const BODY_FILE   = SRC('page-body.html');
+
+// --- Asset URL swaps: Marketo placeholder -> local preview path ---
+// Keeps src/ clean; only the generated preview uses local paths.
+const ASSET_SWAPS = [
+  [/url\(['"]?Dark Gradient 1\.png['"]?\)/g, "url('../assets/Dark Gradient 1.png')"],
+  [/url\(['"]?check\.png['"]?\)/g,           "url('../assets/check.png')"],
+  [/src=['"]learn-with-cisco-logo\.svg['"]/g, "src='../assets/learn-with-cisco-logo.svg'"],
+];
+
+// --- Mock form markup (replaces the empty Marketo <form>) ---
+// Uses .mock-* classes (NOT .mktoForm) so your real overrides
+// don't apply — this is purely to judge card layout/spacing.
+const MOCK_FORM = `
+            <div class="mock-form">
+              <div><label>First Name</label><input type="text" placeholder="Input text" /></div>
+              <div><label>Last Name</label><input type="text" placeholder="Input text" /></div>
+              <div><label>Email</label><input type="email" placeholder="Input text" /></div>
+              <div><label>Country</label><select><option>Select Text</option></select></div>
+              <div><label>Company</label><input type="text" placeholder="Input text" /></div>
+              <div><label>Job Role</label><select><option>Select Text</option></select></div>
+              <div><label>Will you be sitting before Feb 2027?</label><select><option>Select Text</option></select></div>
+              <div class="mock-consent">
+                <input type="checkbox" />
+                <span>I would like to receive related communications about Cisco
+                training and certifications. I understand that I can unsubscribe at any time.</span>
+              </div>
+              <button class="mock-submit" type="button">Enter to win</button>
+            </div>`;
+
+// --- Mock-form CSS (preview-only; appended after src styles) ---
+const MOCK_FORM_CSS = `
+  <style>
+    /* MOCK FORM (preview only) — not part of src/ */
+    .mock-form { display: grid; gap: 16px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:500; font-size:14px; color: var(--text); margin-bottom:6px; }
+    .mock-form input, .mock-form select {
+      width:100%; box-sizing:border-box; padding:12px 14px;
+      font-family: var(--muse-font-family-default); font-size:16px; color: var(--text);
+      background:#fff; border:1px solid var(--border); border-radius:8px; outline:none;
+    }
+    .mock-form select {
+      appearance:none; -webkit-appearance:none; padding-right:36px;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23536070' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat:no-repeat; background-position:right 14px center;
+    }
+    .mock-consent { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start;
+      font-family: var(--muse-font-family-default); font-size:13px; color: var(--text-subtle); line-height:18px; }
+    .mock-consent input { width:18px; height:18px; margin-top:1px; }
+    .mock-submit { margin-top:8px; width:100%; padding:14px 20px; font-family: var(--muse-font-family-default);
+      font-weight:600; font-size:16px; color:#fff; background: var(--accent); border:none; border-radius:100px; cursor:pointer; }
+  </style>`;
+
+function applySwaps(str) {
+  return ASSET_SWAPS.reduce((acc, [re, rep]) => acc.replace(re, rep), str);
+}
+
+function readFragment(file, label) {
+  if (!fs.existsSync(file)) {
+    console.error(`  ⚠ Missing ${label}: ${path.relative(ROOT, file)} — inserting placeholder.`);
+    return `<!-- MISSING: ${label} (${path.relative(ROOT, file)}) -->`;
+  }
+  return applySwaps(fs.readFileSync(file, 'utf8'));
+}
+
+function build() {
+  const font   = readFragment(FONT_FILE,   'head-font.html');
+  const styles = readFragment(STYLES_FILE, 'head-styles.html');
+  let   body   = readFragment(BODY_FILE,   'page-body.html');
+
+  // Replace the empty Marketo form with the mock form for preview
+  body = body.replace(/<form id="mktoForm_\d+"><\/form>/, MOCK_FORM);
+
+  const html = `<!DOCTYPE html>
+<!--
+  AUTO-GENERATED by preview/build-preview.js — DO NOT EDIT BY HAND.
+  Edit the real fragments in src/ and re-run the script.
+  LOCAL PREVIEW ONLY — never hand this off.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCNA LP — Local Preview (auto-built)</title>
+${font}
+${styles}
+${MOCK_FORM_CSS}
+</head>
+<body>
+${body}
+</body>
+</html>`;
+
+  fs.writeFileSync(OUT, html);
+  const stamp = new Date().toLocaleTimeString();
+  console.log(`  ✓ [${stamp}] Preview rebuilt → ${path.relative(ROOT, OUT)}`);
+}
+
+// --- Run: once, or in watch mode ---
+const watch = process.argv.includes('--watch');
+
+build();
+
+if (watch) {
+  console.log('  👀 Watching src/ for changes… (Ctrl+C to stop)');
+  [FONT_FILE, STYLES_FILE, BODY_FILE].forEach((file) => {
+    if (fs.existsSync(file)) {
+      fs.watch(file, { persistent: true }, () => {
+        try { build(); } catch (e) { console.error('  ✗ Build error:', e.message); }
+      });
+    }
+  });
+}

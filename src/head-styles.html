@@ -10,6 +10,11 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.7  2026-06-18  Added .section-band scaffold (head + 3-col grid) for the
+                       Free resources + Exam day sections. Card icon → 48px.
+     v0.6  2026-06-18  Added reusable Resource card component (.card) with
+                       outline + fill-light variants. Mode-driven; variant
+                       only swaps background fill.
      v0.5  2026-06-18  Added Callout section styles (gray card, vertical
                        divider, "Register today" text-button link).
      v0.4  2026-06-18  Layout: .lp-page 120px side padding + space-between +
@@ -437,6 +442,103 @@ body,
       width: 100%; padding-left: 0; padding-top: 24px; margin-top: 24px;
       border-left: none; border-top: 1px solid var(--muse-color-border);
     }
+  }
+
+  /* ---------- RESOURCE CARD (reusable component) ----------
+     Mode-driven: text/border/accent come from semantic tokens, so the card
+     inherits whatever .muse-{mode} its parent section sets. Variants differ
+     only by background fill.
+       .card.card--outline      -> transparent (use on a dark section -> white text)
+       .card.card--fill-light   -> filled with --muse-color-surface (use on light)
+     Parts: .card__icon (50px) · .card__title (20/-50) · .card__body (16/-30)
+            · .card__cta ("… ›" accent text-button). More variants can be added
+            as .card--<name> overriding background/border only. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    padding: 24px;                                  /* size-70 */
+    border: 1px solid var(--muse-color-border);
+    border-radius: var(--muse-radius-40);           /* 12px */
+    background: transparent;
+  }
+  .card__icon {
+    width: 48px; height: 48px; display: block;
+    object-fit: contain; object-position: left center; /* keep gradient SVG aspect */
+    margin-bottom: 12px;                            /* icon → text gap */
+  }
+  .card__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-50);            /* 20px */
+    line-height: var(--muse-line-height-50);        /* 28px */
+    font-weight: var(--muse-font-weight-regular);
+    color: var(--muse-color-text);
+  }
+  .card__body {
+    margin: 8px 0 0;                                /* 8px gap title → body */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);            /* 16px */
+    line-height: var(--muse-line-height-30);        /* 24px */
+    color: var(--muse-color-text);
+  }
+  .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;                               /* 16px gap text → CTA */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);            /* 16px */
+    line-height: var(--muse-line-height-30);        /* 24px */
+    font-weight: var(--muse-font-weight-semibold);
+    color: var(--muse-color-accent);                /* Cisco Blue #0A60FF (both modes) */
+    text-decoration: none;
+  }
+  .card__cta:hover { color: var(--muse-color-accent-hover); }
+
+  /* Variants */
+  .card--outline { background: transparent; }
+  .card--fill-light { background: var(--muse-color-surface); }
+
+  /* ---------- CARD SECTIONS (shared scaffold) ----------
+     .section-band pulls its bg from the section's .muse-{mode}:
+       Free resources = .muse-dark (surface #07182D, outline cards, white text)
+       Exam day       = .muse-light (surface #FFFFFF, fill-light cards, dark text)
+     Heading reuses the 36px/-90 medium style; cards sit in a 3-col grid. */
+  .section-band {
+    background-color: var(--muse-color-surface);
+    padding: 64px 120px;                            /* px-120 / py-64, per Figma */
+  }
+  .section-head {
+    max-width: 792px;
+    margin: 0 auto 48px;                            /* 48px gap head → grid */
+    text-align: center;
+  }
+  .section-head__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-90);           /* 36px */
+    line-height: var(--muse-line-height-90);       /* 44px */
+    font-weight: var(--muse-font-weight-medium);
+    color: var(--muse-color-text);
+  }
+  .section-head__subhead {
+    margin: 12px 0 0;                              /* 12px gap title → subhead */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);           /* 16px */
+    line-height: var(--muse-line-height-30);       /* 24px */
+    color: var(--muse-color-text);
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .section-band { padding: 48px 24px; }
+    .section-head { margin-bottom: 40px; }
+    .section-grid { grid-template-columns: 1fr; }
   }
 
 </style>

@@ -74,10 +74,44 @@ Font family: Inter. Weights: Regular 400, Medium 500, Semibold 600.
 |-------|-------|-------|-------|
 | `--muse-campaign-accent` | `#02C8FF` | CCNA timeline circles + connector line | **Off-palette.** Approved for the CCNA "closer than you think" campaign only. NOT a core MUSE semantic token. Page-wide scope. Distinct from `--accent` (`#0A60FF` Cisco Blue). |
 
-## Machine-readable companion
-`docs/tokens.json` — same tokens in **W3C DTCG format** (`$type`/`$value`,
-`{alias}` refs). Imports into Tokens Studio (Figma) + Style Dictionary. This
-`.md` stays the prose source of truth; keep the two in sync when values change.
+## Machine-readable companions
+Two JSON files carry the **same 189 tokens** in different formats. This `.md`
+stays the prose source of truth; keep all three in sync when values change.
+`tokens.studio.json` is generated from `tokens.json` (see "Regenerating" below) —
+edit the DTCG file, then re-run the converter rather than hand-editing both.
+
+| File | Format | Use it for | Tokens Studio "Token Format" setting |
+|------|--------|-----------|--------------------------------------|
+| `docs/tokens.json` | **W3C DTCG** (`$value`/`$type`, `{alias}` refs) | Portable standard; Style Dictionary; Tokens Studio **if** DTCG mode is on | **DTCG** |
+| `docs/tokens.studio.json` | **Tokens Studio legacy** (`value`/`type`; types like `fontSizes`, `borderRadius`) | Importing into Figma via Tokens Studio with zero settings changes | **Legacy** (default) |
+
+### Importing into Figma (Tokens Studio)
+1. Plugin → **Tools → Load from file/folder** → pick `tokens.studio.json`.
+2. It loads one set, **`global`**, containing everything (flat layout — each color
+   mode lands as its own variable group, e.g. `color/light/surface`,
+   `color/dark/surface`).
+3. **Apply** the `global` set, then **Create/update variables** to populate Figma.
+
+> ⚠️ **"Nothing imports" gotcha:** the file format must match the plugin's
+> **Settings → Token Format** toggle. DTCG file + Legacy mode (or vice-versa)
+> loads silently with **zero** tokens. `tokens.json` needs DTCG mode;
+> `tokens.studio.json` needs Legacy (the default).
+> Want true variable **modes** (one `surface` that switches per mode) instead of
+> the flat per-mode groups? That needs a one-set-per-mode build + `$themes` —
+> ask and it can be regenerated.
+
+### Regenerating `tokens.studio.json`
+It's generated from `tokens.json` by `tools/build-tokens-studio.js` (maps
+`$value`/`$type` → `value`/`type`, DTCG types → Tokens Studio types, wraps
+everything in the `global` set with `$metadata.tokenSetOrder`). After editing
+`tokens.json`, regenerate so the two don't drift:
+
+```bash
+npm run tokens:studio        # or: node tools/build-tokens-studio.js
+```
+
+Edit **`tokens.json`** (the DTCG source of truth), never `tokens.studio.json`
+by hand — it's overwritten on every run.
 
 ## Usage rule
 Components reference only `var(--muse-color-*)` semantic tokens — never raw hex.

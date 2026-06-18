@@ -53,7 +53,10 @@ and is NOT handed off.
 | `src/page-body.html`   | LP `<body>` — one comment-sectioned file (hero + timeline) | ✅ |
 | `assets/`              | Source images for Marketo Design Studio upload | ✅ |
 | `docs/implementation-notes.md` | HOW to build in Marketo (paste locations, form setup, pitfalls) | ✅ |
-| `docs/tokens-reference.md`     | Token lookup tables (type, radii, 5 color modes, campaign accent) | ✅ |
+| `docs/tokens-reference.md`     | Token lookup tables (type, radii, 5 color modes, campaign accent) + JSON usage notes | ✅ |
+| `docs/tokens.json`             | All tokens, **W3C DTCG** format (Style Dictionary / Tokens Studio DTCG mode) | ✅ |
+| `docs/tokens.studio.json`     | All tokens, **Tokens Studio legacy** format — imports to Figma variables (generated, do not hand-edit) | ✅ |
+| `tools/build-tokens-studio.js` | Regenerates `tokens.studio.json` from `tokens.json` (`npm run tokens:studio`) | ❌ local only |
 | `docs/project-context.md`      | THIS FILE — portable project snapshot | ✅ |
 | `README.md`            | Overview + local preview workflow | ✅ |
 | `preview/build-preview.js` | Node script: assembles src/ → preview/index.html | ❌ local only |
@@ -130,9 +133,27 @@ and is NOT handed off.
 - NOTE: design copy reads "and its free!" (typo); built as "and it's free!".
   `.callout__cta` href is a `// TODO` placeholder.
 
-### Remaining sections below the Callout
-- Not yet built: Free resources (6 dark cards), Be your best on exam day
-  (3 cards), Finish strong CTA. TBD.
+### Resource card component (DONE — 2026-06-18)
+- `.card` + `.card--outline` (transparent) / `.card--fill-light` (surface fill).
+  Mode-driven: text/border/accent are semantic tokens, so a card inherits its
+  section's `.muse-{mode}`. Parts: `.card__icon` (48px), `__title` (20/-50),
+  `__body` (16/-30), `__cta` (accent "… ›"). CTA uses `--muse-color-accent`
+  (#0A60FF both modes) to match Figma's pinned Cisco-blue link.
+
+### Free resources "Advance and enhance your learning…" (DONE — 2026-06-18)
+- `.section-band.muse-dark` (surface #07182D) + `.section-head` + `.section-grid`
+  (3-col). 6 outline cards (Exam topics, Videos, Cisco U. tutorials, Podcasts,
+  Community discussions, CML Free).
+- Icons: real gradient SVGs pulled from Figma Dev Mode → `assets/icon-*.svg`
+  (exam-topics, videos, cisco-u-tutorials, podcasts, community, cml-free).
+  // TODO: upload to Marketo Design Studio + swap URLs. All card hrefs are TODO.
+
+### Be your best on exam day (DONE — 2026-06-18)
+- `.section-band.muse-light` + `.section-grid`. 3 fill-light cards (no icons):
+  Cisco Exam Safeguard, Cisco U. CCNA Learning Path, CCNA practice exam.
+
+### Remaining sections
+- Not yet built: top CLN nav, Finish strong CTA (full-bleed photo). TBD.
 
 ---
 

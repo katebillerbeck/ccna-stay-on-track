@@ -35,6 +35,9 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.6  2026-06-18  Added reusable Resource card component (.card) with
+                       outline + fill-light variants. Mode-driven; variant
+                       only swaps background fill.
      v0.5  2026-06-18  Added Callout section styles (gray card, vertical
                        divider, "Register today" text-button link).
      v0.4  2026-06-18  Layout: .lp-page 120px side padding + space-between +
@@ -464,6 +467,103 @@ body,
     }
   }
 
+  /* ---------- RESOURCE CARD (reusable component) ----------
+     Mode-driven: text/border/accent come from semantic tokens, so the card
+     inherits whatever .muse-{mode} its parent section sets. Variants differ
+     only by background fill.
+       .card.card--outline      -> transparent (use on a dark section -> white text)
+       .card.card--fill-light   -> filled with --muse-color-surface (use on light)
+     Parts: .card__icon (50px) · .card__title (20/-50) · .card__body (16/-30)
+            · .card__cta ("… ›" accent text-button). More variants can be added
+            as .card--<name> overriding background/border only. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    box-sizing: border-box;
+    padding: 24px;                                  /* size-70 */
+    border: 1px solid var(--muse-color-border);
+    border-radius: var(--muse-radius-40);           /* 12px */
+    background: transparent;
+  }
+  .card__icon {
+    width: 48px; height: 48px; display: block;
+    object-fit: contain; object-position: left center; /* keep gradient SVG aspect */
+    margin-bottom: 12px;                            /* icon → text gap */
+  }
+  .card__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-50);            /* 20px */
+    line-height: var(--muse-line-height-50);        /* 28px */
+    font-weight: var(--muse-font-weight-regular);
+    color: var(--muse-color-text);
+  }
+  .card__body {
+    margin: 8px 0 0;                                /* 8px gap title → body */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);            /* 16px */
+    line-height: var(--muse-line-height-30);        /* 24px */
+    color: var(--muse-color-text);
+  }
+  .card__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;                               /* 16px gap text → CTA */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);            /* 16px */
+    line-height: var(--muse-line-height-30);        /* 24px */
+    font-weight: var(--muse-font-weight-semibold);
+    color: var(--muse-color-accent);                /* Cisco Blue #0A60FF (both modes) */
+    text-decoration: none;
+  }
+  .card__cta:hover { color: var(--muse-color-accent-hover); }
+
+  /* Variants */
+  .card--outline { background: transparent; }
+  .card--fill-light { background: var(--muse-color-surface); }
+
+  /* ---------- CARD SECTIONS (shared scaffold) ----------
+     .section-band pulls its bg from the section's .muse-{mode}:
+       Free resources = .muse-dark (surface #07182D, outline cards, white text)
+       Exam day       = .muse-light (surface #FFFFFF, fill-light cards, dark text)
+     Heading reuses the 36px/-90 medium style; cards sit in a 3-col grid. */
+  .section-band {
+    background-color: var(--muse-color-surface);
+    padding: 64px 120px;                            /* px-120 / py-64, per Figma */
+  }
+  .section-head {
+    max-width: 792px;
+    margin: 0 auto 48px;                            /* 48px gap head → grid */
+    text-align: center;
+  }
+  .section-head__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-90);           /* 36px */
+    line-height: var(--muse-line-height-90);       /* 44px */
+    font-weight: var(--muse-font-weight-medium);
+    color: var(--muse-color-text);
+  }
+  .section-head__subhead {
+    margin: 12px 0 0;                              /* 12px gap title → subhead */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);           /* 16px */
+    line-height: var(--muse-line-height-30);       /* 24px */
+    color: var(--muse-color-text);
+  }
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .section-band { padding: 48px 24px; }
+    .section-head { margin-bottom: 40px; }
+    .section-grid { grid-template-columns: 1fr; }
+  }
+
 </style>
 
   <style>
@@ -505,6 +605,9 @@ body,
                Replace mktoForm_1234 with the real form ID + embed snippet.
      ------------------------------------------------------------
      CHANGELOG
+     v0.8  2026-06-18  Added TEMPORARY demo of Resource card variants
+                       (outline / fill-light) — remove when the dark
+                       "free resources" + light "exam day" sections are built.
      v0.7  2026-06-18  Added Callout section ("CCNA Prep is packed with
                        resources") after the timeline.
      v0.2  2026-06-17  Added hero structure + terms link outside the form.
@@ -631,6 +734,87 @@ body,
       <!-- // TODO: point href at the real registration destination -->
       <a class="callout__cta" href="#">Register today <span aria-hidden="true">›</span></a>
     </div>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ FREE RESOURCES: "Advance and enhance your learning…" ============
+     Dark section (.muse-dark) → outline cards inherit white text + subtle border.
+     // TODO: all card hrefs are placeholders — point at real destinations.
+     // TODO: icons are SVGs in assets/ for preview; upload to Marketo Design
+              Studio and swap to their Marketo URLs.
+     ============================================================================ -->
+<section class="muse-dark section-band">
+  <div class="section-head">
+    <h2 class="section-head__title">Advance and enhance your learning with free resources</h2>
+    <p class="section-head__subhead">Take advantage of free Cisco study resources to fill in the gaps and meet your CCNA goals.</p>
+  </div>
+  <div class="section-grid">
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-exam-topics.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">Exam topics</h3>
+      <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
+      <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-videos.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">Videos</h3>
+      <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
+      <a class="card__cta" href="#">Watch videos <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-cisco-u-tutorials.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">Cisco U. tutorials</h3>
+      <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
+      <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-podcasts.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">Podcasts</h3>
+      <p class="card__body">Listen to conversations with experts and real-world career advice.</p>
+      <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-community.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">Community discussions</h3>
+      <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
+      <a class="card__cta" href="#">Join discussions <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src='../assets/icon-cml-free.svg' alt="" aria-hidden="true" />
+      <h3 class="card__title">CML Free</h3>
+      <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
+      <a class="card__cta" href="#">Download now <span aria-hidden="true">›</span></a>
+    </article>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ BE YOUR BEST ON EXAM DAY ========================================
+     Light section (.muse-light) → fill-light cards (white fill, dark text).
+     No icons in this section. // TODO: card hrefs are placeholders.
+     ============================================================================ -->
+<section class="muse-light section-band">
+  <div class="section-head">
+    <h2 class="section-head__title">Be your best on exam day</h2>
+    <p class="section-head__subhead">Your career-defining moment is on the horizon. Be ready to cross the finish line.</p>
+  </div>
+  <div class="section-grid">
+    <article class="card card--fill-light">
+      <h3 class="card__title">Cisco Exam Safeguard</h3>
+      <p class="card__body">Lock in an exam retake at no extra cost. Boost confidence, remove anxiety, and get a second chance at success.</p>
+      <a class="card__cta" href="#">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <h3 class="card__title">Cisco U. CCNA Learning Path</h3>
+      <p class="card__body">Get full access to a structured learning experience that includes hands-on labs, designed to help you secure your CCNA.</p>
+      <a class="card__cta" href="#">Explore CCNA Learning Path <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <h3 class="card__title">CCNA practice exam</h3>
+      <p class="card__body">Test your knowledge and skills with a simulated exam experience to reach exam readiness.</p>
+      <a class="card__cta" href="#">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
+    </article>
   </div>
 </section>
 <!-- ============================================================================ -->

@@ -8,6 +8,12 @@
                Replace mktoForm_1234 with the real form ID + embed snippet.
      ------------------------------------------------------------
      CHANGELOG
+     v0.9  2026-06-18  Built Free resources (6 outline cards on dark) + Be your
+                       best on exam day (3 fill-light cards on light) using the
+                       .card component + .section-band scaffold. Removed the
+                       temporary card demo. Real gradient icon SVGs in assets/.
+     v0.8  2026-06-18  Added TEMPORARY demo of Resource card variants
+                       (outline / fill-light) — replaced in v0.9.
      v0.7  2026-06-18  Added Callout section ("CCNA Prep is packed with
                        resources") after the timeline.
      v0.2  2026-06-17  Added hero structure + terms link outside the form.
@@ -119,6 +125,87 @@
       <!-- // TODO: point href at the real registration destination -->
       <a class="callout__cta" href="#">Register today <span aria-hidden="true">›</span></a>
     </div>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ FREE RESOURCES: "Advance and enhance your learning…" ============
+     Dark section (.muse-dark) → outline cards inherit white text + subtle border.
+     // TODO: all card hrefs are placeholders — point at real destinations.
+     // TODO: icons are SVGs in assets/ for preview; upload to Marketo Design
+              Studio and swap to their Marketo URLs.
+     ============================================================================ -->
+<section class="muse-dark section-band">
+  <div class="section-head">
+    <h2 class="section-head__title">Advance and enhance your learning with free resources</h2>
+    <p class="section-head__subhead">Take advantage of free Cisco study resources to fill in the gaps and meet your CCNA goals.</p>
+  </div>
+  <div class="section-grid">
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-exam-topics.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Exam topics</h3>
+      <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
+      <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-videos.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Videos</h3>
+      <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
+      <a class="card__cta" href="#">Watch videos <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-cisco-u-tutorials.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Cisco U. tutorials</h3>
+      <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
+      <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-podcasts.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Podcasts</h3>
+      <p class="card__body">Listen to conversations with experts and real-world career advice.</p>
+      <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-community.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Community discussions</h3>
+      <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
+      <a class="card__cta" href="#">Join discussions <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--outline">
+      <img class="card__icon" src="icon-cml-free.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">CML Free</h3>
+      <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
+      <a class="card__cta" href="#">Download now <span aria-hidden="true">›</span></a>
+    </article>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ BE YOUR BEST ON EXAM DAY ========================================
+     Light section (.muse-light) → fill-light cards (white fill, dark text).
+     No icons in this section. // TODO: card hrefs are placeholders.
+     ============================================================================ -->
+<section class="muse-light section-band">
+  <div class="section-head">
+    <h2 class="section-head__title">Be your best on exam day</h2>
+    <p class="section-head__subhead">Your career-defining moment is on the horizon. Be ready to cross the finish line.</p>
+  </div>
+  <div class="section-grid">
+    <article class="card card--fill-light">
+      <h3 class="card__title">Cisco Exam Safeguard</h3>
+      <p class="card__body">Lock in an exam retake at no extra cost. Boost confidence, remove anxiety, and get a second chance at success.</p>
+      <a class="card__cta" href="#">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <h3 class="card__title">Cisco U. CCNA Learning Path</h3>
+      <p class="card__body">Get full access to a structured learning experience that includes hands-on labs, designed to help you secure your CCNA.</p>
+      <a class="card__cta" href="#">Explore CCNA Learning Path <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <h3 class="card__title">CCNA practice exam</h3>
+      <p class="card__body">Test your knowledge and skills with a simulated exam experience to reach exam readiness.</p>
+      <a class="card__cta" href="#">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
+    </article>
   </div>
 </section>
 <!-- ============================================================================ -->

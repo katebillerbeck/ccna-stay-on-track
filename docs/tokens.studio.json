@@ -779,30 +779,10 @@
         },
         "type": "typography"
       },
-      "30-semibold": {
-        "value": {
-          "fontFamily": "{font.family.default}",
-          "fontWeight": "{font.weight.semibold}",
-          "fontSize": "{font.size.30}",
-          "lineHeight": "{font.lineHeight.30}",
-          "letterSpacing": "0px"
-        },
-        "type": "typography"
-      },
       "50": {
         "value": {
           "fontFamily": "{font.family.default}",
           "fontWeight": "{font.weight.regular}",
-          "fontSize": "{font.size.50}",
-          "lineHeight": "{font.lineHeight.50}",
-          "letterSpacing": "0px"
-        },
-        "type": "typography"
-      },
-      "50-semibold": {
-        "value": {
-          "fontFamily": "{font.family.default}",
-          "fontWeight": "{font.weight.semibold}",
           "fontSize": "{font.size.50}",
           "lineHeight": "{font.lineHeight.50}",
           "letterSpacing": "0px"
@@ -825,6 +805,26 @@
           "fontWeight": "{font.weight.medium}",
           "fontSize": "{font.size.90}",
           "lineHeight": "{font.lineHeight.90}",
+          "letterSpacing": "0px"
+        },
+        "type": "typography"
+      },
+      "30-semibold": {
+        "value": {
+          "fontFamily": "{font.family.default}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.30}",
+          "lineHeight": "{font.lineHeight.30}",
+          "letterSpacing": "0px"
+        },
+        "type": "typography"
+      },
+      "50-semibold": {
+        "value": {
+          "fontFamily": "{font.family.default}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.50}",
+          "lineHeight": "{font.lineHeight.50}",
           "letterSpacing": "0px"
         },
         "type": "typography"

@@ -4,8 +4,12 @@
   "private": true,
   "description": "Local preview tooling for the CCNA 'Stay on Track' Marketo landing page. Assembles src/ fragments into a browser-viewable page. NOT a Marketo build step.",
   "scripts": {
-    "build": "node preview/build-preview.js",
-    "dev": "node preview/build-preview.js --watch",
+    "build": "node preview/build-preview.js v1",
+    "dev": "node preview/build-preview.js v1 --watch",
+    "build:v2": "node preview/build-preview.js v2",
+    "dev:v2": "node preview/build-preview.js v2 --watch",
+    "export:v1": "node preview/build-preview.js export v1",
+    "export:v2": "node preview/build-preview.js export v2",
     "tokens:studio": "node tools/build-tokens-studio.js"
   },
   "license": "UNLICENSED"

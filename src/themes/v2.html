@@ -1,0 +1,38 @@
+<!-- ============================================================
+     THEME: v2  (alternate design option)
+     ------------------------------------------------------------
+     RAW CSS only — NO <style> wrapper. The build splices this in
+     just before the FINAL </style> of head-styles.html, so every
+     rule here lands LAST in the cascade and overrides the base.
+
+     ── HOW TO OVERRIDE (read before editing) ──
+     • Color tokens live on the MODE CLASSES (.muse-dark, .muse-light,
+       .muse-gray, .muse-contrast-*), NOT on :root. To recolor, you
+       MUST re-declare the token on the same mode class(es). A :root
+       override will NOT win, because the closest ancestor (the mode
+       class on the section) sets the value the element inherits.
+     • Scale tokens (font sizes, radii) ARE on :root — override those
+       on :root.
+     • For one-off layout/look tweaks, just write a normal rule for
+       the selector; it wins by being later in the cascade.
+
+     The examples below are LIVE so you can confirm the v2 pipeline
+     renders (npm run build:v2 → open preview/v2.html). Replace them
+     with the real v2 design. Delete this file's examples to make v2
+     identical to v1.
+     ============================================================ -->
+
+/* EXAMPLE — recolor the accent across the modes this page uses.
+   (The page wrapper is .muse-dark; the form card is .muse-light.) */
+.muse-dark,
+.muse-light,
+.muse-gray {
+  --muse-color-accent: #00BCEB;        /* Cisco cyan instead of #0A60FF */
+  --muse-color-accent-hover: #0098C4;
+}
+
+/* EXAMPLE — softer corners via the scale token (on :root). */
+:root {
+  --muse-radius-40: 16px;   /* was 12px */
+  --muse-radius-50: 20px;   /* was 16px */
+}

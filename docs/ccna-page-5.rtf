@@ -151,6 +151,17 @@ body,\
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);\
   color: var(--muse-color-text); font-weight: var(--muse-font-weight-regular);\
 \}\
+/* Consent row: undo Marketo's inline positioning/width so the opt-in text\
+   stays inside the card (was escaping to the right of the form). */\
+.mktoForm .mktoFormRow,\
+.mktoForm .mktoFieldWrap,\
+.mktoForm .mktoCheckboxList,\
+.mktoForm .mktoCheckboxList label \{\
+  position: static !important; float: none !important;\
+  left: auto !important; top: auto !important;\
+  margin-left: 0 !important; max-width: 100% !important;\
+\}\
+.mktoForm .mktoCheckboxList label \{ width: auto !important; \}   /* wrap beside the box, inside the card */\
 .mktoForm .mktoButtonWrap, .mktoForm .mktoButtonRow \{ width: 100% !important; margin: 16px 0 0 0 !important; \}\
 .mktoForm .mktoButtonWrap .mktoButton \{\
   width: 100% !important; padding: 10px 20px !important;   /* per Figma */\

@@ -70,6 +70,7 @@
 }
 
 /* ───────── BASE FONT (ensures Inter cascades everywhere) ───────── */
+body { margin: 0; }   /* kill default 8px margin → no white frame around the dark page */
 body,
 .lp-page,
 .timeline {
@@ -204,7 +205,8 @@ body,
 
 /* ───────── 4. PAGE LAYOUT ───────── */
 .lp-page {
-  display: flex; flex-wrap: wrap; gap: 48px; min-height: 100vh; padding: 64px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 64px; min-height: 100vh; padding: 80px 120px;   /* 120px side padding, per Figma */
   /* Dark surface + bottom Cisco-blue glow. Color first, gradient image layered on top. */
   background-color: var(--muse-color-surface);
   background-image: url('../assets/dark-gradient.png'); /* // TODO: swap to Marketo Design Studio URL for "Dark Gradient 1.png" */
@@ -212,7 +214,7 @@ body,
   background-position: bottom center;
   background-size: 120%;
 }
-.lp-hero { flex: 1 1 480px; max-width: 600px; }
+.lp-hero { flex: 0 1 486px; }   /* 486px text column, per Figma */
 .lp-hero__title {
   font-size: var(--muse-font-size-120); line-height: var(--muse-line-height-120);   /* 60 / 68, per Figma */
   font-weight: var(--muse-font-weight-medium); color: var(--muse-color-text); margin: 0 0 12px;
@@ -222,7 +224,7 @@ body,
   color: var(--muse-color-text-subtle); margin: 0 0 24px;
 }
 .lp-hero__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.lp-hero__item { display: flex; gap: 16px; align-items: flex-start; }
+.lp-hero__item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 24px; border-radius: var(--muse-radius-40); }   /* tile padding (16/24) drives the ~56px rhythm between items, per Figma */
 .lp-hero__check {
   flex: 0 0 auto; color: var(--muse-color-accent); font-weight: var(--muse-font-weight-semibold);
   font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);
@@ -235,7 +237,7 @@ body,
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);      /* 16 / 24, per Figma */
   color: var(--muse-color-text-subtle); margin: 0;
 }
-.lp-form { flex: 0 1 452px; }
+.lp-form { flex: 0 1 450px; }   /* 450px form column, per Figma */
 .lp-form__card { background: var(--muse-color-surface); border-radius: var(--muse-radius-50); padding: 40px; }
 .lp-form__title {
   font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);   /* 20 / 28, per Figma */
@@ -248,9 +250,9 @@ body,
 }
 .lp-form__terms:hover { color: var(--muse-color-text-hover); }
 @media (max-width: 900px) {
-  .lp-page { padding: 32px; gap: 32px; }
+  .lp-page { padding: 48px 24px; gap: 40px; }
   .lp-hero__title { font-size: var(--muse-font-size-110); line-height: var(--muse-line-height-110); }
-  .lp-form { flex: 1 1 100%; }
+  .lp-hero, .lp-form { flex: 1 1 100%; }
 }
 </style>
 
@@ -388,24 +390,31 @@ body,
 </style>
 
   <style>
-    /* MOCK FORM (preview only) — not part of src/ */
+    /* MOCK FORM (preview only) — mirrors the real .mktoForm overrides so the
+       preview reflects production. Uses full --muse-color-* tokens (the form
+       card is .muse-light, so they resolve). Not part of src/. */
     .mock-form { display: grid; gap: 16px; }
-    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:500; font-size:14px; color: var(--text); margin-bottom:6px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:16px; line-height:24px; color: var(--muse-color-text-subtle); margin-bottom:6px; }
     .mock-form input, .mock-form select {
-      width:100%; box-sizing:border-box; padding:12px 14px;
-      font-family: var(--muse-font-family-default); font-size:16px; color: var(--text);
-      background:#fff; border:1px solid var(--border); border-radius:8px; outline:none;
+      width:100%; box-sizing:border-box; padding:12px 16px;
+      font-family: var(--muse-font-family-default); font-size:16px; line-height:24px; color: var(--muse-color-text);
+      background: var(--muse-color-surface); border:1px solid var(--muse-color-border); border-radius:8px; outline:none;
+      transition: border-color .15s ease, box-shadow .15s ease;
     }
+    .mock-form input::placeholder { color: var(--muse-color-text-subtle); }
+    .mock-form input:hover, .mock-form select:hover { border-color: var(--muse-color-border-interactive); }
+    .mock-form input:focus, .mock-form select:focus { border-color: var(--muse-color-accent); box-shadow: 0 0 0 3px var(--muse-color-glow); }
     .mock-form select {
-      appearance:none; -webkit-appearance:none; padding-right:36px;
-      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23536070' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
-      background-repeat:no-repeat; background-position:right 14px center;
+      appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer; color: var(--muse-color-text-subtle);
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2307182D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat:no-repeat; background-position:right 16px center; background-size:20px 20px;
     }
-    .mock-consent { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start;
-      font-family: var(--muse-font-family-default); font-size:13px; color: var(--text-subtle); line-height:18px; }
-    .mock-consent input { width:18px; height:18px; margin-top:1px; }
-    .mock-submit { margin-top:8px; width:100%; padding:14px 20px; font-family: var(--muse-font-family-default);
-      font-weight:600; font-size:16px; color:#fff; background: var(--accent); border:none; border-radius:100px; cursor:pointer; }
+    .mock-consent { display:flex; gap:12px; align-items:flex-start; margin-top:8px;
+      font-family: var(--muse-font-family-default); font-size:16px; color: var(--muse-color-text); line-height:24px; }
+    .mock-consent input { flex:0 0 auto; width:20px; height:20px; margin-top:2px; }
+    .mock-submit { margin-top:8px; width:100%; padding:14px 24px; font-family: var(--muse-font-family-default);
+      font-weight:600; font-size:18px; color: var(--muse-color-text-on-accent); background: var(--muse-color-accent); border:none; border-radius:100px; cursor:pointer; }
+    .mock-submit:hover { background: var(--muse-color-accent-hover); }
   </style>
 </head>
 <body>

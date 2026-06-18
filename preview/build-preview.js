@@ -67,24 +67,31 @@ const MOCK_FORM = `
 // --- Mock-form CSS (preview-only; appended after src styles) ---
 const MOCK_FORM_CSS = `
   <style>
-    /* MOCK FORM (preview only) — not part of src/ */
+    /* MOCK FORM (preview only) — mirrors the real .mktoForm overrides so the
+       preview reflects production. Uses full --muse-color-* tokens (the form
+       card is .muse-light, so they resolve). Not part of src/. */
     .mock-form { display: grid; gap: 16px; }
-    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:500; font-size:14px; color: var(--text); margin-bottom:6px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:16px; line-height:24px; color: var(--muse-color-text-subtle); margin-bottom:6px; }
     .mock-form input, .mock-form select {
-      width:100%; box-sizing:border-box; padding:12px 14px;
-      font-family: var(--muse-font-family-default); font-size:16px; color: var(--text);
-      background:#fff; border:1px solid var(--border); border-radius:8px; outline:none;
+      width:100%; box-sizing:border-box; padding:12px 16px;
+      font-family: var(--muse-font-family-default); font-size:16px; line-height:24px; color: var(--muse-color-text);
+      background: var(--muse-color-surface); border:1px solid var(--muse-color-border); border-radius:8px; outline:none;
+      transition: border-color .15s ease, box-shadow .15s ease;
     }
+    .mock-form input::placeholder { color: var(--muse-color-text-subtle); }
+    .mock-form input:hover, .mock-form select:hover { border-color: var(--muse-color-border-interactive); }
+    .mock-form input:focus, .mock-form select:focus { border-color: var(--muse-color-accent); box-shadow: 0 0 0 3px var(--muse-color-glow); }
     .mock-form select {
-      appearance:none; -webkit-appearance:none; padding-right:36px;
-      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23536070' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
-      background-repeat:no-repeat; background-position:right 14px center;
+      appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer; color: var(--muse-color-text-subtle);
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2307182D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat:no-repeat; background-position:right 16px center; background-size:20px 20px;
     }
-    .mock-consent { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start;
-      font-family: var(--muse-font-family-default); font-size:13px; color: var(--text-subtle); line-height:18px; }
-    .mock-consent input { width:18px; height:18px; margin-top:1px; }
-    .mock-submit { margin-top:8px; width:100%; padding:14px 20px; font-family: var(--muse-font-family-default);
-      font-weight:600; font-size:16px; color:#fff; background: var(--accent); border:none; border-radius:100px; cursor:pointer; }
+    .mock-consent { display:flex; gap:12px; align-items:flex-start; margin-top:8px;
+      font-family: var(--muse-font-family-default); font-size:16px; color: var(--muse-color-text); line-height:24px; }
+    .mock-consent input { flex:0 0 auto; width:20px; height:20px; margin-top:2px; }
+    .mock-submit { margin-top:8px; width:100%; padding:14px 24px; font-family: var(--muse-font-family-default);
+      font-weight:600; font-size:18px; color: var(--muse-color-text-on-accent); background: var(--muse-color-accent); border:none; border-radius:100px; cursor:pointer; }
+    .mock-submit:hover { background: var(--muse-color-accent-hover); }
   </style>`;
 
 function applySwaps(str) {

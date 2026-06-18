@@ -37,7 +37,7 @@
 \}\
 \
 /* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  BASE FONT (ensures Inter cascades everywhere) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
-body \{ margin: 0; \}   /* kill default 8px margin \uc0\u8594  no white frame around the dark page */\
+html, body \{ margin: 0 !important; padding: 0 !important; \}   /* kill default margin + Marketo template top padding (top whitespace on live page) */\
 body,\
 .lp-page,\
 .timeline \{\

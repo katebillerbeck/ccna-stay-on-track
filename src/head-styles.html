@@ -87,7 +87,7 @@
 }
 
 /* ───────── BASE FONT (ensures Inter cascades everywhere) ───────── */
-body { margin: 0; }   /* kill default 8px margin → no white frame around the dark page */
+html, body { margin: 0 !important; padding: 0 !important; }   /* kill default margin + Marketo template top padding (shows as top whitespace in Marketo preview, not local) */
 body,
 .lp-page,
 .timeline {

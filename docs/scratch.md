@@ -5826,3 +5826,46 @@ Look for a missing semicolon, not a bracket — "struck-through padding + no par
 Gradient: you overwrote the url() with a comment — I'll restore it properly once I see the current rule.
 
 Paste away and I'll pinpoint it! 🔍
+
+
+
+
+So the form ID was already correct, which means the embed itself isn't the problem. Since the form still isn't rendering with the right ID, the issue is most likely one of these — quickest to check in order:
+
+Is form 6409 approved/active? A draft form returns nothing even with a correct embed.
+Is the baseUrl host right? //564-WHV-323.mktoweb.com is still unconfirmed. Pull the exact host + forms2.min.js URL from Design Studio → Forms → 6409 → Form Actions → Embed Code. A wrong host = library never loads = MktoForms2 is not defined.
+Console check on the live page — open dev tools:
+Does forms2.min.js load (Network tab, 200)?
+Type MktoForms2 in the console — defined, or error?
+Any red errors mentioning the form or munchkin?
+Tell me what the console shows and I can pinpoint it from there.
+
+
+
+The cause
+Your two columns are flex items in .lp-page__inner (display:flex; flex-wrap:wrap):
+
+.lp-hero → flex: 0 1 638px
+.lp-form → flex: 0 1 450px
+638 + 450 + 64px gap = 1152px, which fits inside your 1200px inner — so they should sit side by side. They do in local preview because there's only an empty <form> there. But once Marketo injects the real form, .lp-form now contains wide form content, and here's the trap:
+
+Flex items default to min-width: auto, which means they refuse to shrink below their content's intrinsic minimum width. Marketo's rendered form carries a wide natural/min width (its configured form width + field widths). So .lp-form can no longer compress to ~450px — it wants to be wider than the space left next to the hero. Total exceeds 1200px → flex-wrap kicks in → the form drops below the hero.
+
+That's exactly why it looks right locally (empty form = no width pressure) but wraps live (real form = width pressure). It's not the async timing or the styling — it's the form's intrinsic width fighting min-width: auto.
+
+The fix
+Add min-width: 0 to the flex children so they're allowed to shrink to their flex-basis regardless of content. This is the standard remedy for "flex item won't shrink / overflows because of wide content":
+
+
+.lp-hero { flex: 0 1 638px; min-width: 0; }
+.lp-form { flex: 0 1 450px; min-width: 0; }
+min-width: 0 on .lp-form is the one that matters here; adding it to .lp-hero too is cheap insurance against the same thing from the other side.
+
+You already have .mktoForm { width: 100% !important; }, which constrains the form once the column is sized — but it doesn't override the column's min-content calculation. min-width: 0 is what unblocks that.
+
+If it still wraps after that
+Then Marketo has a hard wide width on an inner element your overrides don't reach. Quick belt-and-suspenders addition:
+
+
+.lp-form, .lp-form__card, .mktoForm { max-width: 100% !important; }
+.mktoForm { min-width: 0 !important; }

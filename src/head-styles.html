@@ -10,6 +10,15 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.16 2026-06-18  Card title weight regular→semibold (.card__title; affects
+                       both Free resources + Exam day, per refined Figma).
+     v0.15 2026-06-18  Callout (CCNA Prep) vertical padding 64→32px.
+     v0.14 2026-06-18  Global heading size 36→32 (-90→-80): .section-head__title
+                       (Free resources + Exam day) now matches the timeline.
+     v0.13 2026-06-18  Timeline refinements per updated Figma: icons → single
+                       80px baked PNGs (icons/timeline/bright/), removed CSS
+                       circle; connector line cyan→gray + repositioned to 40px;
+                       heading 36→32px (-90→-80); stage titles regular→semibold.
      v0.12 2026-06-18  Applied --lp-content-max (1200px) cap across all sections
                        (timeline, callout, free resources, exam day) so they all
                        anchor above 1440 like the hero. Unified side padding to
@@ -323,9 +332,9 @@ body,
   }
   .timeline__heading {
     font-family: var(--muse-font-family-default);
-    font-weight: 500;                          /* Medium, per Figma text-style-90 */
-    font-size: var(--muse-font-size-90);       /* 36px (Figma — NOT 48/60; earlier guess) */
-    line-height: var(--muse-line-height-90);   /* 44px */
+    font-weight: 500;                          /* Medium */
+    font-size: var(--muse-font-size-80);       /* 32px, per refined Figma (text-style-80) */
+    line-height: var(--muse-line-height-80);   /* 40px */
     color: var(--muse-color-text);
     margin: 0 0 12px;
   }
@@ -348,16 +357,15 @@ body,
     position: relative;
   }
 
-  /* Single connector line (behind circles, at circle vertical center).
-     Circle is 125px, so center sits at 62.5px from the row top. */
+  /* Single connector line behind the icons, at the icon vertical center. */
   .timeline__stages::before {
     content: "";
     position: absolute;
-    top: 62.5px;                 /* vertical center of the 125px circle */
+    top: 40px;                   /* vertical center of the 80px icon */
     left: 12.5%;                 /* ≈ center of first column (1/8 of width) */
     right: 12.5%;                /* ≈ center of last column */
     height: 1px;
-    background-color: var(--muse-campaign-accent);  /* // SWAP if a different/lighter line is wanted */
+    background-color: var(--muse-color-border);   /* light-gray line, per refined Figma */
     z-index: 0;
   }
 
@@ -370,25 +378,17 @@ body,
     z-index: 1;                  /* sit above the connector line */
   }
 
-  .stage__circle {
-    width: 125px;
-    height: 125px;
-    border-radius: var(--muse-radius-circle, 100px);  /* full circle */
-    background-color: var(--muse-campaign-accent);    /* #02C8FF */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-  }
+  /* Icon = single 80px PNG with the cyan circle baked in (assets/icons/timeline/bright). */
   .stage__icon {
-    width: 56px;                 /* icon size within the 125px circle */
-    height: 56px;
+    width: 80px;
+    height: 80px;
     display: block;
+    margin-bottom: 24px;
   }
 
   .stage__title {
     font-family: var(--muse-font-family-default);
-    font-weight: 400;            /* Regular, per Figma text-style-50 */
+    font-weight: 600;            /* Semibold, per refined Figma (text-style-50-semibold) */
     font-size: var(--muse-font-size-50);   /* 20px */
     line-height: var(--muse-line-height-50);
     color: var(--muse-color-text);
@@ -419,7 +419,7 @@ body,
   /* ---------- CALLOUT SECTION ("CCNA Prep is packed with resources") ---------- */
   .callout {
     background-color: var(--muse-color-surface);          /* white */
-    padding: 64px 120px;                                  /* py-64 / px-120, per Figma */
+    padding: 32px 120px;                                  /* reduced vertical padding (was 64) */
   }
   .callout__card {
     display: flex;
@@ -517,7 +517,7 @@ body,
     font-family: var(--muse-font-family-default);
     font-size: var(--muse-font-size-50);            /* 20px */
     line-height: var(--muse-line-height-50);        /* 28px */
-    font-weight: var(--muse-font-weight-regular);
+    font-weight: var(--muse-font-weight-semibold);  /* per refined Figma (text-style-50-semibold) */
     color: var(--muse-color-text);
   }
   .card__body {
@@ -562,8 +562,8 @@ body,
   .section-head__title {
     margin: 0;
     font-family: var(--muse-font-family-default);
-    font-size: var(--muse-font-size-90);           /* 36px */
-    line-height: var(--muse-line-height-90);       /* 44px */
+    font-size: var(--muse-font-size-80);           /* 32px (global heading size) */
+    line-height: var(--muse-line-height-80);       /* 40px */
     font-weight: var(--muse-font-weight-medium);
     color: var(--muse-color-text);
   }

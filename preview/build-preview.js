@@ -38,17 +38,17 @@ const ASSET_SWAPS = [
   [/url\(['"]?finish-strong\.png['"]?\)/g,   "url('../assets/finish-strong.png')"],
   [/src=['"]learn-with-cisco-logo\.png['"]/g, "src='../assets/learn-with-cisco-logo.png'"],
 
-  // v0.6 — timeline stage icons
-  [/src=['"]study\.png['"]/g,    "src='../assets/study.png'"],
-  [/src=['"]practice\.png['"]/g, "src='../assets/practice.png'"],
-  [/src=['"]schedule\.png['"]/g, "src='../assets/schedule.png'"],
-  [/src=['"]pass\.png['"]/g,     "src='../assets/pass.png'"],
+  // timeline stage icons (80px bright PNGs, circle baked in)
+  [/src=['"]timeline-study\.png['"]/g,    "src='../assets/icons/timeline/bright/timeline-study.png'"],
+  [/src=['"]timeline-practice\.png['"]/g, "src='../assets/icons/timeline/bright/timeline-practice.png'"],
+  [/src=['"]timeline-schedule\.png['"]/g, "src='../assets/icons/timeline/bright/timeline-schedule.png'"],
+  [/src=['"]timeline-pass\.png['"]/g,     "src='../assets/icons/timeline/bright/timeline-pass.png'"],
 
   // v0.8 — resource-card / section icons (any icon_*.png in assets/)
   [/src=['"](icon_[a-z0-9_]+\.png)['"]/g, "src='../assets/$1'"],
 
-  // v0.9 — free-resources gradient icons (gradient-*.png in assets/, 48x48)
-  [/src=['"](gradient-[A-Za-z0-9-]+\.png)['"]/g, "src='../assets/$1'"],
+  // free-resources gradient icons (SVG, 48x48, in assets/icons/resources/gradient/)
+  [/src=['"](gradient-[A-Za-z0-9-]+\.svg)['"]/g, "src='../assets/icons/resources/gradient/$1'"],
 ];
 
 // --- Mock form markup (replaces the empty Marketo <form>) ---

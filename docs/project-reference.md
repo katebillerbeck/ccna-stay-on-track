@@ -137,11 +137,15 @@ and is NOT handed off.
   `0 4px 20px rgba(0,0,0,.05)`, padding 32**.
 - The preview `.mock-form` CSS (in build-preview.js) mirrors these — keep in sync.
 
-### Timeline "Reaching CCNA is closer than you think" (DONE — v0.6)
+### Timeline "Reaching CCNA is closer than you think" (DONE — refined 2026-06-18)
 - `.timeline` section, white (`.muse-light`), centered head + subhead.
-- 4 stages: 125px `#02C8FF` circles w/ dark icons, single connector line
-  (campaign blue), titles + blurbs. 4-col → 2×2 → 1-up responsive.
-- Icons: `study.png`, `practice.png`, `schedule.png`, `pass.png`.
+- Heading 32px/`-80` medium; subhead 16px/`-30`. 4 stages, titles 20px/`-50`
+  **semibold**, blurbs 16px/`-30`. 4-col → 2×2 → 1-up responsive.
+- Stage icon = single **80px PNG** with the cyan circle baked in (no CSS circle):
+  `assets/icons/timeline/bright/timeline-{study,practice,schedule,pass}.png`.
+  (Other variants exist: timeline/dark, timeline/outline.)
+- Connector line: 1px **light-gray** (`--muse-color-border`) at the 80px icon
+  center. // TODO: icons → Marketo Design Studio URLs.
 
 ### Callout "CCNA Prep is packed with resources" (DONE — 2026-06-18)
 - `.callout` section, white (`.muse-light`), padding 64/120.
@@ -164,11 +168,13 @@ and is NOT handed off.
 - `.section-band.muse-dark` (surface #07182D) + `.section-head` + `.section-grid`
   (3-col). 6 outline cards (Exam topics, Videos, Cisco U. tutorials, Podcasts,
   Community discussions, CML Free).
-- Icons: gradient PNGs (48×48, transparent) in `assets/gradient-*.png`
+- Icons: gradient **SVGs** (48×48) in `assets/icons/resources/gradient/gradient-*.svg`
   (gradient-exam-topics, -videos, -tutorials, -podcasts, -discussions, -CML).
-  Card icon box is 48px (object-fit: contain). // TODO: upload to Marketo Design
-  Studio + swap URLs. All card hrefs are TODO. (Note: assets/ also has dark-navy
-  topic-named PNGs for light contexts — not used by these dark cards.)
+  Card icon box is 48px. // TODO: upload to Marketo Design Studio + swap URLs.
+  All card hrefs are TODO. (Other icon variants exist under icons/resources/
+  {black,dark,filled} for the planned alt version.)
+- Card titles are **semibold** (text-style-50-semibold) — shared `.card__title`,
+  so both Free resources and Exam day cards.
 
 ### Be your best on exam day (DONE — 2026-06-18)
 - `.section-band.muse-light` + `.section-grid`. 3 fill-light cards (no icons):

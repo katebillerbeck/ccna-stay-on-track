@@ -35,6 +35,18 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.15 2026-06-18  Callout (CCNA Prep) vertical padding 64→32px.
+     v0.14 2026-06-18  Global heading size 36→32 (-90→-80): .section-head__title
+                       (Free resources + Exam day) now matches the timeline.
+     v0.13 2026-06-18  Timeline refinements per updated Figma: icons → single
+                       80px baked PNGs (icons/timeline/bright/), removed CSS
+                       circle; connector line cyan→gray + repositioned to 40px;
+                       heading 36→32px (-90→-80); stage titles regular→semibold.
+     v0.12 2026-06-18  Applied --lp-content-max (1200px) cap across all sections
+                       (timeline, callout, free resources, exam day) so they all
+                       anchor above 1440 like the hero. Unified side padding to
+                       120px (timeline was 60). Convention is code-only (not in
+                       Figma) — keep it when re-pulling components.
      v0.11 2026-06-18  Hero layout: wrapped columns in .lp-page__inner
                        (max-width 1200 = 1440 canvas − 2×120). Above 1440 the
                        columns stay anchored (gap fixed) and side padding grows;
@@ -343,9 +355,9 @@ body,
   }
   .timeline__heading {
     font-family: var(--muse-font-family-default);
-    font-weight: 500;                          /* Medium, per Figma text-style-90 */
-    font-size: var(--muse-font-size-90);       /* 36px (Figma — NOT 48/60; earlier guess) */
-    line-height: var(--muse-line-height-90);   /* 44px */
+    font-weight: 500;                          /* Medium */
+    font-size: var(--muse-font-size-80);       /* 32px, per refined Figma (text-style-80) */
+    line-height: var(--muse-line-height-80);   /* 40px */
     color: var(--muse-color-text);
     margin: 0 0 12px;
   }
@@ -368,16 +380,15 @@ body,
     position: relative;
   }
 
-  /* Single connector line (behind circles, at circle vertical center).
-     Circle is 125px, so center sits at 62.5px from the row top. */
+  /* Single connector line behind the icons, at the icon vertical center. */
   .timeline__stages::before {
     content: "";
     position: absolute;
-    top: 62.5px;                 /* vertical center of the 125px circle */
+    top: 40px;                   /* vertical center of the 80px icon */
     left: 12.5%;                 /* ≈ center of first column (1/8 of width) */
     right: 12.5%;                /* ≈ center of last column */
     height: 1px;
-    background-color: var(--muse-campaign-accent);  /* // SWAP if a different/lighter line is wanted */
+    background-color: var(--muse-color-border);   /* light-gray line, per refined Figma */
     z-index: 0;
   }
 
@@ -390,25 +401,17 @@ body,
     z-index: 1;                  /* sit above the connector line */
   }
 
-  .stage__circle {
-    width: 125px;
-    height: 125px;
-    border-radius: var(--muse-radius-circle, 100px);  /* full circle */
-    background-color: var(--muse-campaign-accent);    /* #02C8FF */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-  }
+  /* Icon = single 80px PNG with the cyan circle baked in (assets/icons/timeline/bright). */
   .stage__icon {
-    width: 56px;                 /* icon size within the 125px circle */
-    height: 56px;
+    width: 80px;
+    height: 80px;
     display: block;
+    margin-bottom: 24px;
   }
 
   .stage__title {
     font-family: var(--muse-font-family-default);
-    font-weight: 400;            /* Regular, per Figma text-style-50 */
+    font-weight: 600;            /* Semibold, per refined Figma (text-style-50-semibold) */
     font-size: var(--muse-font-size-50);   /* 20px */
     line-height: var(--muse-line-height-50);
     color: var(--muse-color-text);
@@ -439,7 +442,7 @@ body,
   /* ---------- CALLOUT SECTION ("CCNA Prep is packed with resources") ---------- */
   .callout {
     background-color: var(--muse-color-surface);          /* white */
-    padding: 64px 120px;                                  /* py-64 / px-120, per Figma */
+    padding: 32px 120px;                                  /* reduced vertical padding (was 64) */
   }
   .callout__card {
     display: flex;
@@ -537,7 +540,7 @@ body,
     font-family: var(--muse-font-family-default);
     font-size: var(--muse-font-size-50);            /* 20px */
     line-height: var(--muse-line-height-50);        /* 28px */
-    font-weight: var(--muse-font-weight-regular);
+    font-weight: var(--muse-font-weight-semibold);  /* per refined Figma (text-style-50-semibold) */
     color: var(--muse-color-text);
   }
   .card__body {
@@ -582,8 +585,8 @@ body,
   .section-head__title {
     margin: 0;
     font-family: var(--muse-font-family-default);
-    font-size: var(--muse-font-size-90);           /* 36px */
-    line-height: var(--muse-line-height-90);       /* 44px */
+    font-size: var(--muse-font-size-80);           /* 32px (global heading size) */
+    line-height: var(--muse-line-height-80);       /* 40px */
     font-weight: var(--muse-font-weight-medium);
     color: var(--muse-color-text);
   }
@@ -710,6 +713,8 @@ body,
                Replace mktoForm_1234 with the real form ID + embed snippet.
      ------------------------------------------------------------
      CHANGELOG
+     v0.13 2026-06-18  Timeline: stage icons now single 80px PNGs (no CSS circle
+                       wrapper), src → timeline-*.png (icons/timeline/bright/).
      v0.12 2026-06-18  Wrapped hero columns in .lp-page__inner (max-width cap so
                        they stay anchored above 1440; padding grows instead).
      v0.11 2026-06-18  Added top nav (logo) + Finish strong final CTA. Page is
@@ -804,40 +809,32 @@ body,
 
       <!-- Stage 1 -->
       <div class="stage">
-        <div class="stage__circle">
-          <!-- // TODO: replace with Marketo Design Studio asset URL -->
-          <img class="stage__icon" src='../assets/study.png' alt="" aria-hidden="true" />
-        </div>
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-study.png' alt="" aria-hidden="true" />
         <p class="stage__title">Study</p>
         <p class="stage__body">Stay focused on your studies, including practice with hands-on labs.</p>
       </div>
 
       <!-- Stage 2 -->
       <div class="stage">
-        <div class="stage__circle">
-          <!-- // TODO: replace with Marketo Design Studio asset URL -->
-          <img class="stage__icon" src='../assets/practice.png' alt="" aria-hidden="true" />
-        </div>
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-practice.png' alt="" aria-hidden="true" />
         <p class="stage__title">Practice</p>
         <p class="stage__body">Check your readiness with practice exams.</p>
       </div>
 
       <!-- Stage 3 -->
       <div class="stage">
-        <div class="stage__circle">
-          <!-- // TODO: replace with Marketo Design Studio asset URL -->
-          <img class="stage__icon" src='../assets/schedule.png' alt="" aria-hidden="true" />
-        </div>
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-schedule.png' alt="" aria-hidden="true" />
         <p class="stage__title">Schedule</p>
         <p class="stage__body">Before the new CCNA releases, schedule your exam.</p>
       </div>
 
       <!-- Stage 4 -->
       <div class="stage">
-        <div class="stage__circle">
-          <!-- // TODO: replace with Marketo Design Studio asset URL -->
-          <img class="stage__icon" src='../assets/pass.png' alt="" aria-hidden="true" />
-        </div>
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-pass.png' alt="" aria-hidden="true" />
         <p class="stage__title">Pass before Feb 2027</p>
         <p class="stage__body">You've got this! Get ready to pass the exam with confidence.</p>
       </div>
@@ -874,37 +871,37 @@ body,
   </div>
   <div class="section-grid">
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-exam-topics.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-exam-topics.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">Exam topics</h3>
       <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
       <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-videos.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-videos.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">Videos</h3>
       <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
       <a class="card__cta" href="#">Watch videos <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-tutorials.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-tutorials.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">Cisco U. tutorials</h3>
       <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
       <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-podcasts.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-podcasts.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">Podcasts</h3>
       <p class="card__body">Listen to conversations with experts and real-world career advice.</p>
       <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-discussions.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-discussions.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">Community discussions</h3>
       <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
       <a class="card__cta" href="#">Join discussions <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/gradient-CML.png' alt="" aria-hidden="true" />
+      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-CML.svg' alt="" aria-hidden="true" />
       <h3 class="card__title">CML Free</h3>
       <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
       <a class="card__cta" href="#">Download now <span aria-hidden="true">›</span></a>

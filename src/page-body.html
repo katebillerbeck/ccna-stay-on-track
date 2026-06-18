@@ -73,12 +73,12 @@
            This page is hand-coded custom HTML, so Marketo does NOT auto-inject
            the form. We supply all three pieces ourselves:
              1. forms2.min.js library   2. the <form> placeholder   3. loadForm()
-           Form ID 6409 + Munchkin ID 564-WHV-323 are set in BOTH places below.
-           // TODO: confirm the baseUrl host (//564-WHV-323.mktoweb.com) and the
-                    forms2.min.js URL against the form's official Embed Code:
-                    Design Studio → Forms → 6409 → Form Actions → Embed Code.
-                    Also confirm form 6409 is approved/active (a draft won't render). -->
-      <script src="//564-WHV-323.mktoweb.com/js/forms2/js/forms2.min.js"></script>
+           Values below are from the official embed code:
+           host //learnwith.cisco.com, munchkin 564-WHV-323, form 6409.
+           NOTE: the form/loadForm MUST stay inside .lp-page__inner so it
+           renders as the right-hand flex column (not full-width below).
+           Confirm form 6409 is approved/active (a draft won't render). -->
+      <script src="//learnwith.cisco.com/js/forms2/js/forms2.min.js"></script>
       <form id="mktoForm_6409"></form>
       <!-- Thank-you message: hidden until onSuccess swaps it in (visitor stays on page). -->
       <div id="lp-form__confirm" style="display:none;">
@@ -89,7 +89,7 @@
           related Cisco training and certification updates.</p>
       </div>
       <script>
-        MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 6409, function (form) {
+        MktoForms2.loadForm("//learnwith.cisco.com", "564-WHV-323", 6409, function (form) {
           form.onSuccess(function (values, followUpUrl) {
             form.getFormElem()[0].remove();              // remove the form
             document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you
@@ -98,7 +98,7 @@
         });
       </script>
       <!-- ===================================================================== -->
-      <a class="lp-form__terms" href="#">Read terms and conditions <span aria-hidden="true">›</span></a>
+      <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1">Read terms and conditions <span aria-hidden="true">›</span></a>
     </div>
   </section>
   </div>
@@ -184,37 +184,37 @@
       <img class="card__icon" src="gradient-exam-topics.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Exam topics</h3>
       <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
-      <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/ccna?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download exam topics <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
       <img class="card__icon" src="gradient-videos.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Videos</h3>
       <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
-      <a class="card__cta" href="#">Watch videos <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/search/video?query=ccna&referrerUrl=https://u.cisco.com/?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Watch videos <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
       <img class="card__icon" src="gradient-tutorials.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Cisco U. tutorials</h3>
       <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
-      <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/search/tutorial?query=ccna&referrerUrl=https://u.cisco.com/search/tutorial?query=ccna&utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Check out tutorials <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
       <img class="card__icon" src="gradient-podcasts.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Podcasts</h3>
       <p class="card__body">Listen to conversations with experts and real-world career advice.</p>
-      <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/podcasts?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Listen to podcasts <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
       <img class="card__icon" src="gradient-discussions.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Community discussions</h3>
       <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
-      <a class="card__cta" href="#">Join discussions <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/topic/0TO3i0000008jYHGAY/ccna-certification-community?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Join discussions <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
       <img class="card__icon" src="gradient-CML.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">CML Free</h3>
       <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
-      <a class="card__cta" href="#">Download now <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://learnwith.cisco.com/cml-free.html?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download now <span aria-hidden="true">›</span></a>
     </article>
   </div>
 </section>
@@ -233,17 +233,17 @@
     <article class="card card--fill-light">
       <h3 class="card__title">Cisco Exam Safeguard</h3>
       <p class="card__body">Lock in an exam retake at no extra cost. Boost confidence, remove anxiety, and get a second chance at success.</p>
-      <a class="card__cta" href="#">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/exam-voucher/associate-exam-safeguard-2?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--fill-light">
       <h3 class="card__title">Cisco U. CCNA Learning Path</h3>
       <p class="card__body">Get full access to a structured learning experience that includes hands-on labs, designed to help you secure your CCNA.</p>
-      <a class="card__cta" href="#">Explore CCNA Learning Path <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/paths/implementing-administering-cisco-solutions-248?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA Learning Path <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--fill-light">
       <h3 class="card__title">CCNA practice exam</h3>
       <p class="card__body">Test your knowledge and skills with a simulated exam experience to reach exam readiness.</p>
-      <a class="card__cta" href="#">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/exams/cisco-exam-review-ccna-4525?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
     </article>
   </div>
 </section>
@@ -260,7 +260,7 @@
          <p class="finish__pretitle">Eyebrow text</p> -->
     <h2 class="finish__title">Finish strong!</h2>
     <p class="finish__body">Stay on track with CCNA today and achieve more tomorrow. Your best future awaits.</p>
-    <a class="btn-filled finish__cta" href="#">Keep going</a>
+    <a class="btn-filled finish__cta" href="https://u.cisco.com/certifications/ccna?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Keep going</a>
   </div>
 </section>
 <!-- ============================================================================ -->

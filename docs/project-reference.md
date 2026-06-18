@@ -1,0 +1,199 @@
+# Project Context — CCNA "Stay on Track" Marketo Landing Page
+
+> **Purpose of this file:** A portable, always-current snapshot of the whole
+> project. If you need to continue in a new chat, onboard a teammate, or hand
+> off, START HERE. Update it as decisions/状态 change.
+
+**Last updated:** 2026-06-17
+**Current version:** v0.6 (+ in-progress hotfixes, see §7)
+**Owner:** Kate Billerbeck (Digital Marketing Specialist)
+
+---
+
+## 1. What this project is
+
+A high-fidelity **Adobe Marketo Engage** landing page + form for the
+**Learn with Cisco / CCNA** campaign ("Stay on track for CCNA success"),
+built from a Figma design using **Cisco MUSE** design tokens.
+
+- **Design target:** 1440 canvas, desktop-first (single stack < 960px).
+- **Division of labor:** Kate does ALL design/layout/code work upfront, then
+  hands a clean, documented package to a **Marketo builder** who does the
+  actual platform build. → Clean docs are a hard requirement, not a nicety.
+
+---
+
+## 2. Critical architecture principle (read before coding)
+
+Marketo has **NO build step, NO bundler, NO framework.** The final LP is:
+- **One HTML document** (head + body), pasted into Marketo, PLUS
+- A **form built separately** in Marketo's Form editor (NOT hand-coded).
+
+Our `src/` files are a **developer-side convenience**, mapped into Marketo by
+copy/paste — they are NOT compiled or combined by a tool for production.
+
+> ⚠️ Do NOT architect this like a modern web app (React/Vite/Tailwind/app-dir).
+> That approach does not survive Marketo's render pipeline. A prior Figma Make
+> attempt failed for exactly this reason (over-engineered output). Vanilla
+> HTML + one hand-written CSS block using MUSE CSS custom properties is the
+> correct, intentional approach.
+
+**Exception:** the `preview/` folder DOES use Node — but ONLY to assemble the
+`src/` fragments into a viewable page locally. That is NOT a Marketo build step
+and is NOT handed off.
+
+---
+
+## 3. File map
+
+| File | Role | Handed off? |
+|------|------|-------------|
+| `src/head-font.html`   | LP `<head>` — Google Fonts (Inter 400/500/600) | ✅ |
+| `src/head-styles.html` | LP `<head>` — single `<style>`: tokens, 5 color modes, form overrides, layout | ✅ |
+| `src/page-body.html`   | LP `<body>` — one comment-sectioned file (hero + timeline) | ✅ |
+| `assets/`              | Source images for Marketo Design Studio upload | ✅ |
+| `docs/implementation-notes.md` | HOW to build in Marketo (paste locations, form setup, pitfalls) | ✅ |
+| `docs/tokens-reference.md`     | Token lookup tables (type, radii, 5 color modes, campaign accent) | ✅ |
+| `docs/project-context.md`      | THIS FILE — portable project snapshot | ✅ |
+| `README.md`            | Overview + local preview workflow | ✅ |
+| `preview/build-preview.js` | Node script: assembles src/ → preview/index.html | ❌ local only |
+| `preview/index.html`   | Auto-generated preview (DO NOT EDIT/HAND OFF) | ❌ local only |
+| `package.json`         | npm scripts (`dev`/`build`) for preview | ❌ local only |
+| `.gitignore`           | Excludes OS files, secrets, `preview/` | n/a |
+
+---
+
+## 4. Design tokens & key specs (MUSE)
+
+- **Font:** Inter — Regular (400), Medium (500), Semibold (600).
+- **Theming:** CSS custom properties scoped to mode classes:
+  `.muse-light`, `.muse-dark`, `.muse-gray`, `.muse-contrast-light`, `.muse-contrast-dark`.
+- **Variable naming convention (IMPORTANT):** production uses the FULL prefixed
+  names — `--muse-color-surface`, `--muse-color-text`, `--muse-color-text-subtle`,
+  `--muse-color-accent`, etc. (NOT short `--surface`/`--text`.) Keep all new CSS
+  on this convention.
+
+### Font-size scale (⚠️ verify against Figma — see §7)
+| Token | Size | | Token | Size |
+|-------|------|-|-------|------|
+| `--muse-font-size-10` | 12px | | `--muse-font-size-80` | 32px |
+| `-20` | 14px | | `-90` | 36px |
+| `-30` | 16px | | `-100` | 40px |
+| `-40` | 18px | | `-110` | 48px |
+| `-50` | 20px | | `-120` | **60px** |
+| `-60` | 24px | | `-130` | 76px |
+| `-70` | 28px | | | |
+
+> 🔴 NOTE: 60px = `--muse-font-size-120` (NOT -110, which is 48px). Earlier
+> drafts mis-mapped this. Hero title currently uses `-130` (76px).
+
+### Radii
+`radius/0`=0 · `/10`=2 · `/20`=4 · `/30`=8 · `/40`=12 · `/50`=16 · `/60`=20 · `circle`=100px.
+- Inputs: `radius/30` (8px) · Form card: `radius/50` (16px) · Button: `radius/circle`.
+
+### Campaign accent (off-palette, approved)
+- `--muse-campaign-accent: #02C8FF` — bright blue. APPROVED for this campaign
+  only, NOT a core MUSE token. Page-wide `:root` scope. Used for timeline
+  circles + connector line. Distinct from `--muse-color-accent` (#0A60FF).
+
+---
+
+## 5. What's been built (by section)
+
+### Hero (DONE, structural + styled)
+- Classes: `.lp-page.muse-dark` wrapper → `.lp-hero` (left) + `.lp-form` (right).
+- Dark surface (#07182D), white text, blue (#0A60FF) checkmarks, 3 benefit items.
+- Form card: `.lp-form__card`, white (`.muse-light`), radius/50, drop shadow
+  `0 4px 20px rgba(0,0,0,0.05)`.
+- "Read terms and conditions ›" link lives in LP HTML (not the form).
+- NOTE: hero uses the `.lp-*` class system (v0.3), NOT the `.hero__*` system
+  from some intermediate drafts. `.lp-*` is the source of truth.
+
+### Marketo form overrides (DONE)
+- `.mktoForm` rules with `!important` to beat Marketo's injected inline styles.
+- Custom checkbox, custom select chevron (SVG data-URI), pill button.
+- 7 fields + consent (built in Marketo UI, not coded). Placeholder ID `mktoForm_1234`.
+
+### Timeline "Reaching CCNA is closer than you think" (DONE — v0.6)
+- `.timeline` section, white (`.muse-light`), centered head + subhead.
+- 4 stages: 125px `#02C8FF` circles w/ dark icons, single connector line
+  (campaign blue), titles + blurbs. 4-col → 2×2 → 1-up responsive.
+- Icons: `study.png`, `practice.png`, `schedule.png`, `pass.png`.
+
+### Lower sections below timeline
+- Not yet built (footer, etc., if any). TBD.
+
+---
+
+## 6. Local preview workflow
+
+1. `node -v` (need Node; zero dependencies otherwise).
+2. VS Code + **Live Server** extension.
+3. `assets/` must contain: `Dark Gradient 1.png`, `check.png`, logo,
+   `study/practice/schedule/pass.png`.
+4. Run `npm run dev` (watch mode) → edit `src/` → preview/index.html rebuilds →
+   Live Server auto-reloads. Open `preview/index.html` with Live Server once.
+- Builder swaps Marketo `// TODO` asset URLs → local `../assets/` paths and
+  injects a MOCK form (`.mock-*`, not `.mktoForm`) for layout only.
+
+---
+
+## 7. OPEN ITEMS / IN-PROGRESS (keep current!)
+
+### 🔧 Active bug — layout on `.lp-page` (debugging now)
+- **Symptom:** hero text/form flush-left (no padding) + gradient background gone.
+- **Confirmed:** in DevTools, `.lp-page`'s `padding: 64px` is **struck through**
+  (invalidated). No console parse error.
+- **Leading theory:** a recent edit added `font-family` to `.lp-page` and likely
+  **dropped a semicolon**, merging it into the next declaration and invalidating
+  `padding`/`background`. (Missing `;`, not a missing brace.)
+- **Gradient:** the `background-image: url(...)` was **accidentally overwritten**
+  with a `/* TODO */` comment and needs to be restored (layer the dark gradient
+  over `--muse-color-surface`, local path + Marketo `// TODO`).
+- **Next step:** paste current `.lp-page` rule (in a code block) to pinpoint the
+  missing `;`, then restore gradient cleanly.
+
+### ✅ Just resolved
+- **Hero font was rendering serif** → fixed by adding a base font rule:
+  `body, .lp-page, .timeline { font-family: var(--muse-font-family-default); }`
+  (Hero elements never declared font-family; only the form forced it.)
+  Confirmed via Computed → font-family = Inter. KEEP this rule in handoff
+  (correct production behavior, not just a preview patch).
+
+### ⬜ Pending tasks
+- [ ] Fix `.lp-page` padding (missing `;`) + restore gradient background image.
+- [ ] Confirm `stage__title` / `lp-form__title` font-size tokens vs Figma.
+- [ ] Confirm hero title intended size (currently 76px / `-130`).
+- [ ] Build form in Marketo UI (7 fields + consent); swap real Form ID.
+- [ ] Replace placeholder asset paths → Marketo Design Studio URLs.
+- [ ] Tune gradient `background-size`/`position` on live render.
+- [ ] Build any lower/footer sections (TBD).
+
+---
+
+## 8. Marketo pitfalls (quick reference — full detail in implementation-notes.md)
+
+1. Marketo injects inline styles on form elements → use `!important` on `.mktoForm`.
+2. Forms render async after page load → CSS must be in `<head>` (it is);
+   escape hatch `MktoForms2.whenRendered()` if styles fight back.
+3. Build the form in the Form editor — don't hand-code it.
+4. `<select>` barely respects CSS → chevron done via SVG data-URI.
+5. Use a free-form/custom HTML template so Marketo doesn't rewrite markup.
+6. Assets must be uploaded to Design Studio + referenced by Marketo URL.
+7. Avoid literal `{{ }}` in copy (Marketo token syntax).
+
+---
+
+## 9. Version control
+
+Local Git for dev; SharePoint for backup/sharing as a stopgap until GitHub
+access is granted. Each `src/` file carries a changelog header.
+
+---
+
+## 10. How to resume in a new chat
+
+Paste this file (or its key sections) and say: *"Here's my project context —
+I'm building a Marketo LP from MUSE tokens. [State your current task]."*
+The §2 architecture principle and §7 open items are the most important parts
+to carry over.

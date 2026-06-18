@@ -98,6 +98,20 @@ and is NOT handed off.
 - `--muse-campaign-accent: #02C8FF` — bright blue. APPROVED for this campaign
   only, NOT a core MUSE token. Page-wide `:root` scope. Used for timeline
   circles + connector line. Distinct from `--muse-color-accent` (#0A60FF).
+- `--muse-color-surface-card-royal: #1869FF` — brighter "royal" blue, off-palette.
+  Used by the form submit button only.
+
+### Layout convention — content max-width (NOT in Figma!)
+- Every full-bleed section keeps its background edge-to-edge but caps its **inner
+  content** at `--lp-content-max` (**1200px** = 1440 canvas − 2×120 padding) and
+  centers it. **Above 1440px the content stays anchored and the side padding
+  grows** — sections do NOT spread their elements apart.
+- ⚠️ This is a **code-only** convention — Figma is a fixed 1440 canvas and won't
+  show it. When re-building/refreshing any section from Figma, KEEP the max-width
+  cap + centering. Don't revert to full-width-with-fixed-padding.
+- Applied via `--lp-content-max` on `.lp-page__inner`, `.timeline__inner`,
+  `.callout__card`, `.section-grid`. Finish strong card (792px) is already
+  centered. All section side padding unified to 120px.
 
 ---
 

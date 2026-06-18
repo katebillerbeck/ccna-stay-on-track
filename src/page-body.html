@@ -8,6 +8,8 @@
                Replace mktoForm_1234 with the real form ID + embed snippet.
      ------------------------------------------------------------
      CHANGELOG
+     v0.12 2026-06-18  Wrapped hero columns in .lp-page__inner (max-width cap so
+                       they stay anchored above 1440; padding grows instead).
      v0.11 2026-06-18  Added top nav (logo) + Finish strong final CTA. Page is
                        now structurally complete top-to-bottom.
      v0.10 2026-06-18  Card icons → gradient-*.png (48x48, transparent) from
@@ -31,6 +33,7 @@
 <!-- ============================================================ -->
 
 <div class="lp-page muse-dark">
+  <div class="lp-page__inner">
   <section class="lp-hero">
     <h1 class="lp-hero__title">Stay on track for CCNA success</h1>
     <p class="lp-hero__intro">You're already on the way to your CCNA. Finish what you started with expert guidance, curated resources, and a chance to win the CCNA Learning Path for free.</p>
@@ -66,6 +69,7 @@
       <a class="lp-form__terms" href="#">Read terms and conditions <span aria-hidden="true">›</span></a>
     </div>
   </section>
+  </div>
 </div>
 
 <!-- ============ TIMELINE: "Reaching CCNA is closer than you think" ============ -->

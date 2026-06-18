@@ -78,10 +78,10 @@ const MOCK_FORM_CSS = `
        preview reflects production. Uses full --muse-color-* tokens (the form
        card is .muse-light, so they resolve). Not part of src/. */
     .mock-form { display: grid; gap: 8px; }
-    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:14px; line-height:20px; color: var(--muse-color-text-subtle); margin-bottom:8px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:12px; line-height:16px; color: var(--muse-color-text-subtle); margin-bottom:6px; }
     .mock-form input, .mock-form select {
-      width:100%; box-sizing:border-box; padding:10px 12px;
-      font-family: var(--muse-font-family-default); font-size:16px; line-height:24px; color: var(--muse-color-text);
+      width:100%; box-sizing:border-box; padding:6px 12px;
+      font-family: var(--muse-font-family-default); font-size:12px; line-height:16px; color: var(--muse-color-text);
       background: var(--muse-color-surface); border:1px solid var(--muse-color-border-interactive); border-radius:8px; outline:none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }

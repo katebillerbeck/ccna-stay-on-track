@@ -99,6 +99,33 @@ Get the exact library URL + `loadForm()` line from **Design Studio → Forms
 - **Don't double it up:** if you ever also add a Marketo Form *element*,
   remove this manual embed, or the form loads twice.
 
+### Hiding the form on submit (thank-you in place, no redirect)
+
+We use Marketo's **`onSuccess`** callback to remove the form and reveal a
+thank-you message *on the same page* (no redirect). It's wired into the
+`loadForm()` callback in `src/page-body.html`:
+
+```js
+MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 1234, function (form) {
+  form.onSuccess(function (values, followUpUrl) {
+    form.getFormElem()[0].remove();                                  // remove the form
+    document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you
+    return false;                                                    // stay on the page
+  });
+});
+```
+
+The thank-you markup is a sibling `#lp-form__confirm` block inside the form
+card, hidden with `display:none` until success.
+
+Two non-obvious requirements:
+- **`return false;` is mandatory.** Without it Marketo runs its default
+  redirect to the form's follow-up URL, and the swap never visibly happens.
+  (If a redirect IS ever wanted instead, drop the `onSuccess` and set the
+  follow-up URL in the Marketo form's settings.)
+- **Use `form.getFormElem()`** — the official handle to the rendered form —
+  rather than a hand-written selector.
+
 ### Why not Option A (Form element)?
 Letting Marketo manage the form via an element is cleaner plumbing, but it
 drops the form into its own Marketo-positioned box that fights the flexbox

@@ -80,7 +80,23 @@
                     confirm the baseUrl host matches your pod from the embed code. -->
       <script src="//564-WHV-323.mktoweb.com/js/forms2/js/forms2.min.js"></script>
       <form id="mktoForm_1234"></form>
-      <script>MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 1234);</script>
+      <!-- Thank-you message: hidden until onSuccess swaps it in (visitor stays on page). -->
+      <div id="lp-form__confirm" style="display:none;">
+        <h2 class="lp-form__title">Thank you — you're entered!</h2>
+        <p style="margin:8px 0 0; font-family:var(--muse-font-family-default);
+          font-size:var(--muse-font-size-30); line-height:var(--muse-line-height-30);
+          color:var(--muse-color-text-subtle);">Good luck! Keep an eye on your inbox for
+          related Cisco training and certification updates.</p>
+      </div>
+      <script>
+        MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 1234, function (form) {
+          form.onSuccess(function (values, followUpUrl) {
+            form.getFormElem()[0].remove();              // remove the form
+            document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you
+            return false;                                // stay on the page (no redirect)
+          });
+        });
+      </script>
       <!-- ===================================================================== -->
       <a class="lp-form__terms" href="#">Read terms and conditions <span aria-hidden="true">›</span></a>
     </div>

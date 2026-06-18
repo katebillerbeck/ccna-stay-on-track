@@ -35,7 +35,8 @@ const BODY_FILE   = SRC('page-body.html');
 const ASSET_SWAPS = [
   [/url\(['"]?Dark Gradient 1\.png['"]?\)/g, "url('../assets/dark-gradient.png')"],
   [/url\(['"]?check\.png['"]?\)/g,           "url('../assets/check.png')"],
-  [/src=['"]learn-with-cisco-logo\.svg['"]/g, "src='../assets/learn-with-cisco-logo.svg'"],
+  [/url\(['"]?finish-strong\.png['"]?\)/g,   "url('../assets/finish-strong.png')"],
+  [/src=['"]learn-with-cisco-logo\.png['"]/g, "src='../assets/learn-with-cisco-logo.png'"],
 
   // v0.6 — timeline stage icons
   [/src=['"]study\.png['"]/g,    "src='../assets/study.png'"],
@@ -76,12 +77,12 @@ const MOCK_FORM_CSS = `
     /* MOCK FORM (preview only) — mirrors the real .mktoForm overrides so the
        preview reflects production. Uses full --muse-color-* tokens (the form
        card is .muse-light, so they resolve). Not part of src/. */
-    .mock-form { display: grid; gap: 16px; }
-    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:16px; line-height:24px; color: var(--muse-color-text-subtle); margin-bottom:6px; }
+    .mock-form { display: grid; gap: 8px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:14px; line-height:20px; color: var(--muse-color-text-subtle); margin-bottom:8px; }
     .mock-form input, .mock-form select {
-      width:100%; box-sizing:border-box; padding:12px 16px;
+      width:100%; box-sizing:border-box; padding:10px 12px;
       font-family: var(--muse-font-family-default); font-size:16px; line-height:24px; color: var(--muse-color-text);
-      background: var(--muse-color-surface); border:1px solid var(--muse-color-border); border-radius:8px; outline:none;
+      background: var(--muse-color-surface); border:1px solid var(--muse-color-border-interactive); border-radius:8px; outline:none;
       transition: border-color .15s ease, box-shadow .15s ease;
     }
     .mock-form input::placeholder { color: var(--muse-color-text-subtle); }
@@ -92,12 +93,12 @@ const MOCK_FORM_CSS = `
       background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2307182D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
       background-repeat:no-repeat; background-position:right 16px center; background-size:20px 20px;
     }
-    .mock-consent { display:flex; gap:12px; align-items:flex-start; margin-top:8px;
+    .mock-consent { display:flex; gap:12px; align-items:flex-start; margin-top:16px;
       font-family: var(--muse-font-family-default); font-size:16px; color: var(--muse-color-text); line-height:24px; }
     .mock-consent input { flex:0 0 auto; width:20px; height:20px; margin-top:2px; }
-    .mock-submit { margin-top:8px; width:100%; padding:14px 24px; font-family: var(--muse-font-family-default);
-      font-weight:600; font-size:18px; color: var(--muse-color-text-on-accent); background: var(--muse-color-accent); border:none; border-radius:100px; cursor:pointer; }
-    .mock-submit:hover { background: var(--muse-color-accent-hover); }
+    .mock-submit { margin-top:24px; width:100%; padding:10px 20px; font-family: var(--muse-font-family-default);
+      font-weight:600; font-size:16px; color: var(--muse-color-text-on-accent); background: var(--muse-color-surface-card-royal); border:none; border-radius:100px; cursor:pointer; }
+    .mock-submit:hover { background: var(--muse-color-accent); }
   </style>`;
 
 function applySwaps(str) {

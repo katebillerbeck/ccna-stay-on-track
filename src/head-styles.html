@@ -10,6 +10,17 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.10 2026-06-18  Form styling to refined Figma: new --muse-color-surface-
+                       card-royal (#1869FF) token for the submit button; labels
+                       16→14px; input border → border-interactive; input pad
+                       12/16→10/12; field gap 16→8; button pad/size; form card
+                       pad 40→32 + 12px radius + 1px border + shadow.
+     v0.9  2026-06-18  Hero refinements per updated Figma: text column 486→638,
+                       title→desc gap 12→36, intro max-width 576, benefit titles
+                       16→20px, title→body gap 4→8, check 20→24px.
+     v0.8  2026-06-18  Added top nav (.cln-nav, logo only), reusable filled
+                       pill button (.btn-filled), and Finish strong section
+                       (.finish, full-bleed photo + centered card). Page complete.
      v0.7  2026-06-18  Added .section-band scaffold (head + 3-col grid) for the
                        Free resources + Exam day sections. Card icon → 48px.
      v0.6  2026-06-18  Added reusable Resource card component (.card) with
@@ -126,20 +137,20 @@ body,
 .mktoForm .mktoFormRow, .mktoForm .mktoFormCol, .mktoForm .mktoFieldWrap,
 .mktoForm .mktoField, .mktoForm .mktoLogicalField { width: 100% !important; float: none !important; margin: 0 !important; }
 .mktoForm .mktoOffset, .mktoForm .mktoGutter { display: none !important; }
-.mktoForm .mktoFormRow { margin-bottom: 16px !important; }
+.mktoForm .mktoFormRow { margin-bottom: 8px !important; }   /* 8px field gap, per Figma */
 .mktoForm .mktoLabel {
-  display: block !important; width: auto !important; margin-bottom: 6px !important; padding: 0 !important;
-  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  display: block !important; width: auto !important; margin-bottom: 8px !important; padding: 0 !important;
+  font-size: var(--muse-font-size-20); line-height: var(--muse-line-height-20);   /* 14 / 20, per Figma */
   font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);
 }
 .mktoForm .mktoAsterix { color: var(--muse-color-error); display: inline; }
 .mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],
 .mktoForm input[type="url"], .mktoForm input[type="number"],
 .mktoForm select.mktoField, .mktoForm textarea.mktoField {
-  width: 100% !important; height: auto !important; padding: 12px 16px !important;
+  width: 100% !important; height: auto !important; padding: 10px 12px !important;   /* per Figma */
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
   color: var(--muse-color-text); background-color: var(--muse-color-surface);
-  border: 1px solid var(--muse-color-border) !important; border-radius: var(--muse-radius-30) !important;
+  border: 1px solid var(--muse-color-border-interactive) !important; border-radius: var(--muse-radius-30) !important;
   box-shadow: none !important; transition: border-color .15s ease, box-shadow .15s ease;
   appearance: none; -webkit-appearance: none;
 }
@@ -170,18 +181,18 @@ body,
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
   color: var(--muse-color-text); font-weight: var(--muse-font-weight-regular);
 }
-.mktoForm .mktoButtonWrap, .mktoForm .mktoButtonRow { width: 100% !important; margin: 8px 0 0 0 !important; }
+.mktoForm .mktoButtonWrap, .mktoForm .mktoButtonRow { width: 100% !important; margin: 16px 0 0 0 !important; }
 .mktoForm .mktoButtonWrap .mktoButton {
-  width: 100% !important; padding: 14px 24px !important;
+  width: 100% !important; padding: 10px 20px !important;   /* per Figma */
   font-family: var(--muse-font-family-default) !important;
-  font-size: var(--muse-font-size-40); line-height: var(--muse-line-height-30);
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);   /* 16 / 24 */
   font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text-on-accent) !important;
-  background: var(--muse-color-accent) !important; background-image: none !important;
+  background: var(--muse-color-surface-card-royal) !important; background-image: none !important;   /* #1869FF royal */
   border: none !important; border-radius: var(--muse-radius-circle) !important;
   cursor: pointer; transition: background-color .15s ease;
 }
 .mktoForm .mktoButtonWrap .mktoButton:hover, .mktoForm .mktoButtonWrap .mktoButton:focus {
-  background: var(--muse-color-accent-hover) !important;
+  background: var(--muse-color-accent) !important;   /* darken from royal on hover */
 }
 .mktoForm .mktoError .mktoErrorMsg {
   margin-top: 6px; font-size: var(--muse-font-size-20); line-height: var(--muse-line-height-20);
@@ -200,34 +211,40 @@ body,
   background-position: bottom center;
   background-size: 120%;
 }
-.lp-hero { flex: 0 1 486px; }   /* 486px text column, per Figma */
+.lp-hero { flex: 0 1 638px; }   /* 638px text column, per refined Figma */
 .lp-hero__title {
   font-size: var(--muse-font-size-120); line-height: var(--muse-line-height-120);   /* 60 / 68, per Figma */
-  font-weight: var(--muse-font-weight-medium); color: var(--muse-color-text); margin: 0 0 12px;
+  font-weight: var(--muse-font-weight-medium); color: var(--muse-color-text); margin: 0 0 36px;
 }
 .lp-hero__intro {
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);      /* 16 / 24, per Figma */
-  color: var(--muse-color-text-subtle); margin: 0 0 24px;
+  color: var(--muse-color-text-subtle); margin: 0 0 24px; max-width: 576px;
 }
 .lp-hero__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
-.lp-hero__item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 24px; border-radius: var(--muse-radius-40); }   /* tile padding (16/24) drives the ~56px rhythm between items, per Figma */
+.lp-hero__item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 24px; border-radius: var(--muse-radius-40); }
 .lp-hero__check {
   flex: 0 0 auto; color: var(--muse-color-accent); font-weight: var(--muse-font-weight-semibold);
-  font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);
+  font-size: var(--muse-font-size-60); line-height: var(--muse-line-height-50);   /* 24px check, aligns to 28px title line */
 }
 .lp-hero__item-title {
-  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);      /* 16 / 24, per Figma */
-  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 4px;
+  font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);      /* 20 / 28, per refined Figma */
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 8px;
 }
 .lp-hero__item-body {
   font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);      /* 16 / 24, per Figma */
   color: var(--muse-color-text-subtle); margin: 0;
 }
 .lp-form { flex: 0 1 450px; }   /* 450px form column, per Figma */
-.lp-form__card { background: var(--muse-color-surface); border-radius: var(--muse-radius-50); padding: 40px; }
+.lp-form__card {
+  background: var(--muse-color-surface);
+  border: 1px solid var(--muse-color-border);
+  border-radius: var(--muse-radius-40);            /* 12px, per refined Figma */
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  padding: 32px;                                   /* per refined Figma */
+}
 .lp-form__title {
   font-size: var(--muse-font-size-50); line-height: var(--muse-line-height-50);   /* 20 / 28, per Figma */
-  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 24px;
+  font-weight: var(--muse-font-weight-semibold); color: var(--muse-color-text); margin: 0 0 8px;
 }
 .lp-form__terms {
   display: inline-flex; align-items: center; gap: 6px; margin-top: 24px;
@@ -254,12 +271,16 @@ body,
 -->
 <style>
 
-  /* ---------- CAMPAIGN ACCENT TOKEN ----------
-     #02C8FF — bright blue, APPROVED for the CCNA "closer than you
-     think" campaign. NOT a core MUSE semantic token. Page-wide scope
-     by request. Distinct from --accent (#0A60FF Cisco Blue). */
+  /* ---------- OFF-PALETTE BRAND TOKENS ----------
+     Not core MUSE semantic tokens; page-wide scope, approved for this campaign.
+     --muse-campaign-accent  #02C8FF — bright blue for the "closer than you think"
+                             timeline circles + connector line.
+     --muse-color-surface-card-royal  #1869FF — brighter "royal" blue used by the
+                             form submit button ("Enter to win") per Figma.
+     Both distinct from the standard accent --muse-color-accent (#0A60FF). */
   :root {
     --muse-campaign-accent: #02C8FF;
+    --muse-color-surface-card-royal: #1869FF;
   }
 
   /* ---------- TIMELINE SECTION ---------- */
@@ -539,6 +560,69 @@ body,
     .section-band { padding: 48px 24px; }
     .section-head { margin-bottom: 40px; }
     .section-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- TOP NAV (CLN main nav — logo only) ---------- */
+  .cln-nav {
+    display: flex; align-items: center;
+    padding: 24px 48px;                               /* per Figma */
+    background-color: var(--muse-color-surface);      /* white (.muse-light) */
+    border-bottom: 1px solid var(--muse-color-border);
+  }
+  .cln-nav__logo { width: 112px; height: auto; display: block; }
+
+  /* ---------- FILLED BUTTON (reusable accent pill) ---------- */
+  .btn-filled {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 20px;                               /* size-35 / size-60 */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+    font-weight: var(--muse-font-weight-semibold);
+    color: var(--muse-color-text-on-accent);
+    background: var(--muse-color-accent);
+    border: none; border-radius: var(--muse-radius-circle);
+    text-decoration: none; cursor: pointer;
+    transition: background-color .15s ease;
+  }
+  .btn-filled:hover, .btn-filled:focus { background: var(--muse-color-accent-hover); }
+
+  /* ---------- FINISH STRONG (full-bleed photo + centered card) ---------- */
+  .finish {
+    display: flex; align-items: center; justify-content: center;
+    padding: 64px 120px;
+    /* // TODO: swap to Marketo Design Studio URL for finish-strong.png */
+    background: var(--muse-color-surface-inverse) url('finish-strong.png') center / cover no-repeat;
+    border-bottom: 1px solid var(--muse-color-border);
+  }
+  .finish__card {
+    width: 792px; max-width: 100%; box-sizing: border-box;
+    background-color: var(--muse-color-surface);      /* white */
+    border-radius: var(--muse-radius-40);             /* 12px */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    padding: 48px;
+    text-align: center;
+  }
+  .finish__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-100);             /* 40px */
+    line-height: var(--muse-line-height-100);         /* 48px */
+    font-weight: var(--muse-font-weight-medium);
+    color: var(--muse-color-text);
+  }
+  .finish__body {
+    margin: 12px auto 0; max-width: 576px;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);              /* 16px */
+    line-height: var(--muse-line-height-30);          /* 24px */
+    color: var(--muse-color-text);
+  }
+  .finish__cta { margin-top: 24px; }
+
+  @media (max-width: 900px) {
+    .cln-nav { padding: 16px 24px; }
+    .finish { padding: 48px 24px; }
+    .finish__card { padding: 32px; }
   }
 
 </style>

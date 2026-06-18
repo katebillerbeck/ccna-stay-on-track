@@ -4,8 +4,8 @@
 > project. If you need to continue in a new chat, onboard a teammate, or hand
 > off, START HERE. Update it as decisions/状态 change.
 
-**Last updated:** 2026-06-17
-**Current version:** v0.6 (+ in-progress hotfixes, see §7)
+**Last updated:** 2026-06-18
+**Current version:** head-styles v0.8 · page-body v0.11 — page structurally complete
 **Owner:** Kate Billerbeck (Digital Marketing Specialist)
 
 ---
@@ -112,10 +112,16 @@ and is NOT handed off.
 - NOTE: hero uses the `.lp-*` class system (v0.3), NOT the `.hero__*` system
   from some intermediate drafts. `.lp-*` is the source of truth.
 
-### Marketo form overrides (DONE)
+### Marketo form overrides (DONE — refined 2026-06-18)
 - `.mktoForm` rules with `!important` to beat Marketo's injected inline styles.
-- Custom checkbox, custom select chevron (SVG data-URI), pill button.
+- Custom checkbox, custom select chevron (SVG data-URI), pill submit button.
 - 7 fields + consent (built in Marketo UI, not coded). Placeholder ID `mktoForm_1234`.
+- Specs (refined Figma): labels 14px/`-20` subtle, mb 8; inputs border
+  `--muse-color-border-interactive`, pad 10/12, radius 8; field gap 8px; submit
+  button = `--muse-color-surface-card-royal` (#1869FF), pad 10/20, pill, 16px.
+- Form card (`.lp-form__card`): white, **12px radius, 1px border, shadow
+  `0 4px 20px rgba(0,0,0,.05)`, padding 32**.
+- The preview `.mock-form` CSS (in build-preview.js) mirrors these — keep in sync.
 
 ### Timeline "Reaching CCNA is closer than you think" (DONE — v0.6)
 - `.timeline` section, white (`.muse-light`), centered head + subhead.
@@ -154,8 +160,22 @@ and is NOT handed off.
 - `.section-band.muse-light` + `.section-grid`. 3 fill-light cards (no icons):
   Cisco Exam Safeguard, Cisco U. CCNA Learning Path, CCNA practice exam.
 
-### Remaining sections
-- Not yet built: top CLN nav, Finish strong CTA (full-bleed photo). TBD.
+### Top nav "CLN main nav" (DONE — 2026-06-18)
+- `.cln-nav.muse-light`: white bar, 1px bottom border, logo only (links group is
+  hidden in Figma). Logo `learn-with-cisco-logo.png` (112px, dark navy), 48px
+  left padding. // TODO: swap logo to Marketo Design Studio URL.
+
+### Finish strong final CTA "Text overlay box" (DONE — 2026-06-18)
+- `.finish.muse-light`: full-bleed `finish-strong.png` bg (cover) + centered
+  792px white card (`.finish__card`, shadow, radius/40). Title 40px/`-100` medium,
+  body 16px/`-30`, filled pill button (`.btn-filled` — reusable) "Keep going".
+- Figma has an optional "Pretitle" eyebrow slot above the title (placeholder);
+  left commented-out in markup. // TODO: bg image URL + button href.
+
+### Page status
+- **Structurally complete top-to-bottom** (nav → hero+form → timeline → callout →
+  free resources → exam day → finish strong). Remaining = handoff TODOs:
+  Marketo asset URLs, real hrefs, build the form in Marketo UI + swap Form ID.
 
 ---
 

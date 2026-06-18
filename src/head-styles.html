@@ -153,7 +153,7 @@ body,
 
 /* ───────── 3. MARKETO FORM OVERRIDES ───────── */
 .mktoForm, .mktoForm * { font-family: var(--muse-font-family-default) !important; box-sizing: border-box; }
-.mktoForm { width: 100% !important; color: var(--muse-color-text); }
+.mktoForm { width: 100% !important; height: auto !important; color: var(--muse-color-text); }   /* height:auto kills Marketo's inline form height -> removes dead space above the submit button */
 .mktoForm .mktoFormRow, .mktoForm .mktoFormCol, .mktoForm .mktoFieldWrap,
 .mktoForm .mktoField, .mktoForm .mktoLogicalField { width: 100% !important; float: none !important; margin: 0 !important; }
 .mktoForm .mktoOffset, .mktoForm .mktoGutter { display: none !important; }
@@ -200,8 +200,9 @@ body,
   border: solid var(--muse-color-text-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .mktoForm .mktoCheckboxList + .mktoLabel, .mktoForm .mktoCheckboxList label {
-  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
-  color: var(--muse-color-text); font-weight: var(--muse-font-weight-regular);
+  font-family: var(--muse-font-family-default) !important;   /* force overrides to win over Marketo's inline label styles */
+  font-size: var(--muse-font-size-30) !important; line-height: var(--muse-line-height-30) !important;
+  color: var(--muse-color-text) !important; font-weight: var(--muse-font-weight-regular) !important;
 }
 /* Consent row: undo Marketo's inline positioning/width so the opt-in text
    stays inside the card (was escaping to the right of the form). */

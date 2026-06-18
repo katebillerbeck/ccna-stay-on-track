@@ -144,9 +144,11 @@ and is NOT handed off.
 - `.section-band.muse-dark` (surface #07182D) + `.section-head` + `.section-grid`
   (3-col). 6 outline cards (Exam topics, Videos, Cisco U. tutorials, Podcasts,
   Community discussions, CML Free).
-- Icons: real gradient SVGs pulled from Figma Dev Mode → `assets/icon-*.svg`
-  (exam-topics, videos, cisco-u-tutorials, podcasts, community, cml-free).
-  // TODO: upload to Marketo Design Studio + swap URLs. All card hrefs are TODO.
+- Icons: gradient PNGs (48×48, transparent) in `assets/gradient-*.png`
+  (gradient-exam-topics, -videos, -tutorials, -podcasts, -discussions, -CML).
+  Card icon box is 48px (object-fit: contain). // TODO: upload to Marketo Design
+  Studio + swap URLs. All card hrefs are TODO. (Note: assets/ also has dark-navy
+  topic-named PNGs for light contexts — not used by these dark cards.)
 
 ### Be your best on exam day (DONE — 2026-06-18)
 - `.section-band.muse-light` + `.section-grid`. 3 fill-light cards (no icons):

@@ -1,0 +1,120 @@
+{
+  "global": {
+    "color": {
+      "gray": {
+        "05": { "value": "#F2F5F7", "type": "color" },
+        "10": { "value": "#E1E6EB", "type": "color" },
+        "15": { "value": "#CED4DB", "type": "color" },
+        "20": { "value": "#B9C1C9", "type": "color" },
+        "30": { "value": "#A1A9B2", "type": "color" },
+        "40": { "value": "#848D99", "type": "color" },
+        "50": { "value": "#667180", "type": "color" },
+        "60": { "value": "#536070", "type": "color" },
+        "70": { "value": "#425062", "type": "color" },
+        "80": { "value": "#314257", "type": "color" },
+        "90": { "value": "#26384F", "type": "color" },
+        "95": { "value": "#16283D", "type": "color" }
+      },
+      "med-blue": {
+        "05": { "value": "#E0EEFF", "type": "color" },
+        "10": { "value": "#B8D5FF", "type": "color" },
+        "20": { "value": "#91BFFF", "type": "color" },
+        "30": { "value": "#75AAFF", "type": "color" },
+        "40": { "value": "#478EFF", "type": "color" },
+        "50": { "value": "#0A60FF", "type": "color" },
+        "60": { "value": "#124FC9", "type": "color" },
+        "70": { "value": "#0E3A99", "type": "color" },
+        "80": { "value": "#15337D", "type": "color" },
+        "90": { "value": "#12275C", "type": "color" },
+        "95": { "value": "#0F214D", "type": "color" }
+      },
+      "cisco-blue": {
+        "05": { "value": "#EBFBFF", "type": "color" },
+        "10": { "value": "#CCF4FF", "type": "color" },
+        "20": { "value": "#A8ECFF", "type": "color" },
+        "30": { "value": "#7AE2FF", "type": "color" },
+        "40": { "value": "#45D4FF", "type": "color" },
+        "50": { "value": "#02C8FF", "type": "color" },
+        "60": { "value": "#11A5CF", "type": "color" },
+        "70": { "value": "#027494", "type": "color" },
+        "80": { "value": "#015269", "type": "color" },
+        "90": { "value": "#013545", "type": "color" },
+        "95": { "value": "#01242E", "type": "color" }
+      },
+      "magenta": {
+        "05": { "value": "#FFF2F9", "type": "color" },
+        "10": { "value": "#FFDBEC", "type": "color" },
+        "20": { "value": "#FFB2D6", "type": "color" },
+        "30": { "value": "#FF7DBA", "type": "color" },
+        "40": { "value": "#FF4FA4", "type": "color" },
+        "50": { "value": "#FF007F", "type": "color" },
+        "60": { "value": "#BD0D5F", "type": "color" },
+        "70": { "value": "#80174B", "type": "color" },
+        "80": { "value": "#591638", "type": "color" },
+        "90": { "value": "#401028", "type": "color" },
+        "95": { "value": "#240D19", "type": "color" }
+      },
+      "orange": {
+        "05": { "value": "#FFF8F0", "type": "color" },
+        "10": { "value": "#FFEDD6", "type": "color" },
+        "20": { "value": "#FFD7A6", "type": "color" },
+        "30": { "value": "#FFC278", "type": "color" },
+        "40": { "value": "#FFA838", "type": "color" },
+        "50": { "value": "#FF9000", "type": "color" },
+        "60": { "value": "#D97A00", "type": "color" },
+        "70": { "value": "#A16205", "type": "color" },
+        "80": { "value": "#6E4303", "type": "color" },
+        "90": { "value": "#472C02", "type": "color" },
+        "95": { "value": "#291A02", "type": "color" }
+      },
+      "yellow": {
+        "05": { "value": "#FFF4D1", "type": "color" },
+        "10": { "value": "#FFECB2", "type": "color" },
+        "20": { "value": "#FFE495", "type": "color" },
+        "30": { "value": "#FFD557", "type": "color" },
+        "40": { "value": "#F7C223", "type": "color" },
+        "50": { "value": "#E5AC00", "type": "color" },
+        "60": { "value": "#B88400", "type": "color" },
+        "70": { "value": "#856013", "type": "color" },
+        "80": { "value": "#5C4411", "type": "color" },
+        "90": { "value": "#3D2C0D", "type": "color" },
+        "95": { "value": "#291D0A", "type": "color" }
+      },
+      "red": {
+        "05": { "value": "#FFE8EA", "type": "color" },
+        "10": { "value": "#FFD4D6", "type": "color" },
+        "20": { "value": "#FFB0B4", "type": "color" },
+        "30": { "value": "#FF8087", "type": "color" },
+        "40": { "value": "#F54952", "type": "color" },
+        "50": { "value": "#D91821", "type": "color" },
+        "60": { "value": "#B0121A", "type": "color" },
+        "70": { "value": "#850F14", "type": "color" },
+        "80": { "value": "#660A0F", "type": "color" },
+        "90": { "value": "#4A080B", "type": "color" },
+        "95": { "value": "#360709", "type": "color" }
+      },
+      "green": {
+        "05": { "value": "#E3F7DA", "type": "color" },
+        "10": { "value": "#C9F2B6", "type": "color" },
+        "20": { "value": "#A7E58A", "type": "color" },
+        "30": { "value": "#7BCC56", "type": "color" },
+        "40": { "value": "#5CAD37", "type": "color" },
+        "50": { "value": "#3D851C", "type": "color" },
+        "60": { "value": "#2C6611", "type": "color" },
+        "70": { "value": "#255210", "type": "color" },
+        "80": { "value": "#1C420B", "type": "color" },
+        "90": { "value": "#133305", "type": "color" },
+        "95": { "value": "#0C2900", "type": "color" }
+      },
+      "base": {
+        "black": { "value": "#000000", "type": "color" },
+        "midnight-blue": { "value": "#07182D", "type": "color" },
+        "white": { "value": "#FFFFFF", "type": "color" }
+      }
+    }
+  },
+  "$themes": [],
+  "$metadata": {
+    "tokenSetOrder": ["global"]
+  }
+}

@@ -46,8 +46,8 @@ const ASSET_SWAPS = [
   // v0.8 — resource-card / section icons (any icon_*.png in assets/)
   [/src=['"](icon_[a-z0-9_]+\.png)['"]/g, "src='../assets/$1'"],
 
-  // v0.9 — free-resources gradient icons (any icon-*.svg in assets/)
-  [/src=['"](icon-[a-z0-9-]+\.svg)['"]/g, "src='../assets/$1'"],
+  // v0.9 — free-resources gradient icons (gradient-*.png in assets/, 48x48)
+  [/src=['"](gradient-[A-Za-z0-9-]+\.png)['"]/g, "src='../assets/$1'"],
 ];
 
 // --- Mock form markup (replaces the empty Marketo <form>) ---

@@ -140,18 +140,24 @@ and is NOT handed off.
 
 ## 7. OPEN ITEMS / IN-PROGRESS (keep current!)
 
-### 🔧 Active bug — layout on `.lp-page` (debugging now)
-- **Symptom:** hero text/form flush-left (no padding) + gradient background gone.
-- **Confirmed:** in DevTools, `.lp-page`'s `padding: 64px` is **struck through**
-  (invalidated). No console parse error.
-- **Leading theory:** a recent edit added `font-family` to `.lp-page` and likely
-  **dropped a semicolon**, merging it into the next declaration and invalidating
-  `padding`/`background`. (Missing `;`, not a missing brace.)
-- **Gradient:** the `background-image: url(...)` was **accidentally overwritten**
-  with a `/* TODO */` comment and needs to be restored (layer the dark gradient
-  over `--muse-color-surface`, local path + Marketo `// TODO`).
-- **Next step:** paste current `.lp-page` rule (in a code block) to pinpoint the
-  missing `;`, then restore gradient cleanly.
+### ✅ Resolved 2026-06-18 (via Figma Dev Mode MCP — ground-truth tokens)
+Connected the **local Figma Dev Mode MCP server** (`figma-local`) and pulled
+exact `get_variable_defs` / `get_design_context` for the hero (`163:920`) and
+timeline (`164:881`). Corrected the built CSS to match the design file:
+- **Hero title:** was 76px/`-130` semibold → now **60px/`-120`, medium 500**.
+- **Hero intro + benefit title/body:** was 18px/`-40` → now **16px/`-30`** (titles stay semibold).
+- **Timeline heading:** was 48px/`-110` semibold ("match hero" guess, disproven)
+  → now **36px/`-90`, medium 500**.
+- **Stage title:** weight was semibold → now **regular 400** (size 20/`-50` unchanged).
+- **🔴 Token-name bug:** the timeline block used short names (`--surface`,
+  `--text`, `--text-subtle`) that don't exist → colors silently fell back to
+  browser defaults. Converted all to full `--muse-color-*` names per §4. Per
+  Figma, timeline subhead + stage body use full `--muse-color-text` (NOT subtle).
+- **Hero gradient restored:** `.lp-page` `background-image: url('Dark Gradient 1.png')`
+  (no-repeat, bottom center, 120%) + Marketo `// TODO` swap. The earlier
+  "padding struck-through" symptom is gone — `.lp-page { padding: 64px; }` is valid
+  (font-family now lives in its own base rule, so no missing-semicolon merge).
+  → ⬜ Still verify gradient `background-size`/`position` on the live Marketo render.
 
 ### ✅ Just resolved
 - **Hero font was rendering serif** → fixed by adding a base font rule:
@@ -161,9 +167,10 @@ and is NOT handed off.
   (correct production behavior, not just a preview patch).
 
 ### ⬜ Pending tasks
-- [ ] Fix `.lp-page` padding (missing `;`) + restore gradient background image.
-- [ ] Confirm `stage__title` / `lp-form__title` font-size tokens vs Figma.
-- [ ] Confirm hero title intended size (currently 76px / `-130`).
+- [x] Fix `.lp-page` padding + restore gradient background image. *(2026-06-18)*
+- [x] Confirm `stage__title` / `lp-form__title` font-size tokens vs Figma. *(stage→regular 400; form title→20px/`-50`)*
+- [x] Confirm hero title intended size — Figma = **60px / `-120` / medium**, not 76px. *(2026-06-18)*
+- [ ] Verify gradient `background-size` / `position` on the live Marketo render.
 - [ ] Build form in Marketo UI (7 fields + consent); swap real Form ID.
 - [ ] Replace placeholder asset paths → Marketo Design Studio URLs.
 - [ ] Tune gradient `background-size`/`position` on live render.

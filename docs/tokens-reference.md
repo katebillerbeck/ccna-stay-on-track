@@ -74,6 +74,11 @@ Font family: Inter. Weights: Regular 400, Medium 500, Semibold 600.
 |-------|-------|-------|-------|
 | `--muse-campaign-accent` | `#02C8FF` | CCNA timeline circles + connector line | **Off-palette.** Approved for the CCNA "closer than you think" campaign only. NOT a core MUSE semantic token. Page-wide scope. Distinct from `--accent` (`#0A60FF` Cisco Blue). |
 
+## Machine-readable companion
+`docs/tokens.json` — same tokens in **W3C DTCG format** (`$type`/`$value`,
+`{alias}` refs). Imports into Tokens Studio (Figma) + Style Dictionary. This
+`.md` stays the prose source of truth; keep the two in sync when values change.
+
 ## Usage rule
 Components reference only `var(--muse-color-*)` semantic tokens — never raw hex.
 Theme any section by setting `.muse-{mode}` on its wrapper.

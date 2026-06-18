@@ -35,7 +35,13 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
-     v0.4  2026-06-18  Figma-verified type/color fixes (hero + timeline).
+     v0.5  2026-06-18  Added Callout section styles (gray card, vertical
+                       divider, "Register today" text-button link).
+     v0.4  2026-06-18  Layout: .lp-page 120px side padding + space-between +
+                       align-center; hero column 486px / form 450px; benefit
+                       items modeled as tiles (16/24 padding) for Figma rhythm;
+                       body margin reset (removes white frame).
+                       Figma-verified type/color fixes (hero + timeline).
                        Hero title 60px/-120 medium (was 76/-130 semibold);
                        hero intro/benefit text 16px/-30; form title 20px/-50.
                        Timeline heading 36px/-90 medium; stage title regular.
@@ -387,6 +393,77 @@ body,
     .timeline__stages { grid-template-columns: 1fr; }
   }
 
+  /* ---------- CALLOUT SECTION ("CCNA Prep is packed with resources") ---------- */
+  .callout {
+    background-color: var(--muse-color-surface);          /* white */
+    padding: 64px 120px;                                  /* py-64 / px-120, per Figma */
+  }
+  .callout__card {
+    display: flex;
+    align-items: center;
+    background-color: var(--muse-color-surface-raised);   /* #F2F5F7 gray card */
+    border-radius: var(--muse-radius-50);                 /* 16px */
+    padding: 48px;
+  }
+  .callout__label {
+    flex: 0 0 258px;
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-80);                  /* 32px */
+    line-height: var(--muse-line-height-80);              /* 40px */
+    font-weight: var(--muse-font-weight-medium);
+    color: var(--muse-color-text);
+  }
+  /* Vertical divider lives on the content's left edge; spans the content height. */
+  .callout__content {
+    flex: 1 1 0;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 48px;
+    border-left: 1px solid var(--muse-color-border);
+  }
+  .callout__title {
+    margin: 0;
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-50);                  /* 20px */
+    line-height: var(--muse-line-height-50);              /* 28px */
+    font-weight: var(--muse-font-weight-regular);
+    color: var(--muse-color-text);
+  }
+  .callout__body {
+    margin: 12px 0 0;                                     /* 12px gap, per Figma */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);                  /* 16px */
+    line-height: var(--muse-line-height-30);              /* 24px */
+    color: var(--muse-color-text);
+  }
+  .callout__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;                                     /* 24px gap, per Figma */
+    font-family: var(--muse-font-family-default);
+    font-size: var(--muse-font-size-30);                  /* 16px */
+    line-height: var(--muse-line-height-30);              /* 24px */
+    font-weight: var(--muse-font-weight-semibold);
+    color: var(--muse-color-text-accent);                /* #0A60FF */
+    text-decoration: none;
+  }
+  .callout__cta:hover { color: var(--muse-color-text-hover); }
+
+  /* Responsive: stack label above content; divider flips to a top border. */
+  @media (max-width: 900px) {
+    .callout { padding: 48px 24px; }
+    .callout__card { flex-direction: column; align-items: flex-start; padding: 32px; }
+    .callout__label { flex: 0 0 auto; }
+    .callout__content {
+      width: 100%; padding-left: 0; padding-top: 24px; margin-top: 24px;
+      border-left: none; border-top: 1px solid var(--muse-color-border);
+    }
+  }
+
 </style>
 
   <style>
@@ -428,6 +505,8 @@ body,
                Replace mktoForm_1234 with the real form ID + embed snippet.
      ------------------------------------------------------------
      CHANGELOG
+     v0.7  2026-06-18  Added Callout section ("CCNA Prep is packed with
+                       resources") after the timeline.
      v0.2  2026-06-17  Added hero structure + terms link outside the form.
      v0.1  2026-06-17  Initial form-card skeleton.
      ============================================================ -->
@@ -537,6 +616,20 @@ body,
         <p class="stage__body">You've got this! Get ready to pass the exam with confidence.</p>
       </div>
 
+    </div>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ CALLOUT: "CCNA Prep is packed with resources" ============ -->
+<section class="muse-light callout">
+  <div class="callout__card">
+    <p class="callout__label">CCNA Prep</p>
+    <div class="callout__content">
+      <p class="callout__title">CCNA Prep is packed with resources — and it's free!</p>
+      <p class="callout__body">Take the ultimate journey to exam ready with expert-recommended resources to help you prep for exam-day success.</p>
+      <!-- // TODO: point href at the real registration destination -->
+      <a class="callout__cta" href="#">Register today <span aria-hidden="true">›</span></a>
     </div>
   </div>
 </section>

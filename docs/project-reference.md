@@ -120,8 +120,19 @@ and is NOT handed off.
   (campaign blue), titles + blurbs. 4-col → 2×2 → 1-up responsive.
 - Icons: `study.png`, `practice.png`, `schedule.png`, `pass.png`.
 
-### Lower sections below timeline
-- Not yet built (footer, etc., if any). TBD.
+### Callout "CCNA Prep is packed with resources" (DONE — 2026-06-18)
+- `.callout` section, white (`.muse-light`), padding 64/120.
+- `.callout__card`: gray (`--muse-color-surface-raised` #F2F5F7), radius/50, padding 48.
+- Left `.callout__label` "CCNA Prep" (32px/`-80` medium, 258px col) | 1px vertical
+  divider (`--muse-color-border`) | right `.callout__content` (title 20px/`-50`,
+  body 16px/`-30`, "Register today ›" `.callout__cta` accent text-button).
+- Responsive <900px: card stacks, divider flips to a top border.
+- NOTE: design copy reads "and its free!" (typo); built as "and it's free!".
+  `.callout__cta` href is a `// TODO` placeholder.
+
+### Remaining sections below the Callout
+- Not yet built: Free resources (6 dark cards), Be your best on exam day
+  (3 cards), Finish strong CTA. TBD.
 
 ---
 

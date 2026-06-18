@@ -62,6 +62,52 @@ drop it on the page. Our CSS *styles* it; Marketo owns the form markup.
 
 ---
 
+## Form rendering — the one piece that isn't just copy-paste HTML
+
+The page is hand-coded as one custom HTML block, so **Marketo does not
+auto-inject the form.** That automation only fires when a form is added as
+a **Form element/widget** through the LP editor. A `<form id="mktoForm_…">`
+tag typed into custom HTML is invisible to it — it renders as an empty tag.
+
+We chose **Option B (manual embed)** so the form stays nested inside the
+styled `.lp-form__card`. That means **three** pieces must be on the page,
+not one (see them in `src/page-body.html` around the form):
+
+```html
+<!-- 1. the library -->
+<script src="//564-WHV-323.mktoweb.com/js/forms2/js/forms2.min.js"></script>
+<!-- 2. the placeholder -->
+<form id="mktoForm_1234"></form>
+<!-- 3. the call that injects the fields -->
+<script>MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 1234);</script>
+```
+
+`loadForm(baseUrl, munchkinId, formId)`:
+- **munchkinId** `564-WHV-323` — confirmed from the asset URLs.
+- **formId** — replace `1234` in BOTH the `<form>` id and the `loadForm()`
+  call with the real ID.
+- **baseUrl** — confirm the host matches your pod.
+
+Get the exact library URL + `loadForm()` line from **Design Studio → Forms
+→ <form> → Form Actions → Embed Code** rather than hand-typing the host.
+
+### If the form still doesn't render
+- **Is the form approved/active?** A draft/unapproved form won't render.
+- **Open the browser console on the live LP.** No `forms2.min.js` request →
+  the library line is missing or wrong. Loads but errors → usually a wrong
+  baseUrl/munchkin or an unapproved form.
+- **Don't double it up:** if you ever also add a Marketo Form *element*,
+  remove this manual embed, or the form loads twice.
+
+### Why not Option A (Form element)?
+Letting Marketo manage the form via an element is cleaner plumbing, but it
+drops the form into its own Marketo-positioned box that fights the flexbox
+`.lp-form__card` layout. We kept the form inside our card markup, so Option
+B is the deliberate choice here. Pitfall #2 in `implementation-notes.md`
+(forms inject async, after page load) is the same root behavior.
+
+---
+
 ## Styling: MUSE design tokens
 
 Styling is driven by CSS custom properties (`--muse-color-*`, etc.) from

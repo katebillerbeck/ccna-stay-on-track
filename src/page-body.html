@@ -69,7 +69,19 @@
   <section class="lp-form muse-light">
     <div class="lp-form__card">
       <h2 class="lp-form__title">Enter to win the CCNA Learning Path for free!</h2>
+      <!-- ============ MARKETO FORM EMBED (Option B — manual embed) ============
+           This page is hand-coded custom HTML, so Marketo does NOT auto-inject
+           the form. We supply all three pieces ourselves:
+             1. forms2.min.js library   2. the <form> placeholder   3. loadForm()
+           // TODO: get the EXACT library URL + loadForm() line from Marketo:
+                    Design Studio → Forms → <form> → Form Actions → Embed Code.
+                    Replace mktoForm_1234 with the real Form ID in BOTH places.
+                    Munchkin ID 564-WHV-323 is confirmed from the asset URLs;
+                    confirm the baseUrl host matches your pod from the embed code. -->
+      <script src="//564-WHV-323.mktoweb.com/js/forms2/js/forms2.min.js"></script>
       <form id="mktoForm_1234"></form>
+      <script>MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 1234);</script>
+      <!-- ===================================================================== -->
       <a class="lp-form__terms" href="#">Read terms and conditions <span aria-hidden="true">›</span></a>
     </div>
   </section>

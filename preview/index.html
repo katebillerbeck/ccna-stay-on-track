@@ -35,6 +35,7 @@
                       3) form overrides 4) page layout
      ------------------------------------------------------------
      CHANGELOG
+     v0.17 2026-06-18  Nav logo 112→60px wide (60×29), per refined Figma.
      v0.16 2026-06-18  Card title weight regular→semibold (.card__title; affects
                        both Free resources + Exam day, per refined Figma).
      v0.15 2026-06-18  Callout (CCNA Prep) vertical padding 64→32px.
@@ -640,7 +641,7 @@ body,
     display: flex; align-items: center; justify-content: center;
     padding: 64px 120px;
     /* // TODO: swap to Marketo Design Studio URL for finish-strong.png */
-    background: var(--muse-color-surface-inverse) url('../assets/finish-strong.png') center / cover no-repeat;
+    background: var(--muse-color-surface-inverse) url('finish-strong.png') center / cover no-repeat;
     border-bottom: 1px solid var(--muse-color-border);
   }
   .finish__card {
@@ -677,31 +678,24 @@ body,
 </style>
 
   <style>
-    /* MOCK FORM (preview only) — mirrors the real .mktoForm overrides so the
-       preview reflects production. Uses full --muse-color-* tokens (the form
-       card is .muse-light, so they resolve). Not part of src/. */
-    .mock-form { display: grid; gap: 8px; }
-    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:400; font-size:12px; line-height:16px; color: var(--muse-color-text-subtle); margin-bottom:6px; }
+    /* MOCK FORM (preview only) — not part of src/ */
+    .mock-form { display: grid; gap: 16px; }
+    .mock-form label { display:block; font-family: var(--muse-font-family-default); font-weight:500; font-size:14px; color: var(--text); margin-bottom:6px; }
     .mock-form input, .mock-form select {
-      width:100%; box-sizing:border-box; padding:6px 12px;
-      font-family: var(--muse-font-family-default); font-size:12px; line-height:16px; color: var(--muse-color-text);
-      background: var(--muse-color-surface); border:1px solid var(--muse-color-border-interactive); border-radius:8px; outline:none;
-      transition: border-color .15s ease, box-shadow .15s ease;
+      width:100%; box-sizing:border-box; padding:12px 14px;
+      font-family: var(--muse-font-family-default); font-size:16px; color: var(--text);
+      background:#fff; border:1px solid var(--border); border-radius:8px; outline:none;
     }
-    .mock-form input::placeholder { color: var(--muse-color-text-subtle); }
-    .mock-form input:hover, .mock-form select:hover { border-color: var(--muse-color-border-interactive); }
-    .mock-form input:focus, .mock-form select:focus { border-color: var(--muse-color-accent); box-shadow: 0 0 0 3px var(--muse-color-glow); }
     .mock-form select {
-      appearance:none; -webkit-appearance:none; padding-right:44px; cursor:pointer; color: var(--muse-color-text-subtle);
-      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2307182D' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
-      background-repeat:no-repeat; background-position:right 16px center; background-size:20px 20px;
+      appearance:none; -webkit-appearance:none; padding-right:36px;
+      background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%23536070' stroke-width='1.5' fill='none' stroke-linecap='round'/></svg>");
+      background-repeat:no-repeat; background-position:right 14px center;
     }
-    .mock-consent { display:flex; gap:12px; align-items:flex-start; margin-top:16px;
-      font-family: var(--muse-font-family-default); font-size:16px; color: var(--muse-color-text); line-height:24px; }
-    .mock-consent input { flex:0 0 auto; width:20px; height:20px; margin-top:2px; }
-    .mock-submit { margin-top:24px; width:100%; padding:10px 20px; font-family: var(--muse-font-family-default);
-      font-weight:600; font-size:16px; color: var(--muse-color-text-on-accent); background: var(--muse-color-surface-card-royal); border:none; border-radius:100px; cursor:pointer; }
-    .mock-submit:hover { background: var(--muse-color-accent); }
+    .mock-consent { display:grid; grid-template-columns:18px 1fr; gap:10px; align-items:start;
+      font-family: var(--muse-font-family-default); font-size:13px; color: var(--text-subtle); line-height:18px; }
+    .mock-consent input { width:18px; height:18px; margin-top:1px; }
+    .mock-submit { margin-top:8px; width:100%; padding:14px 20px; font-family: var(--muse-font-family-default);
+      font-weight:600; font-size:16px; color:#fff; background: var(--accent); border:none; border-radius:100px; cursor:pointer; }
   </style>
 </head>
 <body>
@@ -739,7 +733,7 @@ body,
 <!-- ============ TOP NAV (CLN main nav — logo only) ============ -->
 <nav class="cln-nav muse-light">
   <!-- // TODO: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->
-  <img class="cln-nav__logo" src='../assets/learn-with-cisco-logo.png' alt="Learn with Cisco" />
+  <img class="cln-nav__logo" src="learn-with-cisco-logo.png" alt="Learn with Cisco" />
 </nav>
 <!-- ============================================================ -->
 
@@ -814,7 +808,7 @@ body,
       <!-- Stage 1 -->
       <div class="stage">
         <!-- // TODO: replace with Marketo Design Studio asset URL -->
-        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-study.png' alt="" aria-hidden="true" />
+        <img class="stage__icon" src="timeline-study.png" alt="" aria-hidden="true" />
         <p class="stage__title">Study</p>
         <p class="stage__body">Stay focused on your studies, including practice with hands-on labs.</p>
       </div>
@@ -822,7 +816,7 @@ body,
       <!-- Stage 2 -->
       <div class="stage">
         <!-- // TODO: replace with Marketo Design Studio asset URL -->
-        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-practice.png' alt="" aria-hidden="true" />
+        <img class="stage__icon" src="timeline-practice.png" alt="" aria-hidden="true" />
         <p class="stage__title">Practice</p>
         <p class="stage__body">Check your readiness with practice exams.</p>
       </div>
@@ -830,7 +824,7 @@ body,
       <!-- Stage 3 -->
       <div class="stage">
         <!-- // TODO: replace with Marketo Design Studio asset URL -->
-        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-schedule.png' alt="" aria-hidden="true" />
+        <img class="stage__icon" src="timeline-schedule.png" alt="" aria-hidden="true" />
         <p class="stage__title">Schedule</p>
         <p class="stage__body">Before the new CCNA releases, schedule your exam.</p>
       </div>
@@ -838,7 +832,7 @@ body,
       <!-- Stage 4 -->
       <div class="stage">
         <!-- // TODO: replace with Marketo Design Studio asset URL -->
-        <img class="stage__icon" src='../assets/icons/timeline/bright/timeline-pass.png' alt="" aria-hidden="true" />
+        <img class="stage__icon" src="timeline-pass.png" alt="" aria-hidden="true" />
         <p class="stage__title">Pass before Feb 2027</p>
         <p class="stage__body">You've got this! Get ready to pass the exam with confidence.</p>
       </div>
@@ -875,37 +869,37 @@ body,
   </div>
   <div class="section-grid">
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-exam-topics.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-exam-topics.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Exam topics</h3>
       <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
       <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-videos.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-videos.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Videos</h3>
       <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
       <a class="card__cta" href="#">Watch videos <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-tutorials.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-tutorials.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Cisco U. tutorials</h3>
       <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
       <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-podcasts.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-podcasts.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Podcasts</h3>
       <p class="card__body">Listen to conversations with experts and real-world career advice.</p>
       <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-discussions.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-discussions.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Community discussions</h3>
       <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
       <a class="card__cta" href="#">Join discussions <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--outline">
-      <img class="card__icon" src='../assets/icons/resources/gradient/gradient-CML.svg' alt="" aria-hidden="true" />
+      <img class="card__icon" src="gradient-CML.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">CML Free</h3>
       <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
       <a class="card__cta" href="#">Download now <span aria-hidden="true">›</span></a>

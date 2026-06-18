@@ -188,7 +188,9 @@ body,
 }
 .mktoForm .mktoCheckboxList { width: 100% !important; padding: 0 !important; display: flex; align-items: flex-start; gap: 12px; }
 .mktoForm .mktoCheckboxList input[type="checkbox"] {
-  appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0 0;
+  appearance: none; -webkit-appearance: none;
+  flex: 0 0 auto !important; width: 20px !important; height: 20px !important;   /* !important beats Marketo's inline width, which was stretching the checkbox full-width and pushing the label out of the card */
+  margin: 2px 0 0 0;
   border: 1px solid var(--muse-color-border-interactive); border-radius: var(--muse-radius-20);
   background: var(--muse-color-surface); cursor: pointer; position: relative;
 }

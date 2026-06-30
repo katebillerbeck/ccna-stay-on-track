@@ -1,38 +1,163 @@
 <!-- ============================================================
-     THEME: v2  (alternate design option)
-     ------------------------------------------------------------
-     RAW CSS only — NO <style> wrapper. The build splices this in
-     just before the FINAL </style> of head-styles.html, so every
-     rule here lands LAST in the cascade and overrides the base.
+     THEME: v2  (Version B)
+     RAW CSS only — NO <style> wrapper. Spliced in before the FINAL
+     </style> of head-styles.html, so every rule lands LAST and wins.
 
-     ── HOW TO OVERRIDE (read before editing) ──
-     • Color tokens live on the MODE CLASSES (.muse-dark, .muse-light,
-       .muse-gray, .muse-contrast-*), NOT on :root. To recolor, you
-       MUST re-declare the token on the same mode class(es). A :root
-       override will NOT win, because the closest ancestor (the mode
-       class on the section) sets the value the element inherits.
-     • Scale tokens (font sizes, radii) ARE on :root — override those
-       on :root.
-     • For one-off layout/look tweaks, just write a normal rule for
-       the selector; it wins by being later in the cascade.
-
-     The examples below are LIVE so you can confirm the v2 pipeline
-     renders (npm run build:v2 → open preview/v2.html). Replace them
-     with the real v2 design. Delete this file's examples to make v2
-     identical to v1.
+     Scope: this theme is ONLY injected into v2 output (preview/v2.html
+     and the v2 export). It never touches Version A. It defines the
+     v2-specific components (video hero, image cards, cards+form block)
+     and a few overrides (timeline timeframe, taller form).
+     Uses the shared MUSE tokens from the base stylesheet.
      ============================================================ -->
 
-/* EXAMPLE — recolor the accent across the modes this page uses.
-   (The page wrapper is .muse-dark; the form card is .muse-light.) */
-.muse-dark,
-.muse-light,
-.muse-gray {
-  --muse-color-accent: #00BCEB;        /* Cisco cyan instead of #0A60FF */
-  --muse-color-accent-hover: #0098C4;
+/* ───────── HERO (media split: text + video) ───────── */
+.lp-hero-b {
+  background-color: var(--muse-color-surface);              /* dark navy */
+  background-image: url('dark-gradient-small.png');         /* // TODO: Design Studio URL */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  padding: 80px 120px;                                      /* grows above 1440 like other bands */
+}
+.lp-hero-b__inner {
+  max-width: var(--lp-content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 64px;
+}
+.lp-hero-b__text { flex: 0 1 486px; }                       /* 486px text column, per Figma */
+.lp-hero-b__title {
+  font-size: var(--muse-font-size-120);                     /* 60 / 68 */
+  line-height: var(--muse-line-height-120);
+  font-weight: var(--muse-font-weight-medium);
+  color: var(--muse-color-text);
+  margin: 0 0 24px;
+}
+.lp-hero-b__intro {
+  font-size: var(--muse-font-size-30);                      /* 16 / 24 */
+  line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text-subtle);
+  margin: 0;
+  max-width: 486px;
 }
 
-/* EXAMPLE — softer corners via the scale token (on :root). */
-:root {
-  --muse-radius-40: 16px;   /* was 12px */
-  --muse-radius-50: 20px;   /* was 16px */
+/* ───────── HERO VIDEO (placeholder image; swap for embed in Marketo) ───────── */
+.hero-video {
+  flex: 0 1 588px;                                          /* 588px media column, per Figma */
+  position: relative;
+  margin: 0;
+  border-radius: var(--muse-radius-40);
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+}
+.hero-video__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 588 / 331;                                  /* matches Figma media container */
+  object-fit: cover;
+}
+.hero-video__play {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 20px;
+  font-family: var(--muse-font-family-default);
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  font-weight: var(--muse-font-weight-semibold);
+  color: var(--muse-color-text);                           /* dark text — pill sits on .muse-dark, so set explicitly */
+  background: #FFFFFF;
+  border: none; border-radius: var(--muse-radius-circle);
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+}
+.hero-video__play-icon { font-size: 12px; line-height: 1; }
+.hero-video__caption {
+  position: absolute;
+  left: 16px; right: 16px; bottom: 16px;
+  padding: 8px 16px;
+  font-family: var(--muse-font-family-default);
+  font-size: var(--muse-font-size-20); line-height: var(--muse-line-height-20);
+  color: #FFFFFF;
+  background: rgba(7,24,45,0.72);
+  border-radius: var(--muse-radius-30);
+}
+
+/* ───────── TIMELINE: timeframe line (NEW in v2, between title and body) ───────── */
+.timeline .stage__title { margin: 0 0 8px; }                /* tighten title→timeframe gap (base was 16px) */
+.stage__timeframe {
+  font-family: var(--muse-font-family-default);
+  font-weight: var(--muse-font-weight-medium);
+  font-size: var(--muse-font-size-30);                      /* 16 / 24 */
+  line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text);
+  margin: 0 0 16px;
+}
+
+/* ───────── CARDS + FORM block ───────── */
+.cards-b {
+  background-color: var(--muse-color-surface);              /* dark navy, no gradient */
+  padding: 64px 120px;
+}
+.cards-b__inner { max-width: var(--lp-content-max); margin: 0 auto; }
+.cards-b .section-head { text-align: center; margin-bottom: 40px; }
+.cards-b__layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 64px;
+}
+.cards-b__cards { flex: 1 1 600px; display: grid; gap: 40px; }   /* two stacked image cards */
+.cards-b__form  { flex: 0 1 450px; }                              /* 450px form column, per Figma */
+
+.media-card {
+  background: var(--muse-color-surface-raised);
+  border: 1px solid var(--muse-color-border);
+  border-radius: var(--muse-radius-40);
+  overflow: hidden;
+}
+.media-card__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 702 / 358;
+  object-fit: cover;
+}
+.media-card__body-wrap { padding: 24px; }
+.media-card__title {
+  font-size: var(--muse-font-size-60);                      /* 24 / 32 */
+  line-height: var(--muse-line-height-60);
+  font-weight: var(--muse-font-weight-semibold);
+  color: var(--muse-color-text);
+  margin: 0 0 8px;
+}
+.media-card__body {
+  font-size: var(--muse-font-size-30);                      /* 16 / 24 */
+  line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text-subtle);
+  margin: 0;
+}
+
+/* ───────── TALLER FORM (Version B) — scoped under .cards-b so Version A is untouched.
+   Increases field gaps + input padding to balance the two cards beside it. ───────── */
+.cards-b .mktoForm .mktoFormRow { margin-bottom: 16px !important; }   /* base was 8px */
+.cards-b .mktoForm input[type="text"], .cards-b .mktoForm input[type="email"],
+.cards-b .mktoForm input[type="tel"], .cards-b .mktoForm input[type="url"],
+.cards-b .mktoForm input[type="number"],
+.cards-b .mktoForm select.mktoField, .cards-b .mktoForm textarea.mktoField {
+  padding: 10px 12px !important;                            /* taller fields (base was ~6px) */
+}
+/* Preview mock form mirrors the taller styling (specificity beats the preview mock CSS). */
+.cards-b .mock-form { gap: 16px; }
+.cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
+.cards-b .mock-consent { margin-top: 24px; }
+
+/* ───────── RESPONSIVE ───────── */
+@media (max-width: 960px) {
+  .lp-hero-b { padding: 48px 24px; }
+  .lp-hero-b__text, .hero-video { flex: 1 1 100%; }
+  .cards-b { padding: 48px 24px; }
+  .cards-b__cards, .cards-b__form { flex: 1 1 100%; }
 }

@@ -14,20 +14,21 @@
        node preview/build-preview.js v2 --watch  (rebuild on save)
      → writes preview/<version>.html
 
-  2) EXPORT — produce the Marketo deliverable for ONE chosen
-     version: clean, flattened, verbatim. Base styles + the chosen
-     theme are merged into a SINGLE head-styles.html (no concat step
-     for the developer). NO asset swaps, NO mock form — the real
-     mktoForm placeholder and Marketo asset names are preserved.
+  2) EXPORT — produce the Marketo deliverable for ONE chosen version
+     as an .rtf (same format as the docs handed back and forth, e.g.
+     "ccna page v6"): the FULL assembled Marketo page — template shell
+     + font + styles(+theme) + body — with real Design Studio asset
+     URLs and the real form embed. NO preview swaps, NO mock form.
 
        node preview/build-preview.js export v2
-     → writes dist/<version>/{head-font,head-styles,page-body}.html + HANDOFF.txt
+     → writes dist/<version>/ccna-page-<version>.rtf  (+ .html + HANDOFF.txt)
 
-  VERSIONS = themes. A version is just src/themes/<version>.html, a
-  RAW-CSS fragment spliced in before the final </style> of the base
-  stylesheet (so it wins the cascade). v1's theme is empty = the base
-  design. Themes are design-side only; the developer only ever
-  receives a flattened export.
+  VERSIONS = a theme (+ optional body):
+    • src/themes/<version>.html  — RAW CSS spliced before the final
+      </style> of the base stylesheet (so it wins the cascade).
+    • src/bodies/<version>.html  — OPTIONAL version-specific body. If
+      absent, the shared src/page-body.html is used.
+    v1's theme is empty and it has no body override = the base design.
   ============================================================
 */
 
@@ -38,14 +39,18 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const SRC = (f) => path.join(ROOT, 'src', f);
 const THEME_FILE = (v) => path.join(ROOT, 'src', 'themes', `${v}.html`);
+const BODY_OVERRIDE = (v) => path.join(ROOT, 'src', 'bodies', `${v}.html`);
 
 // --- Shared source fragments ---
 const FONT_FILE   = SRC('head-font.html');
 const STYLES_FILE = SRC('head-styles.html');
-const BODY_FILE   = SRC('page-body.html');
+const BODY_FILE   = SRC('page-body.html');   // default body (Version A)
+
+// Marketo Design Studio image host (from the approved embed + prior RTF handoffs).
+const MKTO_IMG_BASE = 'https://learnwith.cisco.com/rs/564-WHV-323/images/';
 
 // --- Asset URL swaps: Marketo placeholder -> local preview path ---
-// PREVIEW ONLY. Export keeps the original Marketo asset names.
+// PREVIEW ONLY. Export rewrites to real Design Studio URLs instead (see applyMarketoAssets).
 const ASSET_SWAPS = [
   [/url\(['"]?Dark Gradient 1\.png['"]?\)/g, "url('../assets/dark-gradient.png')"],
   [/url\(['"]?check\.png['"]?\)/g,           "url('../assets/check.png')"],
@@ -63,6 +68,11 @@ const ASSET_SWAPS = [
 
   // free-resources gradient icons (SVG, 48x48, in assets/icons/resources/gradient/)
   [/src=['"](gradient-[A-Za-z0-9-]+\.svg)['"]/g, "src='../assets/icons/resources/gradient/$1'"],
+
+  // v2 — small hero gradient + hero/card images. Specific rules above run first;
+  // this generic rule then catches any remaining BARE image filename (no slashes).
+  [/url\(['"]?dark-gradient-small\.png['"]?\)/g, "url('../assets/dark-gradient-small.png')"],
+  [/src=['"]([\w-]+\.(?:jpe?g|png))['"]/g,       "src='../assets/$1'"],
 ];
 
 // --- Mock form markup (PREVIEW ONLY; replaces the empty Marketo <form>) ---
@@ -75,7 +85,7 @@ const MOCK_FORM = `
               <div><label>Country</label><select><option>Select Text</option></select></div>
               <div><label>Company</label><input type="text" placeholder="Input text" /></div>
               <div><label>Job Role</label><select><option>Select Text</option></select></div>
-              <div><label>Will you be sitting before Feb 2027?</label><select><option>Select Text</option></select></div>
+              <div><label>Will you be testing before February 2027?</label><select><option>Select Text</option></select></div>
               <div class="mock-consent">
                 <input type="checkbox" />
                 <span>I would like to receive related communications about Cisco
@@ -114,6 +124,18 @@ const MOCK_FORM_CSS = `
     .mock-submit:hover { background: var(--muse-color-accent); }
   </style>`;
 
+// --- Marketo template shell (full-page wrapper, captured from prior RTF handoffs) ---
+const MKTO_HEAD_OPEN = `<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title></title><link rel="stylesheet" type="text/css" media="all" href="/css/mktLPSupportCompat.css">
+    <script type="text/javascript" src="//www.cisco.com/c/dam/cdc/t/ctm-core.js"></script>`;
+const MKTO_BODY_CLOSE = `    <div class="mktoContent" style="font-family: helvetica,arial,sans-serif; font-size: 14px;"></div>
+    <script type="text/javascript" src="//www.cisco.com/c/dam/cdc/t/ctm.js"></script>
+  </body>
+</html>`;
+
 // ── helpers ──────────────────────────────────────────────
 
 function read(file, label) {
@@ -125,6 +147,16 @@ function read(file, label) {
 
 function applySwaps(str) {
   return ASSET_SWAPS.reduce((acc, [re, rep]) => acc.replace(re, rep), str);
+}
+
+function stripLeadingComment(s) {
+  return s.replace(/^\s*<!--[\s\S]*?-->\s*/, '');
+}
+
+// Version-specific body if present, else the shared default body (Version A).
+function bodyFileFor(version) {
+  const override = BODY_OVERRIDE(version);
+  return fs.existsSync(override) ? override : BODY_FILE;
 }
 
 // Splice a theme's raw CSS in just before the FINAL </style> of the
@@ -149,21 +181,81 @@ function withTheme(stylesHtml, version) {
   return stylesHtml.slice(0, idx) + block + stylesHtml.slice(idx);
 }
 
+// EXPORT: rewrite bare asset filenames -> real Marketo Design Studio URLs.
+// Leaves absolute (http/https), protocol-relative (//) and data: refs untouched.
+function applyMarketoAssets(str) {
+  return str
+    // honor the one rename the prior handoffs used (spaced placeholder -> real file)
+    .replace(/Dark Gradient 1\.png/g, 'dark-gradient.png')
+    .replace(/(src=)(['"])(?!https?:|\/\/|data:)([^'"]+\.(?:png|jpe?g|svg))\2/g,
+             (_m, pre, q, file) => `${pre}${q}${MKTO_IMG_BASE}${file}${q}`)
+    .replace(/url\((['"]?)(?!https?:|\/\/|data:)([^'")]+\.(?:png|jpe?g|svg))\1\)/g,
+             (_m, q, file) => `url(${q}${MKTO_IMG_BASE}${file}${q})`);
+}
+
 function stamp() { return new Date().toLocaleTimeString(); }
+
+// ── RTF wrapping (matches the TextEdit/cocoa RTF the team hands off) ──
+
+const RTF_HEADER =
+`{\\rtf1\\ansi\\ansicpg1252\\cocoartf2870
+\\cocoatextscaling0\\cocoaplatform0{\\fonttbl\\f0\\fswiss\\fcharset0 Helvetica;}
+{\\colortbl;\\red255\\green255\\blue255;}
+{\\*\\expandedcolortbl;;}
+\\margl1440\\margr1440\\vieww11520\\viewh8400\\viewkind0
+\\pard\\tx720\\tx1440\\tx2160\\tx2880\\tx3600\\tx4320\\tx5040\\tx5760\\tx6480\\tx7200\\tx7920\\tx8640\\pardirnatural\\partightenfactor0
+\\f0\\fs24 \\cf0\\uc0 `;
+
+function escapeRtfText(s) {
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    const code = s.charCodeAt(i);
+    if (ch === '\\') out += '\\\\';
+    else if (ch === '{') out += '\\{';
+    else if (ch === '}') out += '\\}';
+    else if (code > 127) { out += `\\u${code > 32767 ? code - 65536 : code} `; }
+    else out += ch;
+  }
+  return out;
+}
+
+function htmlToRtf(html) {
+  const lines = html.replace(/\t/g, '    ').split(/\r?\n/);
+  const body = lines.map((l) => escapeRtfText(l) + '\\').join('\n');
+  return RTF_HEADER + body + '\n}';
+}
+
+// Assemble the FULL Marketo page (real asset URLs, real form). throws on bad version.
+function assembleMarketoPage(version) {
+  const font   = stripLeadingComment(read(FONT_FILE, 'head-font.html')).trim();
+  const styles = withTheme(read(STYLES_FILE, 'head-styles.html'), version);
+  const body   = read(bodyFileFor(version), 'page-body');
+
+  const page = `${MKTO_HEAD_OPEN}
+${font}
+   ${styles}
+  </head>
+  <body>
+${body}
+${MKTO_BODY_CLOSE}`;
+
+  return applyMarketoAssets(page);
+}
 
 // ── PREVIEW mode ─────────────────────────────────────────
 
 function buildPreview(version) {
   const font   = applySwaps(read(FONT_FILE, 'head-font.html'));
   const styles = applySwaps(withTheme(read(STYLES_FILE, 'head-styles.html'), version));
-  let   body   = applySwaps(read(BODY_FILE, 'page-body.html'));
+  let   body   = applySwaps(read(bodyFileFor(version), 'page-body'));
 
   body = body.replace(/<form id="mktoForm_\d+"><\/form>/, MOCK_FORM);
 
   const html = `<!DOCTYPE html>
 <!--
   AUTO-GENERATED by preview/build-preview.js (preview mode, ${version}) — DO NOT EDIT BY HAND.
-  Edit src/ fragments + src/themes/${version}.html and re-run.
+  Edit src/ fragments + src/themes/${version}.html (+ src/bodies/${version}.html) and re-run.
   LOCAL PREVIEW ONLY — asset URLs are swapped to ../assets/ and the form is a
   mock. NEVER hand this off to Marketo. Use \`export\` for the deliverable.
 -->
@@ -186,47 +278,52 @@ ${body}
   console.log(`  ✓ [${stamp()}] Preview (${version}) → ${path.relative(ROOT, out)}`);
 }
 
-// ── EXPORT mode (Marketo deliverable) ────────────────────
+// ── EXPORT mode (Marketo deliverable, .rtf) ──────────────
 
-function handoffNote(version) {
+function handoffNote(version, rtfName) {
   return `CCNA "Stay on Track" — Marketo handoff (${version})
 =====================================================
-Generated by preview/build-preview.js — these are the files to paste
-into Marketo. Plain HTML/CSS, no build step.
+${rtfName} is the deliverable: the FULL Marketo landing page (template
+shell + <head> + <body>), same .rtf format as the prior "ccna page" docs.
+A companion .html with identical contents is included for quick QA.
 
-  head-font.html    -> LP <head>, FIRST  (Inter web font)
-  head-styles.html  -> LP <head>, AFTER head-font  (the design is fully
-                       baked in here — base + the ${version} theme are already
-                       merged; nothing else to combine)
-  page-body.html    -> LP <body>. Replace the empty <form id="mktoForm_XXXX">
-                       with the real form embed; build the form fields in the
-                       Marketo Form editor (NOT hand-coded).
+PASTE MAP (Marketo LP template):
+  • Everything in <head> (font links + the <style> block) -> LP template head.
+  • Everything in <body> -> LP body.
+  • The form renders from <form id="mktoForm_6409"> via MktoForms2.loadForm();
+    build the fields in the Marketo Form editor (NOT hand-coded).
 
-Assets: upload assets/ to Marketo Design Studio and point the image URLs at
-the Design Studio paths. The filenames in this code are placeholders.
+ASSETS — upload these to Design Studio (same /rs/564-WHV-323/images/ path the
+URLs already point at):
+  • dark-gradient-small.png        (hero background)
+  • video-placeholder.png          (hero — TEMPORARY; replace with a video, below)
+  • hank-and-patrick-cc.jpg        (card 1)
+  • GettyImages-1198419911_RP.jpg  (card 2)
+  • timeline-*.png, learn-with-cisco-logo.png  (as in Version A)
 
-This is ONE chosen version. Do not look for other versions — there is only
-this deliverable.
+VIDEO: the hero currently shows video-placeholder.png. See docs/video-swap.md
+for how to replace it with a real embedded video in Marketo.
+
+NOTE: this is Version B for the A/B test. It reuses Version A's form (6409);
+confirm whether B keeps that form or gets its own, and the final field set.
+Several copy strings are still placeholder (flagged // COPY TODO in the body).
 `;
 }
 
 function buildExport(version) {
-  // Fail fast on an unknown version before creating any output dir.
-  const styles = withTheme(read(STYLES_FILE, 'head-styles.html'), version);
+  const page = assembleMarketoPage(version);   // throws on unknown version before writing
 
   const outDir = path.join(ROOT, 'dist', version);
   fs.mkdirSync(outDir, { recursive: true });
 
-  // head-font + page-body: VERBATIM (real mktoForm placeholder, Marketo asset names).
-  fs.writeFileSync(path.join(outDir, 'head-font.html'), read(FONT_FILE, 'head-font.html'));
-  fs.writeFileSync(path.join(outDir, 'page-body.html'), read(BODY_FILE, 'page-body.html'));
-  // head-styles: base + theme flattened into one file.
-  fs.writeFileSync(path.join(outDir, 'head-styles.html'), styles);
-  // Short paste guide for the developer.
-  fs.writeFileSync(path.join(outDir, 'HANDOFF.txt'), handoffNote(version));
+  const rtfName  = `ccna-page-${version}.rtf`;
+  const htmlName = `ccna-page-${version}.html`;
+  fs.writeFileSync(path.join(outDir, rtfName), htmlToRtf(page));
+  fs.writeFileSync(path.join(outDir, htmlName), page);
+  fs.writeFileSync(path.join(outDir, 'HANDOFF.txt'), handoffNote(version, rtfName));
 
   console.log(`  ✓ [${stamp()}] Export (${version}) → ${path.relative(ROOT, outDir)}/`);
-  console.log(`     head-font.html · head-styles.html (base+theme merged) · page-body.html · HANDOFF.txt`);
+  console.log(`     ${rtfName} (deliverable) · ${htmlName} (QA) · HANDOFF.txt`);
 }
 
 // ── CLI ──────────────────────────────────────────────────
@@ -248,8 +345,8 @@ try {
     buildPreview(version);
 
     if (watch) {
-      console.log(`  👀 Watching src/ + themes/${version}.html… (Ctrl+C to stop)`);
-      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(version)].forEach((file) => {
+      console.log(`  👀 Watching src/ + themes/${version}.html + bodies/${version}.html… (Ctrl+C to stop)`);
+      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(version), BODY_OVERRIDE(version)].forEach((file) => {
         if (fs.existsSync(file)) {
           fs.watch(file, { persistent: true }, () => {
             try { buildPreview(version); } catch (e) { console.error('  ✗ Build error:', e.message); }

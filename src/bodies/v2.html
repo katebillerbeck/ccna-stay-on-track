@@ -1,0 +1,188 @@
+<!-- ============================================================
+     CCNA Landing Page — page-body  (VERSION B / v2)
+     Version:  v2.0
+     Author:   Kate Billerbeck
+     Purpose:  A/B test variant. Paste into the LP body.
+               Page is SHORTER than Version A: nav, video hero,
+               timeline (+timeframes), and a cards+form block.
+               The four lower sections from Version A (callout,
+               free-resources grid, exam-day, finish-strong) are
+               intentionally DROPPED here.
+     ------------------------------------------------------------
+     RELATIONSHIP TO VERSION A:
+       - Shares the nav, the Marketo form embed (form 6409), and the
+         timeline component with Version A.
+       - v2-specific styling lives in src/themes/v2.html (spliced into
+         head-styles at build time). Base design system is shared.
+     NOTE ON COPY: several strings below are still PLACEHOLDER from
+       Figma (flagged with // COPY TODO). Finalize before launch.
+     ============================================================ -->
+<!-- ============ TOP NAV (CLN main nav — logo only) ============ -->
+<nav class="cln-nav muse-light">
+  <!-- // TODO: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->
+  <img class="cln-nav__logo" src="learn-with-cisco-logo.png" alt="Learn with Cisco" />
+</nav>
+<!-- ============================================================ -->
+
+<!-- ============ HERO (media split: text + video) ==============
+     v2 hero replaces Version A's checklist with a video. The video
+     is a PLACEHOLDER IMAGE for now — see docs/video-swap.md (and the
+     HANDOFF note) for how to replace it with a real embedded video
+     in Marketo. Background = dark-gradient-small.png (sized for the
+     shorter hero band). // TODO: swap asset URLs to Design Studio.
+     ============================================================ -->
+<section class="lp-hero-b muse-dark">
+  <div class="lp-hero-b__inner">
+    <div class="lp-hero-b__text">
+      <h1 class="lp-hero-b__title">Stay on track for CCNA success</h1>
+      <!-- // COPY TODO: placeholder hero copy from Figma ("Ryan Rose, special person…"). -->
+      <p class="lp-hero-b__intro">This is some information about the fact that the CCNA switches over on Feb 3, 2027. But you're already on the way — finish what you started with expert guidance, curated resources, and a chance to win the CCNA Learning Path for free. Ryan Rose, special person, talks about how to plan your next steps.</p>
+    </div>
+
+    <!-- VIDEO PLACEHOLDER — replace with a real video embed in Marketo.
+         Keep figure/figcaption so the caption bar + play affordance survive. -->
+    <figure class="hero-video">
+      <!-- // TODO: swap to Marketo Design Studio URL for video-placeholder.png -->
+      <img class="hero-video__poster" src="video-placeholder.png" alt="Watch: how to plan your next steps toward CCNA" />
+      <button class="hero-video__play" type="button" aria-label="Play video">
+        Play <span class="hero-video__play-icon" aria-hidden="true">▶</span>
+      </button>
+      <figcaption class="hero-video__caption">Keep going! The CCNA remains the gold standard in tech certifications.</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ============================================================ -->
+
+<!-- ============ TIMELINE: "Reaching CCNA is closer than you think" ============
+     Same component as Version A, with a NEW timeframe line between
+     each stage title and its body (.stage__timeframe).
+     ============================================================================ -->
+<section class="muse-light timeline">
+  <div class="timeline__inner">
+
+    <div class="timeline__head">
+      <h2 class="timeline__heading">Reaching CCNA is closer than you think</h2>
+      <p class="timeline__subhead">
+        You've already invested time in your CCNA journey. Keep going and plan ahead.
+      </p>
+    </div>
+
+    <div class="timeline__stages">
+
+      <!-- Stage 1 -->
+      <div class="stage">
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src="timeline-study.png" alt="" aria-hidden="true" />
+        <p class="stage__title">Study</p>
+        <p class="stage__timeframe">10–14 weeks</p>
+        <p class="stage__body">Use the CCNA exam topics to gauge your knowledge level and build your study plan.</p>
+      </div>
+
+      <!-- Stage 2 -->
+      <div class="stage">
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src="timeline-practice.png" alt="" aria-hidden="true" />
+        <p class="stage__title">Practice</p>
+        <p class="stage__timeframe">4–6 weeks</p>
+        <p class="stage__body">Check your readiness with practice exams and hands-on labs.</p>
+      </div>
+
+      <!-- Stage 3 -->
+      <div class="stage">
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src="timeline-schedule.png" alt="" aria-hidden="true" />
+        <p class="stage__title">Schedule</p>
+        <p class="stage__timeframe">ASAP</p>
+        <p class="stage__body">Set your target exam date to keep you motivated.</p>
+      </div>
+
+      <!-- Stage 4 — no timeframe (empty cell keeps the body aligned with the others) -->
+      <div class="stage">
+        <!-- // TODO: replace with Marketo Design Studio asset URL -->
+        <img class="stage__icon" src="timeline-pass.png" alt="" aria-hidden="true" />
+        <p class="stage__title">Pass before Feb 2027</p>
+        <p class="stage__timeframe" aria-hidden="true">&nbsp;</p>
+        <p class="stage__body">You've got this! Get ready to pass the exam with confidence.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- ============================================================================ -->
+
+<!-- ============ CARDS + FORM (two image cards beside the form) =================
+     Dark section. Left column = two stacked image cards; right column = the
+     Marketo form (taller than Version A to balance the cards — see themes/v2).
+     ============================================================================ -->
+<section class="cards-b muse-dark">
+  <div class="cards-b__inner">
+
+    <div class="section-head">
+      <!-- // COPY TODO: placeholder section headline from Figma. -->
+      <h2 class="section-head__title">Headline about getting prepped with a comprehensive bundle of resources</h2>
+    </div>
+
+    <div class="cards-b__layout">
+
+      <!-- LEFT: two image cards -->
+      <div class="cards-b__cards">
+        <article class="media-card">
+          <!-- // TODO: swap to Marketo Design Studio URL for hank-and-patrick-cc.jpg -->
+          <img class="media-card__img" src="hank-and-patrick-cc.jpg" alt="Cisco experts Hank and Patrick" />
+          <div class="media-card__body-wrap">
+            <h3 class="media-card__title">Study for free with Cisco experts</h3>
+            <!-- // COPY TODO: placeholder card copy from Figma. -->
+            <p class="media-card__body">This is some copy about how you can join Hank and Patrick for a really cool CCNA Prep program and why you should take advantage of it. CCNA Prep is packed with resources — and it's free! Access expert-recommended learning plans, download lab activities for hands-on practice, and get the support you need to confidently schedule your exam.</p>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <!-- // TODO: swap to Marketo Design Studio URL for GettyImages-1198419911_RP.jpg -->
+          <img class="media-card__img" src="GettyImages-1198419911_RP.jpg" alt="Learner studying for CCNA at home" />
+          <div class="media-card__body-wrap">
+            <h3 class="media-card__title">Get guided training with Cisco U. Sign up for CCNA prep right now and be entered to win!</h3>
+            <!-- // COPY TODO: placeholder card copy from Figma. -->
+            <p class="media-card__body">This is some copy about what a Learning Path is and why it is cool, and that you can win one when you sign up for CCNA Prep. Get full access to a structured learning experience that includes hands-on labs, designed to help you secure your CCNA.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT: the form (reuses Version A's embed — form 6409) -->
+      <aside class="cards-b__form muse-light">
+        <div class="lp-form__card">
+          <h2 class="lp-form__title">Sign up for CCNA Prep and be entered to win the Cisco U. CCNA Learning Path for free!</h2>
+          <!-- ============ MARKETO FORM EMBED (Option B — manual embed) ============
+               Reused from Version A. This page is hand-coded custom HTML, so Marketo
+               does NOT auto-inject the form. We supply all three pieces ourselves:
+                 1. forms2.min.js library   2. the <form> placeholder   3. loadForm()
+               host //learnwith.cisco.com, munchkin 564-WHV-323, form 6409.
+               // TODO (pending dev): Version B's fields differ slightly from A.
+               Confirm the field set + whether B keeps form 6409 or gets its own. -->
+          <script src="//learnwith.cisco.com/js/forms2/js/forms2.min.js"></script>
+          <form id="mktoForm_6409"></form>
+          <!-- Thank-you message: hidden until onSuccess swaps it in (visitor stays on page). -->
+          <div id="lp-form__confirm" style="display:none;">
+            <h2 class="lp-form__title">Thank you — you're entered!</h2>
+            <p style="margin:8px 0 0; font-family:var(--muse-font-family-default);
+              font-size:var(--muse-font-size-30); line-height:var(--muse-line-height-30);
+              color:var(--muse-color-text-subtle);">Good luck! Keep an eye on your inbox for
+              related Cisco training and certification updates.</p>
+          </div>
+          <script>
+            MktoForms2.loadForm("//learnwith.cisco.com", "564-WHV-323", 6409, function (form) {
+              form.onSuccess(function (values, followUpUrl) {
+                form.getFormElem()[0].remove();              // remove the form
+                document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you
+                return false;                                // stay on the page (no redirect)
+              });
+            });
+          </script>
+          <!-- ===================================================================== -->
+          <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1">Read terms and conditions <span aria-hidden="true">›</span></a>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+<!-- ============================================================================ -->

@@ -1,0 +1,59 @@
+<!-- ============================================================
+     THEME: thank-you  (shared by ty1, ty2)
+     RAW CSS only — NO <style> wrapper. Spliced before the final
+     </style> of head-styles.html (wins the cascade).
+
+     The thank-you pages reuse the base components (.cln-nav,
+     .section-band/.section-head/.section-grid/.card). This theme
+     only adds the centered hero and a 4-up grid variant.
+     Inherits LP Version B's small hero gradient (dark-gradient-small).
+     ============================================================ -->
+
+/* ───────── THANK-YOU HERO (centered, dark, gradient) ───────── */
+.ty-hero {
+  background-color: var(--muse-color-surface);              /* dark navy */
+  background-image: url('dark-gradient-small.png');         /* inherited from LP Version B — // TODO: Design Studio URL */
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: cover;
+  padding: 96px 120px;
+  text-align: center;
+}
+.ty-hero__inner { max-width: 792px; margin: 0 auto; }
+.ty-hero__title {
+  font-size: var(--muse-font-size-120);                     /* 60 / 68 */
+  line-height: var(--muse-line-height-120);
+  font-weight: var(--muse-font-weight-medium);
+  color: var(--muse-color-text);
+  margin: 0 0 24px;
+}
+.ty-hero__body {
+  font-size: var(--muse-font-size-30);                      /* 16 / 24 */
+  line-height: var(--muse-line-height-30);
+  color: var(--muse-color-text-subtle);
+  margin: 0 auto 32px;
+  max-width: 620px;
+}
+/* White pill button with accent text (distinct from the blue .btn-filled). */
+.ty-hero__cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 20px;
+  font-family: var(--muse-font-family-default);
+  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);
+  font-weight: var(--muse-font-weight-semibold);
+  color: var(--muse-color-accent);                          /* blue text */
+  background: #FFFFFF;
+  border: none; border-radius: var(--muse-radius-circle);
+  text-decoration: none; cursor: pointer;
+  transition: background-color .15s ease;
+}
+.ty-hero__cta:hover, .ty-hero__cta:focus { background: var(--muse-color-accent-weakest); }
+
+/* ───────── 4-up card grid (Variation 2 shows 4 cards in one row) ───────── */
+.section-grid--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .section-grid--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px)  { .section-grid--4 { grid-template-columns: 1fr; } }
+
+@media (max-width: 900px) {
+  .ty-hero { padding: 64px 24px; }
+}

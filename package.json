@@ -10,6 +10,12 @@
     "dev:v2": "node preview/build-preview.js v2 --watch",
     "export:v1": "node preview/build-preview.js export v1",
     "export:v2": "node preview/build-preview.js export v2",
+    "dev:ty1": "node preview/build-preview.js ty1 --watch",
+    "dev:ty2": "node preview/build-preview.js ty2 --watch",
+    "build:ty1": "node preview/build-preview.js ty1",
+    "build:ty2": "node preview/build-preview.js ty2",
+    "export:ty1": "node preview/build-preview.js export ty1",
+    "export:ty2": "node preview/build-preview.js export ty2",
     "tokens:studio": "node tools/build-tokens-studio.js"
   },
   "license": "UNLICENSED"

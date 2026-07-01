@@ -1,0 +1,58 @@
+<!-- ============================================================
+     CCNA Thank-You Page — VARIATION 1 (ty1)
+     Author:   Kate Billerbeck
+     Purpose:  Post-submission page. Marketo routes to THIS page or
+               ty2 based on a form-field value (routing is wired by
+               the Marketo dev — no logic here).
+     Structure: nav · centered hero · "more resources" (3 cards).
+     Cards reuse Version A copy/hrefs; icons from
+     assets/icons/resources/gradient/.
+     // COPY TODO: hero body is still placeholder from Figma.
+     ============================================================ -->
+<!-- ============ TOP NAV (CLN main nav — logo only) ============ -->
+<nav class="cln-nav muse-light">
+  <!-- // TODO: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->
+  <img class="cln-nav__logo" src="learn-with-cisco-logo.png" alt="Learn with Cisco" />
+</nav>
+<!-- ============================================================ -->
+
+<!-- ============ HERO (centered confirmation) ============ -->
+<section class="ty-hero muse-dark">
+  <div class="ty-hero__inner">
+    <h1 class="ty-hero__title">You're registered and entered to win!</h1>
+    <!-- // COPY TODO: placeholder hero copy from Figma. -->
+    <p class="ty-hero__body">This is some copy letting you know you're signed up for CCNA Prep and registered to win the free Cisco U. CCNA Learning Path. This is when winners will be announced. You can get started on CCNA Prep right now.</p>
+    <!-- // TODO: point href at the real "Start CCNA Prep" destination. -->
+    <a class="ty-hero__cta" href="#">Start CCNA Prep now</a>
+  </div>
+</section>
+<!-- ============================================================ -->
+
+<!-- ============ MORE RESOURCES (3 cards) ============ -->
+<section class="muse-light section-band">
+  <div class="section-head">
+    <h2 class="section-head__title">Lock in your path with more resources</h2>
+  </div>
+  <div class="section-grid">
+    <article class="card card--fill-light">
+      <!-- // TODO: swap to Marketo Design Studio URL -->
+      <img class="card__icon" src="gradient-exam-topics.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Exam topics</h3>
+      <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/ccna?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download exam topics <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <img class="card__icon" src="gradient-videos.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Videos</h3>
+      <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>
+      <a class="card__cta" href="https://u.cisco.com/search/video?query=ccna&referrerUrl=https://u.cisco.com/?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Watch videos <span aria-hidden="true">›</span></a>
+    </article>
+    <article class="card card--fill-light">
+      <img class="card__icon" src="gradient-discussions.svg" alt="" aria-hidden="true" />
+      <h3 class="card__title">Community discussions</h3>
+      <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/topic/0TO3i0000008jYHGAY/ccna-certification-community?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Join discussions <span aria-hidden="true">›</span></a>
+    </article>
+  </div>
+</section>
+<!-- ============================================================ -->

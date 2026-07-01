@@ -40,6 +40,9 @@ const ROOT = path.resolve(__dirname, '..');
 const SRC = (f) => path.join(ROOT, 'src', f);
 const THEME_FILE = (v) => path.join(ROOT, 'src', 'themes', `${v}.html`);
 const BODY_OVERRIDE = (v) => path.join(ROOT, 'src', 'bodies', `${v}.html`);
+// Thank-you pages live in their own area (src/thank-you/), sharing one theme.
+const THANKYOU_BODY  = (v) => path.join(ROOT, 'src', 'thank-you', `${v}.html`);
+const THANKYOU_THEME = path.join(ROOT, 'src', 'thank-you', 'theme.html');
 
 // --- Shared source fragments ---
 const FONT_FILE   = SRC('head-font.html');
@@ -154,21 +157,42 @@ function stripLeadingComment(s) {
 }
 
 // Version-specific body if present, else the shared default body (Version A).
+// Order: thank-you page → LP body override → default page-body.
 function bodyFileFor(version) {
-  const override = BODY_OVERRIDE(version);
-  return fs.existsSync(override) ? override : BODY_FILE;
+  if (fs.existsSync(THANKYOU_BODY(version))) return THANKYOU_BODY(version);
+  if (fs.existsSync(BODY_OVERRIDE(version))) return BODY_OVERRIDE(version);
+  return BODY_FILE;
+}
+
+// Resolve a version's theme: exact src/themes/<v>.html, else the shared
+// thank-you theme for ty* targets, else null (no theme overrides).
+function themeFileFor(version) {
+  if (fs.existsSync(THEME_FILE(version))) return THEME_FILE(version);
+  if (/^ty\d+$/.test(version) && fs.existsSync(THANKYOU_THEME)) return THANKYOU_THEME;
+  return null;
+}
+
+// A target is "known" only if it has its OWN body or an EXACT theme. The shared
+// thank-you theme must NOT validate a target on its own — otherwise a typo like
+// "ty9" would silently build with the default body. (guards typos)
+function isKnownVersion(version) {
+  return fs.existsSync(THEME_FILE(version))
+      || fs.existsSync(THANKYOU_BODY(version))
+      || fs.existsSync(BODY_OVERRIDE(version));
 }
 
 // Splice a theme's raw CSS in just before the FINAL </style> of the
 // base stylesheet, so its rules land last and win the cascade.
 function withTheme(stylesHtml, version) {
-  const themeFile = THEME_FILE(version);
-  if (!fs.existsSync(themeFile)) {
+  if (!isKnownVersion(version)) {
     throw new Error(
-      `Unknown version "${version}" — no theme at src/themes/${version}.html.\n` +
-      `       Create that file (raw CSS, no <style> wrapper) to add the version.`
+      `Unknown version "${version}" — no theme (src/themes/${version}.html), ` +
+      `body override (src/bodies/${version}.html), or thank-you page (src/thank-you/${version}.html).`
     );
   }
+  const themeFile = themeFileFor(version);
+  if (!themeFile) return stylesHtml;  // known version, but no theme overrides
+
   // Strip the HTML-comment header; keep only the CSS rules.
   const themeCss = read(themeFile).replace(/<!--[\s\S]*?-->/g, '').trim();
   if (!themeCss) return stylesHtml; // empty theme (e.g. v1 baseline)
@@ -281,6 +305,32 @@ ${body}
 // ── EXPORT mode (Marketo deliverable, .rtf) ──────────────
 
 function handoffNote(version, rtfName) {
+  if (/^ty\d+$/.test(version)) {
+    return `CCNA "Stay on Track" — Marketo handoff (thank-you ${version})
+=====================================================
+${rtfName} is the deliverable: the FULL Marketo thank-you page (template
+shell + <head> + <body>), same .rtf format as the landing pages.
+A companion .html with identical contents is included for quick QA.
+
+PASTE MAP (Marketo LP template):
+  • Everything in <head> (font links + the <style> block) -> template head.
+  • Everything in <body> -> LP body.
+  • This page has NO form (it is a post-submission page).
+
+ROUTING: this is one of TWO thank-you variations (ty1 / ty2). Marketo decides
+which URL a visitor lands on based on a FORM-FIELD value on the landing page.
+Wire that rule on the Marketo side; there is no routing logic in this page.
+
+ASSETS — upload to Design Studio (same /rs/564-WHV-323/images/ path the URLs
+already point at):
+  • dark-gradient-small.png                      (hero background; shared with LP Version B)
+  • learn-with-cisco-logo.png
+  • the gradient card icons referenced in <body> (gradient-*.svg)
+
+NOTE: the hero body copy is still placeholder (flagged // COPY TODO in the body),
+and the "Start CCNA Prep now" button href is a // TODO.
+`;
+  }
   return `CCNA "Stay on Track" — Marketo handoff (${version})
 =====================================================
 ${rtfName} is the deliverable: the FULL Marketo landing page (template
@@ -346,7 +396,8 @@ try {
 
     if (watch) {
       console.log(`  👀 Watching src/ + themes/${version}.html + bodies/${version}.html… (Ctrl+C to stop)`);
-      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(version), BODY_OVERRIDE(version)].forEach((file) => {
+      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(version), BODY_OVERRIDE(version),
+       THANKYOU_BODY(version), THANKYOU_THEME].forEach((file) => {
         if (fs.existsSync(file)) {
           fs.watch(file, { persistent: true }, () => {
             try { buildPreview(version); } catch (e) { console.error('  ✗ Build error:', e.message); }

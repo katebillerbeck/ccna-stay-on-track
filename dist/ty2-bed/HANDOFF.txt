@@ -1,0 +1,26 @@
+CCNA "Stay on Track" — Marketo handoff (thank-you ty2-bed)
+=====================================================
+ccna-page-ty2-bed.rtf is the deliverable: the FULL Marketo thank-you page (template
+shell + <head> + <body>), same .rtf format as the landing pages.
+A companion .html with identical contents is included for quick QA.
+
+LAYOUT: CONTENT-BED variant — capped at 1440px with side rails + drop shadow, to
+match the landing page (and cisco.com). The plain "ty2" export is full-bleed.
+
+PASTE MAP (Marketo LP template):
+  • Everything in <head> (font links + the <style> block) -> template head.
+  • Everything in <body> -> LP body.
+  • This page has NO form (it is a post-submission page).
+
+ROUTING: this is one of TWO thank-you variations (ty1 / ty2). Marketo decides
+which URL a visitor lands on based on a FORM-FIELD value on the landing page.
+Wire that rule on the Marketo side; there is no routing logic in this page.
+
+ASSETS — upload to Design Studio (same /rs/564-WHV-323/images/ path the URLs
+already point at):
+  • dark-gradient-small.png                      (hero background; shared with LP Version B)
+  • learn-with-cisco-logo.png
+  • the gradient card icons referenced in <body> (gradient-*.svg)
+
+NOTE: the hero body copy is still placeholder (flagged // COPY TODO in the body),
+and the "Start CCNA Prep now" button href is a // TODO.

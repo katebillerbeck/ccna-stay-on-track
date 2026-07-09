@@ -19,6 +19,12 @@
     "build:ty2": "node preview/build-preview.js ty2",
     "export:ty1": "node preview/build-preview.js export ty1",
     "export:ty2": "node preview/build-preview.js export ty2",
+    "dev:ty1-bed": "node preview/build-preview.js ty1-bed --watch",
+    "dev:ty2-bed": "node preview/build-preview.js ty2-bed --watch",
+    "build:ty1-bed": "node preview/build-preview.js ty1-bed",
+    "build:ty2-bed": "node preview/build-preview.js ty2-bed",
+    "export:ty1-bed": "node preview/build-preview.js export ty1-bed",
+    "export:ty2-bed": "node preview/build-preview.js export ty2-bed",
     "tokens:studio": "node tools/build-tokens-studio.js"
   },
   "license": "UNLICENSED"

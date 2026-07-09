@@ -340,13 +340,18 @@ ${body}
 // ── EXPORT mode (Marketo deliverable, .rtf) ──────────────
 
 function handoffNote(version, rtfName) {
-  if (/^ty\d+$/.test(version)) {
+  const { base, overlay } = splitVariant(version);
+  const bedded = overlay === 'bed';
+  if (/^ty\d+$/.test(base)) {
     return `CCNA "Stay on Track" — Marketo handoff (thank-you ${version})
 =====================================================
 ${rtfName} is the deliverable: the FULL Marketo thank-you page (template
 shell + <head> + <body>), same .rtf format as the landing pages.
 A companion .html with identical contents is included for quick QA.
-
+${bedded ? `
+LAYOUT: CONTENT-BED variant — capped at 1440px with side rails + drop shadow, to
+match the landing page (and cisco.com). The plain "${base}" export is full-bleed.
+` : ``}
 PASTE MAP (Marketo LP template):
   • Everything in <head> (font links + the <style> block) -> template head.
   • Everything in <body> -> LP body.
@@ -366,13 +371,12 @@ NOTE: the hero body copy is still placeholder (flagged // COPY TODO in the body)
 and the "Start CCNA Prep now" button href is a // TODO.
 `;
   }
-  const bed = splitVariant(version).overlay === 'bed';
   return `CCNA "Stay on Track" — Marketo handoff (${version})
 =====================================================
 ${rtfName} is the deliverable: the FULL Marketo landing page (template
 shell + <head> + <body>), same .rtf format as the prior "ccna page" docs.
 A companion .html with identical contents is included for quick QA.
-${bed ? `
+${bedded ? `
 LAYOUT: CONTENT-BED variant of Version B — the page is capped at 1440px with side
 rails + a drop shadow (approximating cisco.com / learningnetwork.cisco.com). The
 plain "v2" export is the full-bleed alternative; same page, layout only. Ship

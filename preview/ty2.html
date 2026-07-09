@@ -790,6 +790,10 @@ body,
     .mock-submit { margin-top:24px; width:100%; padding:10px 20px; font-family: var(--muse-font-family-default);
       font-weight:600; font-size:16px; color: var(--muse-color-text-on-accent); background: var(--muse-color-surface-card-royal); border:none; border-radius:100px; cursor:pointer; }
     .mock-submit:hover { background: var(--muse-color-accent); }
+    /* v2 (Version B) taller form — mirror the real .cards-b .mktoForm overrides (preview only). */
+    .cards-b .mock-form { gap: 16px; }
+    .cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
+    .cards-b .mock-consent { margin-top: 24px; }
   </style>
 </head>
 <body>
@@ -805,6 +809,9 @@ body,
      assets/icons/resources/gradient/.
      Copy finalized per docs/v2-copy-updates.md.
      ============================================================ -->
+<!-- Optional content bed: .lp-bed is INERT on the plain ty2 build. The "bed" overlay
+     (ty2-bed build) caps it at 1440px with side rails, matching the landing page. -->
+<div class="lp-bed">
 <!-- ============ TOP NAV (CLN main nav — logo only) ============ -->
 <nav class="cln-nav muse-light">
   <!-- // TODO: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->
@@ -856,6 +863,7 @@ body,
   </div>
 </section>
 <!-- ============================================================ -->
+</div><!-- /.lp-bed -->
 
 </body>
 </html>

@@ -172,6 +172,15 @@ body,
   font-size: var(--muse-font-size-10); line-height: var(--muse-line-height-10);   /* 12 / 16 (downsized) */
   font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);
 }
+/* Select / logical-field labels (e.g. dropdowns, the consent field). Marketo
+   renders these outside the plain .mktoLabel path, so they need their own rule.
+   Ported from the live V1 page. // TODO(refine): tokenize (14/20 = size-20/lh-20). */
+.mktoForm .mktoFormRow:has(select) > .mktoFormCol > .mktoFieldWrap > .mktoLabel,
+.mktoForm .mktoLogicalField .mktoLabel {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  color: #07182D !important;
+}
 .mktoForm .mktoAsterix { color: var(--muse-color-error); display: inline; }
 .mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],
 .mktoForm input[type="url"], .mktoForm input[type="number"],
@@ -746,9 +755,9 @@ body,
 <!-- ============================================================ -->
 
 <!-- ============ HERO (centered confirmation) — identical to ty1 ============ -->
-<section class="ty-hero muse-dark">
+<section class="ty-hero muse-dark" aria-labelledby="ty-heading">
   <div class="ty-hero__inner">
-    <h1 class="ty-hero__title">You're registered and entered to win!</h1>
+    <h1 class="ty-hero__title" id="ty-heading">You're registered and entered to win!</h1>
     <!-- // COPY TODO: placeholder hero copy from Figma. -->
     <p class="ty-hero__body">This is some copy letting you know you're signed up for CCNA Prep and registered to win the free Cisco U. CCNA Learning Path. This is when winners will be announced. You can get started on CCNA Prep right now.</p>
     <!-- // TODO: point href at the real "Start CCNA Prep" destination. -->
@@ -768,25 +777,25 @@ body,
       <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-CML.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">CML Free</h3>
       <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>
-      <a class="card__cta" href="https://learnwith.cisco.com/cml-free.html?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download now <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://learnwith.cisco.com/cml-free.html?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack" target="_blank" rel="noopener noreferrer">Download now <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--fill-light">
       <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-practice-exams.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">CCNA practice exam</h3>
       <p class="card__body">Test your knowledge and skills with a simulated exam experience to reach exam readiness.</p>
-      <a class="card__cta" href="https://u.cisco.com/exams/cisco-exam-review-ccna-4525?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/exams/cisco-exam-review-ccna-4525?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack" target="_blank" rel="noopener noreferrer">Explore CCNA practice exam <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--fill-light">
       <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-tutorials.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Cisco U. Tutorials</h3>
       <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>
-      <a class="card__cta" href="https://u.cisco.com/search/tutorial?query=ccna&referrerUrl=https://u.cisco.com/search/tutorial?query=ccna&utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Check out tutorials <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/search/tutorial?query=ccna&referrerUrl=https://u.cisco.com/search/tutorial?query=ccna&utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack" target="_blank" rel="noopener noreferrer">Check out tutorials <span aria-hidden="true">›</span></a>
     </article>
     <article class="card card--fill-light">
       <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-safeguard.svg" alt="" aria-hidden="true" />
       <h3 class="card__title">Cisco Exam Safeguard</h3>
       <p class="card__body">Lock in an exam retake at no extra cost. Boost confidence, remove anxiety, and get a second chance at success.</p>
-      <a class="card__cta" href="https://u.cisco.com/exam-voucher/associate-exam-safeguard-2?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
+      <a class="card__cta" href="https://u.cisco.com/exam-voucher/associate-exam-safeguard-2?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack" target="_blank" rel="noopener noreferrer">Explore Exam Safeguard <span aria-hidden="true">›</span></a>
     </article>
   </div>
 </section>

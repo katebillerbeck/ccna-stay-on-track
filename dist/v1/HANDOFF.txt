@@ -1,0 +1,26 @@
+CCNA "Stay on Track" — Marketo handoff (v1)
+=====================================================
+ccna-page-v1.rtf is the deliverable: the FULL Marketo landing page (template
+shell + <head> + <body>), same .rtf format as the prior "ccna page" docs.
+A companion .html with identical contents is included for quick QA.
+
+PASTE MAP (Marketo LP template):
+  • Everything in <head> (font links + the <style> block) -> LP template head.
+  • Everything in <body> -> LP body.
+  • The form renders from <form id="mktoForm_6409"> via MktoForms2.loadForm();
+    build the fields in the Marketo Form editor (NOT hand-coded).
+
+ASSETS — upload these to Design Studio (same /rs/564-WHV-323/images/ path the
+URLs already point at):
+  • dark-gradient-small.png        (hero background)
+  • video-placeholder.png          (hero — TEMPORARY; replace with a video, below)
+  • hank-and-patrick-cc.jpg        (card 1)
+  • GettyImages-1198419911_RP.jpg  (card 2)
+  • timeline-*.png, learn-with-cisco-logo.png  (as in Version A)
+
+VIDEO: the hero currently shows video-placeholder.png. See docs/video-swap.md
+for how to replace it with a real embedded video in Marketo.
+
+NOTE: this is Version B for the A/B test. It reuses Version A's form (6409);
+confirm whether B keeps that form or gets its own, and the final field set.
+Several copy strings are still placeholder (flagged // COPY TODO in the body).

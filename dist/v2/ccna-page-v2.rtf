@@ -178,6 +178,15 @@ body,\
   font-size: var(--muse-font-size-10); line-height: var(--muse-line-height-10);   /* 12 / 16 (downsized) */\
   font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);\
 \}\
+/* Select / logical-field labels (e.g. dropdowns, the consent field). Marketo\
+   renders these outside the plain .mktoLabel path, so they need their own rule.\
+   Ported from the live V1 page. // TODO(refine): tokenize (14/20 = size-20/lh-20). */\
+.mktoForm .mktoFormRow:has(select) > .mktoFormCol > .mktoFieldWrap > .mktoLabel,\
+.mktoForm .mktoLogicalField .mktoLabel \{\
+  font-size: 14px !important;\
+  line-height: 20px !important;\
+  color: #07182D !important;\
+\}\
 .mktoForm .mktoAsterix \{ color: var(--muse-color-error); display: inline; \}\
 .mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],\
 .mktoForm input[type="url"], .mktoForm input[type="number"],\
@@ -868,10 +877,10 @@ body,\
      in Marketo. Background = dark-gradient-small.png (sized for the\
      shorter hero band). // TODO: swap asset URLs to Design Studio.\
      ============================================================ -->\
-<section class="lp-hero-b muse-dark">\
+<section class="lp-hero-b muse-dark" aria-labelledby="hero-heading">\
   <div class="lp-hero-b__inner">\
     <div class="lp-hero-b__text">\
-      <h1 class="lp-hero-b__title">Stay on track for CCNA success</h1>\
+      <h1 class="lp-hero-b__title" id="hero-heading">Stay on track for CCNA success</h1>\
       <!-- // COPY TODO: placeholder hero copy from Figma ("Ryan Rose, special person\u8230 "). -->\
       <p class="lp-hero-b__intro">This is some information about the fact that the CCNA switches over on Feb 3, 2027. But you're already on the way \u8212  finish what you started with expert guidance, curated resources, and a chance to win the CCNA Learning Path for free. Ryan Rose, special person, talks about how to plan your next steps.</p>\
     </div>\
@@ -985,9 +994,9 @@ body,\
       </div>\
 \
       <!-- RIGHT: the form (reuses Version A's embed \u8212  form 6409) -->\
-      <aside class="cards-b__form muse-light">\
+      <aside class="cards-b__form muse-light" aria-labelledby="form-heading">\
         <div class="lp-form__card">\
-          <h2 class="lp-form__title">Sign up for CCNA Prep and be entered to win the Cisco U. CCNA Learning Path for free!</h2>\
+          <h2 class="lp-form__title" id="form-heading">Sign up for CCNA Prep and be entered to win the Cisco U. CCNA Learning Path for free!</h2>\
           <!-- ============ MARKETO FORM EMBED (Option B \u8212  manual embed) ============\
                Reused from Version A. This page is hand-coded custom HTML, so Marketo\
                does NOT auto-inject the form. We supply all three pieces ourselves:\
@@ -1007,6 +1016,19 @@ body,\
           </div>\
           <script>\
             MktoForms2.loadForm("//learnwith.cisco.com", "564-WHV-323", 6409, function (form) \{\
+              // Marketo injects inline styles on the form + every field, which fight our\
+              // .mktoForm CSS. Strip them so our styling wins. (Ported from the live V1 page.)\
+              var formEl = form.getFormElem()[0];\
+              formEl.removeAttribute('style');\
+              formEl.querySelectorAll(\
+                'label, input, select, textarea, button, ' +\
+                '.mktoButtonWrap, .mktoButtonRow, ' +\
+                '.mktoFormRow, .mktoFormCol, ' +\
+                '.mktoFieldWrap, .mktoCheckboxList'\
+              ).forEach(function (el) \{\
+                el.removeAttribute('style');\
+              \});\
+\
               form.onSuccess(function (values, followUpUrl) \{\
                 form.getFormElem()[0].remove();              // remove the form\
                 document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you\
@@ -1015,7 +1037,7 @@ body,\
             \});\
           </script>\
           <!-- ===================================================================== -->\
-          <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1">Read terms and conditions <span aria-hidden="true">\u8250 </span></a>\
+          <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1" target="_blank" rel="noopener noreferrer">Read terms and conditions <span aria-hidden="true">\u8250 </span></a>\
         </div>\
       </aside>\
 \

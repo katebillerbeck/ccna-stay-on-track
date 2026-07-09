@@ -163,6 +163,15 @@ body,
   font-size: var(--muse-font-size-10); line-height: var(--muse-line-height-10);   /* 12 / 16 (downsized) */
   font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);
 }
+/* Select / logical-field labels (e.g. dropdowns, the consent field). Marketo
+   renders these outside the plain .mktoLabel path, so they need their own rule.
+   Ported from the live V1 page. // TODO(refine): tokenize (14/20 = size-20/lh-20). */
+.mktoForm .mktoFormRow:has(select) > .mktoFormCol > .mktoFieldWrap > .mktoLabel,
+.mktoForm .mktoLogicalField .mktoLabel {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  color: #07182D !important;
+}
 .mktoForm .mktoAsterix { color: var(--muse-color-error); display: inline; }
 .mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],
 .mktoForm input[type="url"], .mktoForm input[type="number"],

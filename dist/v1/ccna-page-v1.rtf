@@ -4,18 +4,83 @@
 {\*\expandedcolortbl;;}
 \margl1440\margr1440\vieww11520\viewh8400\viewkind0
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
-
-\f0\fs24 \cf0 <!DOCTYPE html>\
+\f0\fs24 \cf0\uc0 <!DOCTYPE html>\
 <html>\
   <head>\
     <meta charset="utf-8">\
     <title></title><link rel="stylesheet" type="text/css" media="all" href="/css/mktLPSupportCompat.css">\
     <script type="text/javascript" src="//www.cisco.com/c/dam/cdc/t/ctm-core.js"></script>\
-    <link rel="preconnect" href="https://fonts.googleapis.com">\
+<link rel="preconnect" href="https://fonts.googleapis.com">\
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">\
-   <style>\
-/* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  1. SCALE TOKENS (mode-independent) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">\
+   <!-- ============================================================\
+     CCNA Landing Page \u8212  head-styles\
+     Version:  v0.3\
+     Updated:  2026-06-17\
+     Author:   Kate Billerbeck\
+     Source:   Cisco MUSE tokens (Typography, Object Styles, 5 color modes)\
+     Purpose:  Single cascade-ordered <style> block.\
+               Paste into the LP <head>, AFTER head-font.\
+               Order: 1) scale tokens 2) color modes\
+                      3) form overrides 4) page layout\
+     ------------------------------------------------------------\
+     CHANGELOG\
+     v0.17 2026-06-18  Nav logo 112\u8594 60px wide (60\u215 29), per refined Figma.\
+     v0.16 2026-06-18  Card title weight regular\u8594 semibold (.card__title; affects\
+                       both Free resources + Exam day, per refined Figma).\
+     v0.15 2026-06-18  Callout (CCNA Prep) vertical padding 64\u8594 32px.\
+     v0.14 2026-06-18  Global heading size 36\u8594 32 (-90\u8594 -80): .section-head__title\
+                       (Free resources + Exam day) now matches the timeline.\
+     v0.13 2026-06-18  Timeline refinements per updated Figma: icons \u8594  single\
+                       80px baked PNGs (icons/timeline/bright/), removed CSS\
+                       circle; connector line cyan\u8594 gray + repositioned to 40px;\
+                       heading 36\u8594 32px (-90\u8594 -80); stage titles regular\u8594 semibold.\
+     v0.12 2026-06-18  Applied --lp-content-max (1200px) cap across all sections\
+                       (timeline, callout, free resources, exam day) so they all\
+                       anchor above 1440 like the hero. Unified side padding to\
+                       120px (timeline was 60). Convention is code-only (not in\
+                       Figma) \u8212  keep it when re-pulling components.\
+     v0.11 2026-06-18  Hero layout: wrapped columns in .lp-page__inner\
+                       (max-width 1200 = 1440 canvas \u8722  2\u215 120). Above 1440 the\
+                       columns stay anchored (gap fixed) and side padding grows;\
+                       below 1440 unchanged. Also downsized form fields to\
+                       12px / 6px padding (labels 12px).\
+     v0.10 2026-06-18  Form styling to refined Figma: new --muse-color-surface-\
+                       card-royal (#1869FF) token for the submit button; labels\
+                       16\u8594 14px; input border \u8594  border-interactive; input pad\
+                       12/16\u8594 10/12; field gap 16\u8594 8; button pad/size; form card\
+                       pad 40\u8594 32 + 12px radius + 1px border + shadow.\
+     v0.9  2026-06-18  Hero refinements per updated Figma: text column 486\u8594 638,\
+                       title\u8594 desc gap 12\u8594 36, intro max-width 576, benefit titles\
+                       16\u8594 20px, title\u8594 body gap 4\u8594 8, check 20\u8594 24px.\
+     v0.8  2026-06-18  Added top nav (.cln-nav, logo only), reusable filled\
+                       pill button (.btn-filled), and Finish strong section\
+                       (.finish, full-bleed photo + centered card). Page complete.\
+     v0.7  2026-06-18  Added .section-band scaffold (head + 3-col grid) for the\
+                       Free resources + Exam day sections. Card icon \u8594  48px.\
+     v0.6  2026-06-18  Added reusable Resource card component (.card) with\
+                       outline + fill-light variants. Mode-driven; variant\
+                       only swaps background fill.\
+     v0.5  2026-06-18  Added Callout section styles (gray card, vertical\
+                       divider, "Register today" text-button link).\
+     v0.4  2026-06-18  Layout: .lp-page 120px side padding + space-between +\
+                       align-center; hero column 486px / form 450px; benefit\
+                       items modeled as tiles (16/24 padding) for Figma rhythm;\
+                       body margin reset (removes white frame).\
+                       Figma-verified type/color fixes (hero + timeline).\
+                       Hero title 60px/-120 medium (was 76/-130 semibold);\
+                       hero intro/benefit text 16px/-30; form title 20px/-50.\
+                       Timeline heading 36px/-90 medium; stage title regular.\
+                       Fixed short token names (--surface/--text/--text-subtle)\
+                       \u8594  full --muse-color-* . Restored .lp-page gradient.\
+     v0.3  2026-06-17  Bundled tokens + form overrides + layout into a\
+                       single cascade-ordered block. Form final; hero\
+                       structural only.\
+     v0.2  2026-06-17  Added 5-mode color classes + Marketo form CSS.\
+     v0.1  2026-06-17  Initial token block (typography, radii) + Inter.\
+     ============================================================ -->\
+<style>\
+/* \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  1. SCALE TOKENS (mode-independent) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
 :root \{\
   --muse-font-family-default: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;\
   --muse-font-weight-regular: 400;\
@@ -36,15 +101,15 @@
   --muse-radius-60: 20px; --muse-radius-circle: 100px;\
 \}\
 \
-/* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  BASE FONT (ensures Inter cascades everywhere) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
-body \{ margin: 0; \}   /* kill default 8px margin \uc0\u8594  no white frame around the dark page */\
+/* \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  BASE FONT (ensures Inter cascades everywhere) \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
+html, body \{ margin: 0 !important; padding: 0 !important; \}   /* kill default margin + Marketo template top padding (shows as top whitespace in Marketo preview, not local) */\
 body,\
 .lp-page,\
 .timeline \{\
   font-family: var(--muse-font-family-default);\
 \}\
 \
-/* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  2. COLOR MODES \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
+/* \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  2. COLOR MODES \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
 .muse-light \{\
   --muse-color-surface: #FFFFFF; --muse-color-surface-raised: #F2F5F7; --muse-color-surface-inverse: #07182D;\
   --muse-color-text: #07182D; --muse-color-text-subtle: #536070; --muse-color-text-inverse: #FFFFFF;\
@@ -101,9 +166,9 @@ body,\
   --muse-color-info-secondary: #12275C; --muse-color-glow: rgba(10,96,255,0.40);\
 \}\
 \
-/* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  3. MARKETO FORM OVERRIDES \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
+/* \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  3. MARKETO FORM OVERRIDES \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
 .mktoForm, .mktoForm * \{ font-family: var(--muse-font-family-default) !important; box-sizing: border-box; \}\
-.mktoForm \{ width: 100% !important; color: var(--muse-color-text); \}\
+.mktoForm \{ width: 100% !important; height: auto !important; color: var(--muse-color-text); \}   /* height:auto kills Marketo's inline form height -> removes dead space above the submit button */\
 .mktoForm .mktoFormRow, .mktoForm .mktoFormCol, .mktoForm .mktoFieldWrap,\
 .mktoForm .mktoField, .mktoForm .mktoLogicalField \{ width: 100% !important; float: none !important; margin: 0 !important; \}\
 .mktoForm .mktoOffset, .mktoForm .mktoGutter \{ display: none !important; \}\
@@ -112,6 +177,15 @@ body,\
   display: block !important; width: auto !important; margin-bottom: 6px !important; padding: 0 !important;\
   font-size: var(--muse-font-size-10); line-height: var(--muse-line-height-10);   /* 12 / 16 (downsized) */\
   font-weight: var(--muse-font-weight-regular); color: var(--muse-color-text-subtle);\
+\}\
+/* Select / logical-field labels (e.g. dropdowns, the consent field). Marketo\
+   renders these outside the plain .mktoLabel path, so they need their own rule.\
+   Ported from the live V1 page. // TODO(refine): tokenize (14/20 = size-20/lh-20). */\
+.mktoForm .mktoFormRow:has(select) > .mktoFormCol > .mktoFieldWrap > .mktoLabel,\
+.mktoForm .mktoLogicalField .mktoLabel \{\
+  font-size: 14px !important;\
+  line-height: 20px !important;\
+  color: #07182D !important;\
 \}\
 .mktoForm .mktoAsterix \{ color: var(--muse-color-error); display: inline; \}\
 .mktoForm input[type="text"], .mktoForm input[type="email"], .mktoForm input[type="tel"],\
@@ -138,7 +212,9 @@ body,\
 \}\
 .mktoForm .mktoCheckboxList \{ width: 100% !important; padding: 0 !important; display: flex; align-items: flex-start; gap: 12px; \}\
 .mktoForm .mktoCheckboxList input[type="checkbox"] \{\
-  appearance: none; -webkit-appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0 0;\
+  appearance: none; -webkit-appearance: none;\
+  flex: 0 0 auto !important; width: 20px !important; height: 20px !important;   /* !important beats Marketo's inline width, which was stretching the checkbox full-width and pushing the label out of the card */\
+  margin: 2px 0 0 0;\
   border: 1px solid var(--muse-color-border-interactive); border-radius: var(--muse-radius-20);\
   background: var(--muse-color-surface); cursor: pointer; position: relative;\
 \}\
@@ -148,9 +224,21 @@ body,\
   border: solid var(--muse-color-text-on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg);\
 \}\
 .mktoForm .mktoCheckboxList + .mktoLabel, .mktoForm .mktoCheckboxList label \{\
-  font-size: var(--muse-font-size-30); line-height: var(--muse-line-height-30);\
-  color: var(--muse-color-text); font-weight: var(--muse-font-weight-regular);\
+  font-family: var(--muse-font-family-default) !important;   /* force overrides to win over Marketo's inline label styles */\
+  font-size: var(--muse-font-size-30) !important; line-height: var(--muse-line-height-30) !important;\
+  color: var(--muse-color-text) !important; font-weight: var(--muse-font-weight-regular) !important;\
 \}\
+/* Consent row: undo Marketo's inline positioning/width so the opt-in text\
+   stays inside the card (was escaping to the right of the form). */\
+.mktoForm .mktoFormRow,\
+.mktoForm .mktoFieldWrap,\
+.mktoForm .mktoCheckboxList,\
+.mktoForm .mktoCheckboxList label \{\
+  position: static !important; float: none !important;\
+  left: auto !important; top: auto !important;\
+  margin-left: 0 !important; max-width: 100% !important;\
+\}\
+.mktoForm .mktoCheckboxList label \{ width: auto !important; \}   /* wrap beside the box, inside the card */\
 .mktoForm .mktoButtonWrap, .mktoForm .mktoButtonRow \{ width: 100% !important; margin: 16px 0 0 0 !important; \}\
 .mktoForm .mktoButtonWrap .mktoButton \{\
   width: 100% !important; padding: 10px 20px !important;   /* per Figma */\
@@ -170,18 +258,18 @@ body,\
 \}\
 .mktoForm .mktoField.mktoInvalid \{ border-color: var(--muse-color-error) !important; \}\
 \
-/* \uc0\u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  4. PAGE LAYOUT \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
+/* \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  4. PAGE LAYOUT \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472  */\
 .lp-page \{\
   display: flex; align-items: center; justify-content: center;   /* center the capped inner */\
   min-height: 100vh; padding: 80px 120px;   /* min 120px side padding; grows above 1440 */\
   /* Dark surface + bottom Cisco-blue glow. Color first, gradient image layered on top. */\
   background-color: var(--muse-color-surface);\
-  background-image: url('https://learnwith.cisco.com/rs/564-WHV-323/images/dark-gradient.png'); /* // TODO: swap to Marketo Design Studio URL for "Dark Gradient 1.png" */\
+  background-image: url('https://learnwith.cisco.com/rs/564-WHV-323/images/dark-gradient.png'); /* // TODO: swap to Marketo Design Studio URL for "dark-gradient.png" */\
   background-repeat: no-repeat;\
   background-position: bottom center;\
   background-size: 120%;\
 \}\
-/* Inner caps at the 1440 canvas content width (1440 \uc0\u8722  2\'d7120). Above 1440 the two\
+/* Inner caps at the 1440 canvas content width (1440 \u8722  2\u215 120). Above 1440 the two\
    columns stay anchored (gap fixed) and the extra space goes to .lp-page padding. */\
 .lp-page__inner \{\
   width: 100%; max-width: var(--lp-content-max);\
@@ -238,10 +326,10 @@ body,\
 \
 <!--\
   ============================================================\
-  head-styles.html \'97 TIMELINE ADDITIONS\
+  head-styles.html \u8212  TIMELINE ADDITIONS\
   Version: v0.6\
   Changelog:\
-    v0.6 \'97 Added --muse-campaign-accent (#02C8FF, approved off-palette).\
+    v0.6 \u8212  Added --muse-campaign-accent (#02C8FF, approved off-palette).\
            Added .timeline section: centered head, 4x 125px circles,\
            single connector line, 4-col grid, 2x2 responsive stack.\
   ============================================================\
@@ -250,18 +338,18 @@ body,\
 \
   /* ---------- OFF-PALETTE BRAND TOKENS ----------\
      Not core MUSE semantic tokens; page-wide scope, approved for this campaign.\
-     --muse-campaign-accent  #02C8FF \'97 bright blue for the "closer than you think"\
+     --muse-campaign-accent  #02C8FF \u8212  bright blue for the "closer than you think"\
                              timeline circles + connector line.\
-     --muse-color-surface-card-royal  #1869FF \'97 brighter "royal" blue used by the\
+     --muse-color-surface-card-royal  #1869FF \u8212  brighter "royal" blue used by the\
                              form submit button ("Enter to win") per Figma.\
      Both distinct from the standard accent --muse-color-accent (#0A60FF). */\
   :root \{\
     --muse-campaign-accent: #02C8FF;\
     --muse-color-surface-card-royal: #1869FF;\
-    /* LAYOUT CONVENTION (NOT in Figma \'97 Figma is a fixed 1440 canvas):\
+    /* LAYOUT CONVENTION (NOT in Figma \u8212  Figma is a fixed 1440 canvas):\
        Every full-bleed section caps its inner content at this width and centers\
        it. Above 1440px the content stays anchored and the side padding grows.\
-       KEEP this when re-pulling/refreshing sections from Figma. 1200 = 1440 \uc0\u8722  2\'d7120. */\
+       KEEP this when re-pulling/refreshing sections from Figma. 1200 = 1440 \u8722  2\u215 120. */\
     --lp-content-max: 1200px;\
   \}\
 \
@@ -313,8 +401,8 @@ body,\
     content: "";\
     position: absolute;\
     top: 40px;                   /* vertical center of the 80px icon */\
-    left: 12.5%;                 /* \uc0\u8776  center of first column (1/8 of width) */\
-    right: 12.5%;                /* \uc0\u8776  center of last column */\
+    left: 12.5%;                 /* \u8776  center of first column (1/8 of width) */\
+    right: 12.5%;                /* \u8776  center of last column */\
     height: 1px;\
     background-color: var(--muse-color-border);   /* light-gray line, per refined Figma */\
     z-index: 0;\
@@ -343,7 +431,7 @@ body,\
     font-size: var(--muse-font-size-50);   /* 20px */\
     line-height: var(--muse-line-height-50);\
     color: var(--muse-color-text);\
-    margin: 0 0 16px;            /* 16px gap title\uc0\u8594 body, per Figma */\
+    margin: 0 0 16px;            /* 16px gap title\u8594 body, per Figma */\
   \}\
   .stage__body \{\
     font-family: var(--muse-font-family-default);\
@@ -445,8 +533,8 @@ body,\
      only by background fill.\
        .card.card--outline      -> transparent (use on a dark section -> white text)\
        .card.card--fill-light   -> filled with --muse-color-surface (use on light)\
-     Parts: .card__icon (50px) \'b7 .card__title (20/-50) \'b7 .card__body (16/-30)\
-            \'b7 .card__cta ("\'85 \'9b" accent text-button). More variants can be added\
+     Parts: .card__icon (50px) \u183  .card__title (20/-50) \u183  .card__body (16/-30)\
+            \u183  .card__cta ("\u8230  \u8250 " accent text-button). More variants can be added\
             as .card--<name> overriding background/border only. */\
   .card \{\
     display: flex;\
@@ -461,7 +549,7 @@ body,\
   .card__icon \{\
     width: 48px; height: 48px; display: block;\
     object-fit: contain; object-position: left center; /* keep gradient SVG aspect */\
-    margin-bottom: 12px;                            /* icon \uc0\u8594  text gap */\
+    margin-bottom: 12px;                            /* icon \u8594  text gap */\
   \}\
   .card__title \{\
     margin: 0;\
@@ -472,7 +560,7 @@ body,\
     color: var(--muse-color-text);\
   \}\
   .card__body \{\
-    margin: 8px 0 0;                                /* 8px gap title \uc0\u8594  body */\
+    margin: 8px 0 0;                                /* 8px gap title \u8594  body */\
     font-family: var(--muse-font-family-default);\
     font-size: var(--muse-font-size-30);            /* 16px */\
     line-height: var(--muse-line-height-30);        /* 24px */\
@@ -482,7 +570,7 @@ body,\
     display: inline-flex;\
     align-items: center;\
     gap: 8px;\
-    margin-top: 16px;                               /* 16px gap text \uc0\u8594  CTA */\
+    margin-top: 16px;                               /* 16px gap text \u8594  CTA */\
     font-family: var(--muse-font-family-default);\
     font-size: var(--muse-font-size-30);            /* 16px */\
     line-height: var(--muse-line-height-30);        /* 24px */\
@@ -507,7 +595,7 @@ body,\
   \}\
   .section-head \{\
     max-width: 792px;\
-    margin: 0 auto 48px;                            /* 48px gap head \uc0\u8594  grid */\
+    margin: 0 auto 48px;                            /* 48px gap head \u8594  grid */\
     text-align: center;\
   \}\
   .section-head__title \{\
@@ -519,7 +607,7 @@ body,\
     color: var(--muse-color-text);\
   \}\
   .section-head__subhead \{\
-    margin: 12px 0 0;                              /* 12px gap title \uc0\u8594  subhead */\
+    margin: 12px 0 0;                              /* 12px gap title \u8594  subhead */\
     font-family: var(--muse-font-family-default);\
     font-size: var(--muse-font-size-30);           /* 16px */\
     line-height: var(--muse-line-height-30);       /* 24px */\
@@ -537,14 +625,14 @@ body,\
     .section-grid \{ grid-template-columns: 1fr; \}\
   \}\
 \
-  /* ---------- TOP NAV (CLN main nav \'97 logo only) ---------- */\
+  /* ---------- TOP NAV (CLN main nav \u8212  logo only) ---------- */\
   .cln-nav \{\
     display: flex; align-items: center;\
     padding: 24px 48px;                               /* per Figma */\
     background-color: var(--muse-color-surface);      /* white (.muse-light) */\
     border-bottom: 1px solid var(--muse-color-border);\
   \}\
-  .cln-nav__logo \{ width: 60px; height: auto; display: block; \}   /* 60\'d729, per refined Figma */\
+  .cln-nav__logo \{ width: 60px; height: auto; display: block; \}   /* 60\u215 29, per refined Figma */\
 \
   /* ---------- FILLED BUTTON (reusable accent pill) ---------- */\
   .btn-filled \{\
@@ -601,15 +689,43 @@ body,\
   \}\
 \
 </style>\
-    \
   </head>\
   <body>\
-    <!-- ============ TOP NAV (CLN main nav \'97 logo only) ============ -->\
+<!-- ============================================================\
+     CCNA Landing Page \u8212  page-body\
+     Version:  v0.6\
+     Updated:  2026-06-17\
+     Author:   Kate Billerbeck\
+     Purpose:  .lp-page markup. Paste into the LP body.\
+               Page wrapper = .muse-dark; form card = .muse-light.\
+               Replace mktoForm_1234 with the real form ID + embed snippet.\
+     ------------------------------------------------------------\
+     CHANGELOG\
+     v0.14 2026-06-18  Free-resources card icons \u8594  SVG, rebound to\
+                       icons/resources/gradient/gradient-*.svg.\
+     v0.13 2026-06-18  Timeline: stage icons now single 80px PNGs (no CSS circle\
+                       wrapper), src \u8594  timeline-*.png (icons/timeline/bright/).\
+     v0.12 2026-06-18  Wrapped hero columns in .lp-page__inner (max-width cap so\
+                       they stay anchored above 1440; padding grows instead).\
+     v0.11 2026-06-18  Added top nav (logo) + Finish strong final CTA. Page is\
+                       now structurally complete top-to-bottom.\
+     v0.10 2026-06-18  Card icons \u8594  gradient-*.png (48x48, transparent) from\
+                       assets/ (replaces earlier SVG refs that never persisted).\
+     v0.9  2026-06-18  Built Free resources (6 outline cards on dark) + Be your\
+                       best on exam day (3 fill-light cards on light) using the\
+                       .card component + .section-band scaffold. Removed the\
+                       temporary card demo.\
+     v0.8  2026-06-18  Added TEMPORARY demo of Resource card variants\
+                       (outline / fill-light) \u8212  replaced in v0.9.\
+     v0.7  2026-06-18  Added Callout section ("CCNA Prep is packed with\
+                       resources") after the timeline.\
+     v0.2  2026-06-17  Added hero structure + terms link outside the form.\
+     v0.1  2026-06-17  Initial form-card skeleton.\
+     ============================================================ -->\
+<!-- ============ TOP NAV (CLN main nav \u8212  logo only) ============ -->\
 <nav class="cln-nav muse-light">\
-  <!-- // \
-\
-: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->\
-  <img class="cln-nav__logo" src="learn-with-cisco-logo.png" alt="Learn with Cisco">\
+  <!-- // TODO: swap to Marketo Design Studio URL for learn-with-cisco-logo.png -->\
+  <img class="cln-nav__logo" src="https://learnwith.cisco.com/rs/564-WHV-323/images/learn-with-cisco-logo.png" alt="Learn with Cisco" />\
 </nav>\
 <!-- ============================================================ -->\
 \
@@ -620,21 +736,21 @@ body,\
     <p class="lp-hero__intro">You're already on the way to your CCNA. Finish what you started with expert guidance, curated resources, and a chance to win the CCNA Learning Path for free.</p>\
     <ul class="lp-hero__list">\
       <li class="lp-hero__item">\
-        <span class="lp-hero__check" aria-hidden="true">\uc0\u10003 </span>\
+        <span class="lp-hero__check" aria-hidden="true">\u10003 </span>\
         <div>\
           <p class="lp-hero__item-title">The current CCNA will get you where you want to be now.</p>\
-          <p class="lp-hero__item-body">Don't wait for Feb 3, 2027. The current CCNA is recognized as the gold standard of industry certifications \'97 and within reach.</p>\
+          <p class="lp-hero__item-body">Don't wait for Feb 3, 2027. The current CCNA is recognized as the gold standard of industry certifications \u8212  and within reach.</p>\
         </div>\
       </li>\
       <li class="lp-hero__item">\
-        <span class="lp-hero__check" aria-hidden="true">\uc0\u10003 </span>\
+        <span class="lp-hero__check" aria-hidden="true">\u10003 </span>\
         <div>\
           <p class="lp-hero__item-title">Find everything you need from the experts who know what it takes to pass</p>\
           <p class="lp-hero__item-body">We've got tutorials, guides, and more to help you gain the skills, knowledge, and confidence to succeed.</p>\
         </div>\
       </li>\
       <li class="lp-hero__item">\
-        <span class="lp-hero__check" aria-hidden="true">\uc0\u10003 </span>\
+        <span class="lp-hero__check" aria-hidden="true">\u10003 </span>\
         <div>\
           <p class="lp-hero__item-title">Take advantage of special offers on the official Cisco training materials you need to ace the exam</p>\
           <p class="lp-hero__item-body">Watch for promotions and special offers to help you finish strong and earn your CCNA.</p>\
@@ -643,34 +759,30 @@ body,\
     </ul>\
   </section>\
 \
- \
-  </div>\
-</div>\
-	  \
-	  <section class="lp-form muse-light">\
+  <section class="lp-form muse-light">\
     <div class="lp-form__card">\
       <h2 class="lp-form__title">Enter to win the CCNA Learning Path for free!</h2>\
-      <!-- ============ MARKETO FORM EMBED (Option B \'97 manual embed) ============\
+      <!-- ============ MARKETO FORM EMBED (Option B \u8212  manual embed) ============\
            This page is hand-coded custom HTML, so Marketo does NOT auto-inject\
            the form. We supply all three pieces ourselves:\
              1. forms2.min.js library   2. the <form> placeholder   3. loadForm()\
-           // TODO: get the EXACT library URL + loadForm() line from Marketo:\
-                    Design Studio \uc0\u8594  Forms \u8594  <form> \u8594  Form Actions \u8594  Embed Code.\
-                    Replace mktoForm_1234 with the real Form ID in BOTH places.\
-                    Munchkin ID 564-WHV-323 is confirmed from the asset URLs;\
-                    confirm the baseUrl host matches your pod from the embed code. -->\
-      <script src="//564-WHV-323.mktoweb.com/js/forms2/js/forms2.min.js"></script>\
+           Values below are from the official embed code:\
+           host //learnwith.cisco.com, munchkin 564-WHV-323, form 6409.\
+           NOTE: the form/loadForm MUST stay inside .lp-page__inner so it\
+           renders as the right-hand flex column (not full-width below).\
+           Confirm form 6409 is approved/active (a draft won't render). -->\
+      <script src="//learnwith.cisco.com/js/forms2/js/forms2.min.js"></script>\
       <form id="mktoForm_6409"></form>\
       <!-- Thank-you message: hidden until onSuccess swaps it in (visitor stays on page). -->\
       <div id="lp-form__confirm" style="display:none;">\
-        <h2 class="lp-form__title">Thank you \'97 you're entered!</h2>\
+        <h2 class="lp-form__title">Thank you \u8212  you're entered!</h2>\
         <p style="margin:8px 0 0; font-family:var(--muse-font-family-default);\
           font-size:var(--muse-font-size-30); line-height:var(--muse-line-height-30);\
           color:var(--muse-color-text-subtle);">Good luck! Keep an eye on your inbox for\
           related Cisco training and certification updates.</p>\
       </div>\
       <script>\
-        MktoForms2.loadForm("//564-WHV-323.mktoweb.com", "564-WHV-323", 6409, function (form) \{\
+        MktoForms2.loadForm("//learnwith.cisco.com", "564-WHV-323", 6409, function (form) \{\
           form.onSuccess(function (values, followUpUrl) \{\
             form.getFormElem()[0].remove();              // remove the form\
             document.getElementById("lp-form__confirm").style.display = "block"; // show thank-you\
@@ -679,7 +791,7 @@ body,\
         \});\
       </script>\
       <!-- ===================================================================== -->\
-      <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1">Read terms and conditions <span aria-hidden="true">\'9b</span></a>\
+      <a class="lp-form__terms" href="https://learnwith.cisco.com/rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf?version=1">Read terms and conditions <span aria-hidden="true">\u8250 </span></a>\
     </div>\
   </section>\
   </div>\
@@ -701,7 +813,7 @@ body,\
       <!-- Stage 1 -->\
       <div class="stage">\
         <!-- // TODO: replace with Marketo Design Studio asset URL -->\
-        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-study.png" alt="" aria-hidden="true">\
+        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-study.png" alt="" aria-hidden="true" />\
         <p class="stage__title">Study</p>\
         <p class="stage__body">Stay focused on your studies, including practice with hands-on labs.</p>\
       </div>\
@@ -709,7 +821,7 @@ body,\
       <!-- Stage 2 -->\
       <div class="stage">\
         <!-- // TODO: replace with Marketo Design Studio asset URL -->\
-        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-practice.png" alt="" aria-hidden="true">\
+        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-practice.png" alt="" aria-hidden="true" />\
         <p class="stage__title">Practice</p>\
         <p class="stage__body">Check your readiness with practice exams.</p>\
       </div>\
@@ -717,7 +829,7 @@ body,\
       <!-- Stage 3 -->\
       <div class="stage">\
         <!-- // TODO: replace with Marketo Design Studio asset URL -->\
-        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-schedule.png" alt="" aria-hidden="true">\
+        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-schedule.png" alt="" aria-hidden="true" />\
         <p class="stage__title">Schedule</p>\
         <p class="stage__body">Before the new CCNA releases, schedule your exam.</p>\
       </div>\
@@ -725,7 +837,7 @@ body,\
       <!-- Stage 4 -->\
       <div class="stage">\
         <!-- // TODO: replace with Marketo Design Studio asset URL -->\
-        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-pass.png" alt="" aria-hidden="true">\
+        <img class="stage__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/timeline-pass.png" alt="" aria-hidden="true" />\
         <p class="stage__title">Pass before Feb 2027</p>\
         <p class="stage__body">You've got this! Get ready to pass the exam with confidence.</p>\
       </div>\
@@ -740,18 +852,18 @@ body,\
   <div class="callout__card">\
     <p class="callout__label">CCNA Prep</p>\
     <div class="callout__content">\
-      <p class="callout__title">CCNA Prep is packed with resources \'97 and it's free!</p>\
+      <p class="callout__title">CCNA Prep is packed with resources \u8212  and it's free!</p>\
       <p class="callout__body">Take the ultimate journey to exam ready with expert-recommended resources to help you prep for exam-day success.</p>\
       <!-- // TODO: point href at the real registration destination -->\
-      <a class="callout__cta" href="#">Register today <span aria-hidden="true">\'9b</span></a>\
+      <a class="callout__cta" href="#">Register today <span aria-hidden="true">\u8250 </span></a>\
     </div>\
   </div>\
 </section>\
 <!-- ============================================================================ -->\
 \
-<!-- ============ FREE RESOURCES: "Advance and enhance your learning\'85" ============\
-     Dark section (.muse-dark) \uc0\u8594  outline cards inherit white text + subtle border.\
-     // TODO: all card hrefs are placeholders \'97 point at real destinations.\
+<!-- ============ FREE RESOURCES: "Advance and enhance your learning\u8230 " ============\
+     Dark section (.muse-dark) \u8594  outline cards inherit white text + subtle border.\
+     // TODO: all card hrefs are placeholders \u8212  point at real destinations.\
      // TODO: icons are gradient PNGs (48x48) in assets/ for preview; upload to\
               Marketo Design Studio and swap to their Marketo URLs.\
      ============================================================================ -->\
@@ -762,47 +874,47 @@ body,\
   </div>\
   <div class="section-grid">\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-exam-topics.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-exam-topics.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">Exam topics</h3>\
       <p class="card__body">Review the topics you'll be tested on to guide and focus your studies.</p>\
-      <a class="card__cta" href="#">Download exam topics <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/ccna?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download exam topics <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-videos.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-videos.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">Videos</h3>\
       <p class="card__body">Watch videos from Cisco experts to dive into key exam topics.</p>\
-      <a class="card__cta" href="#">Watch videos <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://u.cisco.com/search/video?query=ccna&referrerUrl=https://u.cisco.com/?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Watch videos <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-tutorials.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-tutorials.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">Cisco U. tutorials</h3>\
       <p class="card__body">Follow free, self-paced technical guidance to help build your networking skills.</p>\
-      <a class="card__cta" href="#">Check out tutorials <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://u.cisco.com/search/tutorial?query=ccna&referrerUrl=https://u.cisco.com/search/tutorial?query=ccna&utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Check out tutorials <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-podcasts.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-podcasts.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">Podcasts</h3>\
       <p class="card__body">Listen to conversations with experts and real-world career advice.</p>\
-      <a class="card__cta" href="#">Listen to podcasts <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/podcasts?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Listen to podcasts <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-discussions.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-discussions.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">Community discussions</h3>\
       <p class="card__body">Join Cisco Learning Network to ask questions and learn from peers and experts.</p>\
-      <a class="card__cta" href="#">Join discussions <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://learningnetwork.cisco.com/s/topic/0TO3i0000008jYHGAY/ccna-certification-community?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Join discussions <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--outline">\
-      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-CML.svg" alt="" aria-hidden="true">\
+      <img class="card__icon" src="https://learnwith.cisco.com/rs/564-WHV-323/images/gradient-CML.svg" alt="" aria-hidden="true" />\
       <h3 class="card__title">CML Free</h3>\
       <p class="card__body">CML Free is the perfect tool to gain real-world, hands-on prep practice for free.</p>\
-      <a class="card__cta" href="#">Download now <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://learnwith.cisco.com/cml-free.html?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Download now <span aria-hidden="true">\u8250 </span></a>\
     </article>\
   </div>\
 </section>\
 <!-- ============================================================================ -->\
 \
 <!-- ============ BE YOUR BEST ON EXAM DAY ========================================\
-     Light section (.muse-light) \uc0\u8594  fill-light cards (white fill, dark text).\
+     Light section (.muse-light) \u8594  fill-light cards (white fill, dark text).\
      No icons in this section. // TODO: card hrefs are placeholders.\
      ============================================================================ -->\
 <section class="muse-light section-band">\
@@ -814,17 +926,17 @@ body,\
     <article class="card card--fill-light">\
       <h3 class="card__title">Cisco Exam Safeguard</h3>\
       <p class="card__body">Lock in an exam retake at no extra cost. Boost confidence, remove anxiety, and get a second chance at success.</p>\
-      <a class="card__cta" href="https://u.cisco.com/exam-voucher/associate-exam-safeguard-2?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore Exam Safeguard <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://u.cisco.com/exam-voucher/associate-exam-safeguard-2?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore Exam Safeguard <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--fill-light">\
       <h3 class="card__title">Cisco U. CCNA Learning Path</h3>\
       <p class="card__body">Get full access to a structured learning experience that includes hands-on labs, designed to help you secure your CCNA.</p>\
-      <a class="card__cta" href="https://u.cisco.com/paths/implementing-administering-cisco-solutions-248?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA Learning Path <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://u.cisco.com/paths/implementing-administering-cisco-solutions-248?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA Learning Path <span aria-hidden="true">\u8250 </span></a>\
     </article>\
     <article class="card card--fill-light">\
       <h3 class="card__title">CCNA practice exam</h3>\
       <p class="card__body">Test your knowledge and skills with a simulated exam experience to reach exam readiness.</p>\
-      <a class="card__cta" href="https://u.cisco.com/exams/cisco-exam-review-ccna-4525?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA practice exam <span aria-hidden="true">\'9b</span></a>\
+      <a class="card__cta" href="https://u.cisco.com/exams/cisco-exam-review-ccna-4525?utm_campaign=ccna-2.0&utm_source=web&utm_medium=stayontrack">Explore CCNA practice exam <span aria-hidden="true">\u8250 </span></a>\
     </article>\
   </div>\
 </section>\
@@ -836,7 +948,7 @@ body,\
      ============================================================================ -->\
 <section class="muse-light finish">\
   <div class="finish__card">\
-    <!-- Optional eyebrow slot \'97 Figma shows a "Pretitle" placeholder above the\
+    <!-- Optional eyebrow slot \u8212  Figma shows a "Pretitle" placeholder above the\
          title. Uncomment + fill if wanted:\
          <p class="finish__pretitle">Eyebrow text</p> -->\
     <h2 class="finish__title">Finish strong!</h2>\

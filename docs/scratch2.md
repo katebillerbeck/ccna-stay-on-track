@@ -18,3 +18,7 @@ Add a defensive override for the checkbox row that forces it back into normal fl
   max-width: 100% !important;
 }
 .mktoForm .mktoCheckboxList label { width: auto !important; }   /* wrap beside the box, inside the card */
+
+
+# Copy edits
+

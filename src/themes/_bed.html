@@ -1,0 +1,25 @@
+<!-- ============================================================
+     OVERLAY THEME: _bed  (content bed)
+     RAW CSS only — NO <style> wrapper. This is an OVERLAY: it layers
+     on top of a base version's theme via the "<base>-bed" build
+     (e.g. v2-bed), reusing that version's body + meta. The leading
+     underscore marks it as a partial, not a standalone version.
+
+     Effect: caps the whole page at the 1440 canvas and centers it,
+     with side rails filling the rest. Only visible above 1440px
+     viewport (below that it's identical to the full-bleed build,
+     because content already caps at 1200 + 2×120 = 1440).
+
+     Requires the base body to wrap its content in <div class="lp-bed">
+     (v2 already does; the wrapper is inert without this overlay).
+     ============================================================ -->
+
+.lp-bed {
+  max-width: 1440px;
+  margin-inline: auto;
+  /* Lift the bed off the rails — X0 Y2 Blur10 Spread0, #1B1C1D @ 8% (per Figma). */
+  box-shadow: 0 2px 10px 0 rgba(27, 28, 29, 0.08);
+}
+/* Rail color outside the bed. Swap to #FFFFFF for white rails.
+   // TODO(confirm): match cisco.com / learningnetwork.cisco.com rail color if different. */
+body { background-color: #F2F5F7; }

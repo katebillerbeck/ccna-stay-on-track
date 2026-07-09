@@ -110,8 +110,11 @@
   align-items: flex-start;
   gap: 64px;
 }
-.cards-b__cards { flex: 1 1 600px; display: grid; gap: 40px; }   /* two stacked image cards */
-.cards-b__form  { flex: 0 1 450px; }                              /* 450px form column, per Figma */
+/* Fluid: side-by-side while both fit at their min widths; otherwise the form drops
+   below the cards automatically (flexbox wrap, no breakpoint). Cards absorb the extra
+   space (grow 3:1), landing ~cards 687 / form 449 at the 1200 cap. */
+.cards-b__cards { flex: 3 1 600px; min-width: 480px; display: grid; gap: 40px; }   /* two stacked image cards */
+.cards-b__form  { flex: 1 1 420px; min-width: 360px; }                             /* ~450 beside cards, full-width when stacked */
 
 .media-card {
   background: var(--muse-color-surface-raised);
@@ -159,5 +162,5 @@
   .lp-hero-b { padding: 48px 24px; }
   .lp-hero-b__text, .hero-video { flex: 1 1 100%; }
   .cards-b { padding: 48px 24px; }
-  .cards-b__cards, .cards-b__form { flex: 1 1 100%; }
+  .cards-b__cards, .cards-b__form { flex: 1 1 100%; min-width: 0; }   /* reset the fluid min-widths so mobile can't overflow */
 }

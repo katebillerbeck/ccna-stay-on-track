@@ -23,4 +23,5 @@ for how to replace it with a real embedded video in Marketo.
 
 NOTE: this is Version B for the A/B test. It reuses Version A's form (6409);
 confirm whether B keeps that form or gets its own, and the final field set.
-Several copy strings are still placeholder (flagged // COPY TODO in the body).
+Copy is finalized (docs/v2-copy-updates.md); remaining // TODO markers are just
+asset URLs to point at Design Studio.

@@ -44,6 +44,17 @@ const BODY_OVERRIDE = (v) => path.join(ROOT, 'src', 'bodies', `${v}.html`);
 const THANKYOU_BODY  = (v) => path.join(ROOT, 'src', 'thank-you', `${v}.html`);
 const THANKYOU_THEME = path.join(ROOT, 'src', 'thank-you', 'theme.html');
 
+// Overlay themes (src/themes/_<name>.html) layer on top of a base version via the
+// naming "<base>-<overlay>", e.g. "v2-bed". The variant reuses the base's body +
+// meta and just splices the overlay CSS after the base theme. The leading
+// underscore marks the file as a partial, not a standalone version.
+const OVERLAY_THEME = (name) => path.join(ROOT, 'src', 'themes', `_${name}.html`);
+function splitVariant(version) {
+  const m = version.match(/^(.+)-([a-z0-9]+)$/);
+  if (m && fs.existsSync(OVERLAY_THEME(m[2]))) return { base: m[1], overlay: m[2] };
+  return { base: version, overlay: null };
+}
+
 // --- Shared source fragments ---
 const FONT_FILE   = SRC('head-font.html');
 const STYLES_FILE = SRC('head-styles.html');
@@ -162,8 +173,9 @@ function stripLeadingComment(s) {
 // Version-specific body if present, else the shared default body (Version A).
 // Order: thank-you page → LP body override → default page-body.
 function bodyFileFor(version) {
-  if (fs.existsSync(THANKYOU_BODY(version))) return THANKYOU_BODY(version);
-  if (fs.existsSync(BODY_OVERRIDE(version))) return BODY_OVERRIDE(version);
+  const { base } = splitVariant(version);
+  if (fs.existsSync(THANKYOU_BODY(base))) return THANKYOU_BODY(base);
+  if (fs.existsSync(BODY_OVERRIDE(base))) return BODY_OVERRIDE(base);
   return BODY_FILE;
 }
 
@@ -179,9 +191,11 @@ function themeFileFor(version) {
 // thank-you theme must NOT validate a target on its own — otherwise a typo like
 // "ty9" would silently build with the default body. (guards typos)
 function isKnownVersion(version) {
-  return fs.existsSync(THEME_FILE(version))
-      || fs.existsSync(THANKYOU_BODY(version))
-      || fs.existsSync(BODY_OVERRIDE(version));
+  const { base, overlay } = splitVariant(version);
+  const baseKnown = fs.existsSync(THEME_FILE(base))
+      || fs.existsSync(THANKYOU_BODY(base))
+      || fs.existsSync(BODY_OVERRIDE(base));
+  return baseKnown && (!overlay || fs.existsSync(OVERLAY_THEME(overlay)));
 }
 
 // Splice a theme's raw CSS in just before the FINAL </style> of the
@@ -193,12 +207,15 @@ function withTheme(stylesHtml, version) {
       `body override (src/bodies/${version}.html), or thank-you page (src/thank-you/${version}.html).`
     );
   }
-  const themeFile = themeFileFor(version);
-  if (!themeFile) return stylesHtml;  // known version, but no theme overrides
+  const { base, overlay } = splitVariant(version);
 
-  // Strip the HTML-comment header; keep only the CSS rules.
-  const themeCss = read(themeFile).replace(/<!--[\s\S]*?-->/g, '').trim();
-  if (!themeCss) return stylesHtml; // empty theme (e.g. v1 baseline)
+  // Base theme first, then the overlay (if any) so the overlay wins the cascade.
+  const parts = [];
+  const baseTheme = themeFileFor(base);
+  if (baseTheme) parts.push(read(baseTheme).replace(/<!--[\s\S]*?-->/g, '').trim());
+  if (overlay)   parts.push(read(OVERLAY_THEME(overlay)).replace(/<!--[\s\S]*?-->/g, '').trim());
+  const themeCss = parts.filter(Boolean).join('\n\n');
+  if (!themeCss) return stylesHtml; // no overrides (e.g. v1 baseline)
 
   const marker = '</style>';
   const idx = stylesHtml.lastIndexOf(marker);
@@ -256,7 +273,8 @@ function htmlToRtf(html) {
 // Per-page SEO/social meta (src/meta/<version>.html), injected into <head> on export.
 // Falls back to an empty <title> (matching the old shell) when a page has no meta file.
 function metaFor(version) {
-  const f = path.join(ROOT, 'src', 'meta', `${version}.html`);
+  const { base } = splitVariant(version);
+  const f = path.join(ROOT, 'src', 'meta', `${base}.html`);
   return fs.existsSync(f) ? read(f).replace(/\s+$/, '') : '    <title></title>';
 }
 
@@ -344,12 +362,18 @@ NOTE: the hero body copy is still placeholder (flagged // COPY TODO in the body)
 and the "Start CCNA Prep now" button href is a // TODO.
 `;
   }
+  const bed = splitVariant(version).overlay === 'bed';
   return `CCNA "Stay on Track" — Marketo handoff (${version})
 =====================================================
 ${rtfName} is the deliverable: the FULL Marketo landing page (template
 shell + <head> + <body>), same .rtf format as the prior "ccna page" docs.
 A companion .html with identical contents is included for quick QA.
-
+${bed ? `
+LAYOUT: CONTENT-BED variant of Version B — the page is capped at 1440px with side
+rails + a drop shadow (approximating cisco.com / learningnetwork.cisco.com). The
+plain "v2" export is the full-bleed alternative; same page, layout only. Ship
+whichever the team picks.
+` : ``}
 PASTE MAP (Marketo LP template):
   • Everything in <head> (font links + the <style> block) -> LP template head.
   • Everything in <body> -> LP body.
@@ -369,7 +393,8 @@ for how to replace it with a real embedded video in Marketo.
 
 NOTE: this is Version B for the A/B test. It reuses Version A's form (6409);
 confirm whether B keeps that form or gets its own, and the final field set.
-Several copy strings are still placeholder (flagged // COPY TODO in the body).
+Copy is finalized (docs/v2-copy-updates.md); remaining // TODO markers are just
+asset URLs to point at Design Studio.
 `;
 }
 
@@ -409,8 +434,10 @@ try {
 
     if (watch) {
       console.log(`  👀 Watching src/ + themes/${version}.html + bodies/${version}.html… (Ctrl+C to stop)`);
-      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(version), BODY_OVERRIDE(version),
-       THANKYOU_BODY(version), THANKYOU_THEME].forEach((file) => {
+      const parsed = splitVariant(version);
+      [FONT_FILE, STYLES_FILE, BODY_FILE, THEME_FILE(parsed.base), BODY_OVERRIDE(parsed.base),
+       THANKYOU_BODY(parsed.base), THANKYOU_THEME, parsed.overlay ? OVERLAY_THEME(parsed.overlay) : null]
+        .filter(Boolean).forEach((file) => {
         if (fs.existsSync(file)) {
           fs.watch(file, { persistent: true }, () => {
             try { buildPreview(version); } catch (e) { console.error('  ✗ Build error:', e.message); }

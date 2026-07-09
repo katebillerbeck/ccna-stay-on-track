@@ -128,11 +128,14 @@ const MOCK_FORM_CSS = `
   </style>`;
 
 // --- Marketo template shell (full-page wrapper, captured from prior RTF handoffs) ---
-const MKTO_HEAD_OPEN = `<!DOCTYPE html>
-<html>
+// Split so per-page SEO meta (src/meta/<version>.html) can be injected between the
+// document head open and the Marketo platform includes.
+const MKTO_HEAD_TOP = `<!DOCTYPE html>
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <title></title><link rel="stylesheet" type="text/css" media="all" href="/css/mktLPSupportCompat.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">`;
+const MKTO_HEAD_PLATFORM = `    <link rel="stylesheet" type="text/css" media="all" href="/css/mktLPSupportCompat.css">
     <script type="text/javascript" src="//www.cisco.com/c/dam/cdc/t/ctm-core.js"></script>`;
 const MKTO_BODY_CLOSE = `    <div class="mktoContent" style="font-family: helvetica,arial,sans-serif; font-size: 14px;"></div>
     <script type="text/javascript" src="//www.cisco.com/c/dam/cdc/t/ctm.js"></script>
@@ -250,13 +253,23 @@ function htmlToRtf(html) {
   return RTF_HEADER + body + '\n}';
 }
 
+// Per-page SEO/social meta (src/meta/<version>.html), injected into <head> on export.
+// Falls back to an empty <title> (matching the old shell) when a page has no meta file.
+function metaFor(version) {
+  const f = path.join(ROOT, 'src', 'meta', `${version}.html`);
+  return fs.existsSync(f) ? read(f).replace(/\s+$/, '') : '    <title></title>';
+}
+
 // Assemble the FULL Marketo page (real asset URLs, real form). throws on bad version.
 function assembleMarketoPage(version) {
   const font   = stripLeadingComment(read(FONT_FILE, 'head-font.html')).trim();
   const styles = withTheme(read(STYLES_FILE, 'head-styles.html'), version);
   const body   = read(bodyFileFor(version), 'page-body');
+  const meta   = metaFor(version);
 
-  const page = `${MKTO_HEAD_OPEN}
+  const page = `${MKTO_HEAD_TOP}
+${meta}
+${MKTO_HEAD_PLATFORM}
 ${font}
    ${styles}
   </head>

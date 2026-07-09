@@ -136,6 +136,10 @@ const MOCK_FORM_CSS = `
     .mock-submit { margin-top:24px; width:100%; padding:10px 20px; font-family: var(--muse-font-family-default);
       font-weight:600; font-size:16px; color: var(--muse-color-text-on-accent); background: var(--muse-color-surface-card-royal); border:none; border-radius:100px; cursor:pointer; }
     .mock-submit:hover { background: var(--muse-color-accent); }
+    /* v2 (Version B) taller form — mirror the real .cards-b .mktoForm overrides (preview only). */
+    .cards-b .mock-form { gap: 16px; }
+    .cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
+    .cards-b .mock-consent { margin-top: 24px; }
   </style>`;
 
 // --- Marketo template shell (full-page wrapper, captured from prior RTF handoffs) ---
@@ -380,21 +384,35 @@ PASTE MAP (Marketo LP template):
   • The form renders from <form id="mktoForm_6409"> via MktoForms2.loadForm();
     build the fields in the Marketo Form editor (NOT hand-coded).
 
-ASSETS — upload these to Design Studio (same /rs/564-WHV-323/images/ path the
-URLs already point at):
-  • dark-gradient-small.png        (hero background)
-  • video-placeholder.png          (hero — TEMPORARY; replace with a video, below)
-  • hank-and-patrick-cc.jpg        (card 1)
-  • GettyImages-1198419911_RP.jpg  (card 2)
-  • timeline-*.png, learn-with-cisco-logo.png  (as in Version A)
+PRE-FLIGHT CHECKLIST — the .rtf is ready to PASTE, but complete these before it
+renders correctly live. These are Marketo-side setup, not fixes to the file:
 
-VIDEO: the hero currently shows video-placeholder.png. See docs/video-swap.md
-for how to replace it with a real embedded video in Marketo.
+  1. UPLOAD ASSETS to Design Studio (the URLs already point at
+     /rs/564-WHV-323/images/). This page uses:
+        • learn-with-cisco-logo.png                    (nav)
+        • dark-gradient-small.png                      (hero background)
+        • video-placeholder.png                        (hero — TEMPORARY, see #2)
+        • hank-and-patrick-cc.jpg                      (card 1)
+        • GettyImages-1198419911_RP.jpg                (card 2)
+        • timeline-study.png / -practice / -schedule / -pass.png   (timeline icons)
+     (dark-gradient.png and finish-strong.png appear only in leftover shared CSS
+      this page does NOT use — safe to ignore, do not need uploading.)
 
-NOTE: this is Version B for the A/B test. It reuses Version A's form (6409);
-confirm whether B keeps that form or gets its own, and the final field set.
-Copy is finalized (docs/v2-copy-updates.md); remaining // TODO markers are just
-asset URLs to point at Design Studio.
+  2. VIDEO — the hero currently shows video-placeholder.png. Replace it with the
+     real embedded video per docs/video-swap.md (video handled separately), or
+     ship the placeholder for now.
+
+  3. FORM — the page hosts <form id="mktoForm_6409"> via MktoForms2.loadForm().
+     The FIELDS are built in the Marketo Form editor (NOT in this HTML). Confirm
+     the field set is finalized, and whether Version B keeps form 6409 or gets
+     its own.
+
+  4. TERMS & CONDITIONS — confirm the linked PDF exists at
+     /rs/564-WHV-323/images/CCNA-Learning-Path Giveaway-Terms-and-Conditions.pdf
+
+NOTES: this is Version B (content-bed layout) for the A/B test with Version A.
+Copy is finalized (docs/v2-copy-updates.md). Remaining // TODO markers in source
+are just asset URLs to point at Design Studio.
 `;
 }
 

@@ -152,10 +152,8 @@
 .cards-b .mktoForm select.mktoField, .cards-b .mktoForm textarea.mktoField {
   padding: 10px 12px !important;                            /* taller fields (base was ~6px) */
 }
-/* Preview mock form mirrors the taller styling (specificity beats the preview mock CSS). */
-.cards-b .mock-form { gap: 16px; }
-.cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
-.cards-b .mock-consent { margin-top: 24px; }
+/* NOTE: the matching PREVIEW-only form tweaks live in the build's preview CSS,
+   so they don't ship in the Marketo deliverable. */
 
 /* ───────── RESPONSIVE ───────── */
 @media (max-width: 960px) {

@@ -856,10 +856,8 @@ body,
 .cards-b .mktoForm select.mktoField, .cards-b .mktoForm textarea.mktoField {
   padding: 10px 12px !important;                            /* taller fields (base was ~6px) */
 }
-/* Preview mock form mirrors the taller styling (specificity beats the preview mock CSS). */
-.cards-b .mock-form { gap: 16px; }
-.cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
-.cards-b .mock-consent { margin-top: 24px; }
+/* NOTE: the matching PREVIEW mock-form tweaks live in MOCK_FORM_CSS (preview only)
+   so they don't ship in the Marketo deliverable. */
 
 /* ───────── RESPONSIVE ───────── */
 @media (max-width: 960px) {
@@ -906,6 +904,10 @@ body { background-color: #F2F5F7; }
     .mock-submit { margin-top:24px; width:100%; padding:10px 20px; font-family: var(--muse-font-family-default);
       font-weight:600; font-size:16px; color: var(--muse-color-text-on-accent); background: var(--muse-color-surface-card-royal); border:none; border-radius:100px; cursor:pointer; }
     .mock-submit:hover { background: var(--muse-color-accent); }
+    /* v2 (Version B) taller form — mirror the real .cards-b .mktoForm overrides (preview only). */
+    .cards-b .mock-form { gap: 16px; }
+    .cards-b .mock-form input, .cards-b .mock-form select { padding: 10px 12px; }
+    .cards-b .mock-consent { margin-top: 24px; }
   </style>
 </head>
 <body>
